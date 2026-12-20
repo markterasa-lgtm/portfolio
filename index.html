@@ -372,27 +372,106 @@ nav .scroll a:hover{color:#fff}
 </div>
 
 <style>
-.rcs{background:#fff;color:#16171a;height:100%;padding:20px 24px;font:13px/1.4 Geist,sans-serif;display:grid;grid-template-rows:auto auto 1fr;gap:14px}
-.rcs .top{display:flex;justify-content:space-between;align-items:center}
-.rcs .top b{font-size:20px}.rcs .top span{color:#6b6e76}
-.rsum{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.rsum div{background:#f6f6f7;border-radius:12px;padding:12px}
-.rsum small{color:#6b6e76;display:block}.rsum b{font-size:18px}
-.rsum .dz{background:#111214;color:#fff}.rsum .dz small{color:#a3a6ae}
-.rsum .dz.ok b{color:#ff8a4c}
-.rtb{width:100%;border-collapse:collapse}
-.rtb th{text-align:left;color:#6b6e76;font-weight:500;font-size:11.5px;padding:7px 8px;border-bottom:1px solid #eceef1}
-.rtb td{padding:8px;border-bottom:1px solid #f1f2f4}
-.rtb td:last-child,.rtb th:last-child{text-align:right}
-.rtb tr{cursor:pointer}.rtb tr:hover td{background:#fff6f0}
-.cb{width:18px;height:18px;border-radius:5px;border:2px solid #c9cbd1;display:inline-grid;place-items:center;vertical-align:middle}
-.rtb tr.on .cb{background:#ff4f00;border-color:#ff4f00}
-.rtb tr.on .cb::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.rcx{height:100%;background:#f4f5f7;color:#15171c;font:14px/1.35 Geist,sans-serif;display:grid;grid-template-columns:200px minmax(0,1fr) 280px;overflow:hidden}
+.rx-side{background:#fff;border-right:1px solid #e6e7eb;padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.rx-logo{display:flex;align-items:center;gap:10px;margin:0 6px 18px}
+.rx-logo i{width:36px;height:36px;border-radius:10px;background:#111214;display:grid;place-items:center;flex:none}
+.rx-logo i svg{width:20px;height:20px;stroke:#ff4f00;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rx-logo b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.1}.rx-logo small{display:block;font-size:9.5px;color:#7a7e88;letter-spacing:.08em;font-weight:600}
+.rx-side h6{margin:12px 10px 4px;font-size:10px;letter-spacing:.1em;color:#8a8e98}
+.rx-side a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#3a3e47;font-weight:500}
+.rx-side a svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.rx-side a.on{background:#fff1e8;color:#d84300;font-weight:600}
+.rx-side a em{margin-left:auto;font:600 10.5px Geist;font-style:normal;background:#111214;color:#fff;border-radius:99px;padding:1px 7px}
+.rx-acct{margin-top:auto;border:1px solid #e6e7eb;border-radius:12px;padding:10px 12px}
+.rx-acct small{color:#7a7e88;font-size:11px;display:block}.rx-acct b{font-size:13px}
+.rx-acct .bar{height:6px;border-radius:9px;background:#eceef1;margin-top:8px;overflow:hidden}.rx-acct .bar i{display:block;height:100%;width:0;background:#16a34a;transition:width .5s}
+.rx-main{padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.rx-top{display:flex;align-items:center;gap:10px}
+.rx-top .bc{color:#7a7e88;font-size:13px}.rx-top .bc b{color:#15171c;font-size:17px;display:block;letter-spacing:-.01em}
+.rx-top .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.rx-pill{border:1px solid #e1e3e8;background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:#3a3e47;font-weight:500;white-space:nowrap}
+.rx-go{background:#ff4f00;color:#fff;border-radius:999px;padding:7px 14px;font:600 12.5px Geist,sans-serif;display:flex;gap:7px;align-items:center;border:0;white-space:nowrap;transition:background .3s}
+.rx-go.run{background:#111214}.rx-go.done{background:#16a34a}
+.rx-go.run::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:spin .8s linear infinite}
+.rx-cards{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr;gap:10px}
+.rx-cards>div{background:#fff;border:1px solid #e6e7eb;border-radius:14px;padding:11px 14px}
+.rx-cards small{display:block;color:#7a7e88;font-size:11.5px;font-weight:500}.rx-cards b{display:block;font-size:21px;letter-spacing:-.02em;margin-top:3px}
+.rx-cards .rx-dz{background:#111214;border-color:#111214;color:#fff;display:flex;align-items:center;gap:12px;transition:box-shadow .4s}
+.rx-dz small{color:#a3a6ae}.rx-dz .st{font-size:11px;color:#ff8a4c;font-weight:600}
+.rx-dz.ok{box-shadow:0 0 0 4px rgba(22,163,74,.22)}.rx-dz.ok b,.rx-dz.ok .st{color:#4ade80}
+.rx-ring{width:50px;height:50px;flex:none;transform:rotate(-90deg)}
+.rx-ring circle{fill:none;stroke-width:5}.rx-ring .bg{stroke:#2a2c31}.rx-ring .fg{stroke:#ff4f00;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s,stroke .3s}
+.rx-dz.ok .rx-ring .fg{stroke:#4ade80}
+.rx-board{flex:1;min-height:0;background:#fff;border:1px solid #e6e7eb;border-radius:16px;padding:12px 14px 6px;display:flex;flex-direction:column}
+.rx-bh{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);font-size:10.5px;letter-spacing:.09em;color:#8a8e98;font-weight:600;padding:0 2px 8px;border-bottom:1px solid #eef0f2}
+.rx-bh span{display:flex;justify-content:space-between}.rx-bh span em{font-style:normal;letter-spacing:0;font-weight:500;color:#a3a7b0}
+.rx-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr)}
+.rx-col{display:flex;flex-direction:column}
+.rx-ln{height:60px;margin-top:12px;border:1.5px solid #eceef1;border-radius:12px;padding:0 12px;display:flex;align-items:center;gap:10px;background:#fff;transition:border-color .3s,background .3s,box-shadow .3s}
+.rx-ln .d{font:11.5px "Geist Mono",monospace;color:#8a8e98;width:44px;flex:none}
+.rx-ln .p{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
+.rx-ln .p small{display:block;font-weight:500;color:#8a8e98;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+.rx-ln .a{font-weight:600;font-size:13.5px;flex:none}.rx-ln .a.pos{color:#15803d}
+.rx-ln.scan{border-color:#ff4f00;box-shadow:0 0 0 4px rgba(255,79,0,.12)}
+.rx-ln.ok{border-color:#bbf7d0;background:#f0fdf4}
+.rx-ln.bad{border-color:#fca5a5;background:#fef2f2}.rx-ln.bad .a{color:#dc2626}.rx-ln.bad .p small{color:#dc2626}
+.rx-ln.ghost{border-style:dashed;background:#fafafb;color:#9aa0aa}.rx-ln.ghost .p{font-weight:500}
+.rx-ln.new{animation:rxpop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes rxpop{0%{transform:scale(.94);opacity:.3}100%{transform:none;opacity:1}}
+.rx-svg{width:92px;height:100%;overflow:visible}
+.rx-svg path{fill:none;stroke:#ff4f00;stroke-width:2.4;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .5s ease,stroke .3s,opacity .3s}
+.rx-svg path.on{stroke-dashoffset:0}.rx-svg path.ok{stroke:#16a34a}.rx-svg path.bad{stroke:#dc2626}
+.rx-svg circle{fill:#fff;stroke:#c9ccd3;stroke-width:2;transition:stroke .3s,fill .3s}
+.rx-svg circle.ok{stroke:#16a34a;fill:#16a34a}.rx-svg circle.bad{stroke:#dc2626;fill:#dc2626}
+.rx-flag{position:absolute;left:50%;width:330px;margin-left:-165px;background:#111214;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.4;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:3}
+.rx-flag.on{opacity:1;transform:none}
+.rx-flag b{color:#ff8a4c;display:block;font-size:12.5px}.rx-flag code{font:11.5px "Geist Mono",monospace;background:#2a2c31;border-radius:5px;padding:1px 5px}
+.rx-sum{margin-top:auto;display:flex;gap:18px;align-items:center;border-top:1px solid #eef0f2;padding:10px 2px 6px;font-size:12.5px;color:#5b5e66}.rx-sum span{display:flex;align-items:center;gap:7px}.rx-sum i{width:8px;height:8px;border-radius:50%;background:#16a34a}.rx-sum i.r{background:#dc2626}.rx-sum i.o{background:#ff4f00}.rx-sum b{color:#15171c}.rx-sum em{margin-left:auto;font-style:normal;color:#8a8e98;font-size:12px}
+.rx-pn{background:#fff;border-left:1px solid #e6e7eb;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.rx-pn h5{margin:0;font-size:14px}.rx-pn .s{color:#8a8e98;font-size:11.5px;margin-top:2px}
+.rx-log{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:7px}
+.rx-log div{display:grid;grid-template-columns:10px 1fr;gap:9px;align-items:start;font-size:12px;color:#3a3e47;padding:8px 10px;border-radius:10px;background:#f6f7f9;animation:slidein .4s}
+.rx-log div i{width:8px;height:8px;border-radius:50%;margin-top:4px;background:#16a34a}.rx-log div i.r{background:#dc2626}.rx-log div i.o{background:#ff4f00}
+.rx-log div small{display:block;color:#8a8e98;font-size:10.5px;margin-top:1px}
+.rx-ck{border-top:1px solid #eef0f2;padding-top:10px}.rx-ck h6{margin:0 0 6px;font-size:12px}
+.rx-ck p{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;color:#3a3e47;padding:4px 0}
+.rx-ck p i{width:16px;height:16px;border-radius:5px;border:2px solid #c9ccd3;flex:none;display:grid;place-items:center;transition:all .3s}
+.rx-ck p.on i{background:#16a34a;border-color:#16a34a}.rx-ck p.on i::after{content:"";width:7px;height:3.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 </style>
-<div class="scrn rcs" data-s="rec">
-  <div class="top"><b>Reconcile · Operating account</b><span>Statement ending Dec 31 · sample data</span></div>
-  <div class="rsum"><div><small>Statement ending balance</small><b class="num">$12,733.60</b></div><div><small>Cleared payments</small><b class="num" id="rp">$0.00</b></div><div><small>Cleared deposits</small><b class="num" id="rdp">$0.00</b></div><div class="dz" id="rdz"><small>Difference</small><b class="num" id="rdf">$12,733.60</b></div></div>
-  <table class="rtb"><thead><tr><th></th><th>Date</th><th>Payee</th><th>Type</th><th>Amount</th></tr></thead><tbody id="rrows"></tbody></table>
+<div class="scrn rcx" data-s="rec">
+  <aside class="rx-side">
+    <div class="rx-logo"><i><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg></i><div><b>Reconcile</b><small>MONTH-END STUDIO</small></div></div>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Overview</a>
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M15 16l2 2 4-4"/></svg>Reconcile<em>1</em></a>
+    <a><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10V6l7-3 7 3v4M6 10v8M10 10v8M14 10v8M18 10v8M4 21h16"/></svg>Accounts</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h9"/></svg>Bank rules</a>
+    <a><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Reports</a>
+    <h6>CLOSE · DEC 2026</h6>
+    <a><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/></svg>Checklist</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Client notes</a>
+    <div class="rx-acct"><small>Operating ••4821 · sample</small><b id="rxpc">0 of 6 matched</b><div class="bar"><i id="rxbar"></i></div></div>
+  </aside>
+  <div class="rx-main">
+    <div class="rx-top"><div class="bc">Accounts / Reconcile<b>Operating account ••4821</b></div>
+      <div class="sp"><span class="rx-pill">Dec 1 – Dec 31, 2026</span><span class="rx-pill">Sample data</span><button type="button" class="rx-go" id="rxgo">Run auto-match</button></div></div>
+    <div class="rx-cards">
+      <div><small>Beginning balance</small><b class="num">$4,000.00</b></div>
+      <div><small>Statement ending balance</small><b class="num">$13,033.60</b></div>
+      <div><small>Cleared in books</small><b class="num" id="rxcl">$4,000.00</b></div>
+      <div class="rx-dz" id="rxdz"><svg class="rx-ring" viewBox="0 0 50 50"><circle class="bg" cx="25" cy="25" r="20"/><circle class="fg" id="rxring" cx="25" cy="25" r="20" pathLength="1"/></svg><div><small>Difference</small><b class="num" id="rxdf">$9,033.60</b><span class="st" id="rxst">6 lines to match</span></div></div>
+    </div>
+    <div class="rx-board">
+      <div class="rx-bh"><span>BANK STATEMENT <em>6 lines</em></span><span></span><span>YOUR BOOKS <em>QuickBooks-style ledger</em></span></div>
+      <div class="rx-grid" id="rxgrid"><div class="rx-col" id="rxbank"></div><svg class="rx-svg" id="rxsvg"></svg><div class="rx-col" id="rxbook"></div><div class="rx-flag" id="rxflag"></div></div>
+      <div class="rx-sum"><span><i></i>Matched <b id="rxs0">0</b></span><span><i class="r"></i>Corrected <b id="rxs1">0</b></span><span><i class="o"></i>Added from statement <b id="rxs2">0</b></span><em>Rules remember these payees next month</em></div>
+    </div>
+  </div>
+  <aside class="rx-pn">
+    <div><h5>Audit trail</h5><div class="s">Every change is logged · sample</div></div>
+    <div class="rx-log" id="rxlog"></div>
+    <div class="rx-ck"><h6>Month-end close</h6><p class="on"><i></i>Credit card ••1180 reconciled</p><p class="on"><i></i>Payroll tied out</p><p id="rxc1"><i></i>Operating ••4821 reconciled</p><p id="rxc2"><i></i>Send month-end note</p></div>
+  </aside>
 </div>
 
     </div></div></div><div class="base"></div></div>
@@ -418,7 +497,7 @@ nav .scroll a:hover{color:#fff}
   <div class="li"><span>Groceries</span><span class="neg">−$124.00</span></div><div class="li"><span>Salary</span><span class="pos">+$2,115.00</span></div><div class="li"><span>Internet bill</span><span class="neg">−$129.99</span></div>
   <div class="tabb"><span class="on">Home</span><span>Accounts</span><span>Budget</span><span>More</span></div></div>
 <div class="pm d" data-s="auto"><h6>Pretend phone</h6><div class="sub" style="color:#8d9098">No real accounts</div><div class="sms" id="psms1">New form: Ana Cruz wants monthly bookkeeping.</div><div class="sms" id="psms2" style="opacity:.25">Row 42 added to Client leads sheet.</div><div class="sms me" id="psms3" style="opacity:.25">Hi Ana! Thanks, here are the next steps.</div><div class="li"><span>Runs today</span><span id="pruns">0</span></div><div class="li"><span>Steps this run</span><span id="psteps">0 of 4</span></div></div>
-<div class="pm w" data-s="rec"><h6>Reconcile</h6><div class="sub">Operating account · sample</div><div class="cardw" style="background:#111214;color:#fff;border-color:#111214"><small style="color:#a3a6ae">Difference</small><b class="num" id="pdf">$12,733.60</b><span id="pst" style="font-size:11px;color:#ff8a4c">5 lines to tick</span></div><div class="li"><span>Statement</span><span>$12,733.60</span></div><div class="li"><span>Cleared</span><span id="pcl">$0.00</span></div></div>
+<div class="pm w" data-s="rec" style="background:#f4f5f7"><h6>Reconcile</h6><div class="sub" style="color:#7a7e88">Operating ••4821 · sample</div><div class="cardw" style="background:#111214;color:#fff;border-color:#111214"><small style="color:#a3a6ae">Difference</small><b class="num" id="pdf">$9,033.60</b><span id="pst" style="font-size:11px;color:#ff8a4c;font-weight:600">6 lines to match</span><div style="height:6px;border-radius:9px;background:#2a2c31;margin-top:10px;overflow:hidden"><i id="pbar" style="display:block;height:100%;width:0;background:#ff4f00;transition:width .5s,background .3s"></i></div></div><div class="li"><span>Statement</span><span>$13,033.60</span></div><div class="li"><span>Cleared</span><span id="pcl">$4,000.00</span></div><div class="li" id="pfl" style="transition:all .3s"><span>Flags</span><span id="pfv">None</span></div><div class="li"><span>Close status</span><span id="pcs" style="font-weight:600">Open</span></div></div>
     </div></div></div>
   </div></div>
   <p class="note">Sample data only. Not real accounts.</p>
@@ -492,7 +571,7 @@ nav .scroll a:hover{color:#fff}
 </style>
 <section class="band case snap" id="work"><div class="wrap cgrid">
   <div class="cl">
-    <p class="kick" style="color:#ff8a4c">Client work · Murphy Collective Co.</p><h2>Daily 401(k) contribution <em>reconciliation</em></h2>
+    <p class="kick" style="color:#ff8a4c">Client work · TriNet 401(k) support <span style="color:#8d9098;font-weight:500">via Murphy Collective Co.</span></p><h2>Daily 401(k) contribution <em>reconciliation</em></h2>
     <p class="cp">Every contribution file had to agree with payroll and the plan provider before money reached a participant's account. I matched them daily, traced each mismatch and fixed it before files went final.</p>
     <div class="meta"><span>Role <b>Retirement Benefits Support Specialist</b></span><span>Mar 2025 – Feb 2026</span><span><b>100+</b> client emails a day</span></div>
     <div class="flow4" id="flow4"></div>
@@ -505,21 +584,158 @@ nav .scroll a:hover{color:#fff}
 </div></section>
 
 <style>
-.proc{background:var(--al)}
-.proc h2{margin-bottom:clamp(28px,4vw,48px);max-width:18ch}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1.5px solid var(--ink)}
-.steps div{padding:22px 22px 0 0;transition:transform .25s}
-.steps div:hover{transform:translateY(-4px)}.steps div:hover h3{color:var(--orink)}
-.steps b{display:block;font:500 15px "Geist Mono",monospace;color:var(--orink);margin-bottom:12px}
-.steps h3{font-size:22px;margin-bottom:8px}
-.steps p{margin:0;color:var(--mute);font-size:16px}
-@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+.proc{background:var(--al);position:relative;overflow:hidden}
+.proc::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 72% 50%,#000,transparent 75%);opacity:.7;pointer-events:none}
+.proc .wrap{position:relative;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(28px,5vw,72px);align-items:center}
+.proc h2{max-width:13ch;margin-bottom:12px}
+.pr-lede{color:var(--mute);margin:0 0 20px;max-width:40ch;font-size:16.5px}
+.pr-steps{list-style:none;margin:0 0 22px;padding:0}
+.pr-steps button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:0 14px;width:100%;padding:11px 0;border-top:1px solid var(--line);align-items:start}
+.pr-steps li:last-child button{border-bottom:1px solid var(--line)}
+.pr-steps button:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:8px}
+.pr-n{width:34px;height:34px;margin-top:2px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:600 13px "Geist Mono",monospace;color:var(--mute);position:relative;transition:background .3s,border-color .3s,color .3s;background:var(--bg)}
+.pr-n::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--or) calc(var(--p,0)*1turn),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2.5px),#000 calc(100% - 2px));opacity:0;transition:opacity .3s}
+.pr-steps li.on .pr-n{background:var(--or);border-color:var(--or);color:#fff}.pr-steps li.on .pr-n::before{opacity:1}
+.pr-steps li.done .pr-n{border-color:var(--ink);color:var(--ink)}
+.pr-t h3{font-size:19px;margin:7px 0 0;color:color-mix(in srgb,var(--ink) 62%,transparent);transition:color .3s}
+.pr-steps li.on h3,.pr-steps button:hover h3{color:var(--ink)}
+.pr-t p{margin:0;color:var(--mute);font-size:15px;line-height:1.45;max-height:0;opacity:0;overflow:hidden;transition:max-height .45s,opacity .3s,margin .3s}
+.pr-steps li.on .pr-t p{max-height:64px;opacity:1;margin-top:3px}
+.pr-when{font:500 12px "Geist Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-top:7px;white-space:nowrap;transition:color .3s,border-color .3s}
+.pr-steps li.on .pr-when{color:var(--orink);border-color:color-mix(in srgb,var(--or) 50%,transparent)}
+.pr-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.pr-cta small{color:var(--mute);font-size:13px}
+.pr-stage{position:relative;background:#111214;color:#ececee;border-radius:26px;border:1px solid #2a2c31;height:clamp(440px,66vh,560px);box-shadow:0 60px 100px -50px rgba(255,79,0,.55),0 30px 60px -30px rgba(0,0,0,.55);overflow:hidden;isolation:isolate;font-size:14px}
+.pr-stage::before{content:"";position:absolute;width:520px;height:520px;right:-180px;top:-260px;background:radial-gradient(circle,rgba(255,79,0,.28),transparent 65%);z-index:-1}
+.pr-bar{position:absolute;left:20px;right:20px;top:18px;display:flex;align-items:center;gap:10px;font-size:13px;color:#8d9098}
+.pr-bar b{color:#fff;font-weight:600}
+.pr-dots{display:flex;gap:6px;margin-left:auto}.pr-dots i{width:26px;height:4px;border-radius:9px;background:#2a2c31;overflow:hidden;position:relative}
+.pr-dots i.done{background:#ff4f00}.pr-dots i.on::after{content:"";position:absolute;inset:0;background:#ff4f00;transform-origin:left;transform:scaleX(var(--p,0))}
+.pr-sc{position:absolute;left:20px;right:20px;top:54px;bottom:62px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(16px) scale(.985);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.pr-sc.on{opacity:1;transform:none;pointer-events:auto}
+.pr-out{position:absolute;left:20px;right:20px;bottom:0;height:56px;border-top:1px solid #23252a;display:flex;gap:10px;align-items:center;font-size:13.5px;color:#a3a6ae}
+.pr-out i{width:22px;height:22px;border-radius:50%;background:#16a34a;flex:none;display:grid;place-items:center}
+.pr-out i::after{content:"";width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.pr-out b{color:#fff;font-weight:600}
+.pc{background:#1a1b1f;border:1px solid #2a2c31;border-radius:16px;padding:14px 16px}
+.pc h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;color:#8d9098;font-weight:600}
+.pc .row{display:flex;align-items:center;gap:10px}
+.pr-ck p{margin:0;display:flex;align-items:center;gap:10px;padding:7px 0;color:#c9cbd1;border-top:1px solid #23252a}
+.pr-ck p:first-of-type{border-top:0}
+.pr-ck p i{width:18px;height:18px;border-radius:6px;border:2px solid #3a3c43;flex:none;display:grid;place-items:center;transition:background .3s,border-color .3s;transition-delay:0s}
+.pr-ck p i::after{content:"";width:7px;height:3.5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0;transition:opacity .2s}
+.pr-sc.on .pr-ck p i{background:#ff4f00;border-color:#ff4f00;transition-delay:calc(var(--d)*.5s + .4s)}
+.pr-sc.on .pr-ck p i::after{opacity:1;transition-delay:calc(var(--d)*.5s + .4s)}
+/* scene 1 */
+.pr-live{display:flex;align-items:center;gap:8px;font-weight:600;color:#fff}.pr-live i{width:8px;height:8px;border-radius:50%;background:#ff4f00;box-shadow:0 0 0 0 rgba(255,79,0,.6);animation:prpulse 1.6s infinite}
+@keyframes prpulse{70%{box-shadow:0 0 0 8px rgba(255,79,0,0)}100%{box-shadow:0 0 0 0 rgba(255,79,0,0)}}
+.pr-meta{margin-left:auto;color:#8d9098;font-size:12.5px}
+.pr-av{display:flex;align-items:center;gap:14px;margin-top:10px}
+.pr-av .av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.pr-av .av.y{background:#2a2c31;color:#c9cbd1}.pr-av .av.m{background:linear-gradient(135deg,#ffb347,#ff4f00);color:#fff}
+.pr-wave{flex:1;height:40px;display:flex;align-items:center;justify-content:center;gap:4px}
+.pr-wave i{width:4px;border-radius:4px;background:#3a3c43;height:8px}
+.pr-sc.on .pr-wave i{background:#ff8a4c;animation:prwave 1.1s ease-in-out infinite;animation-delay:calc(var(--d)*-.13s)}
+@keyframes prwave{0%,100%{height:6px}50%{height:34px}}
+.pr-after{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pr-after span{background:#232429;border:1px solid #34363c;border-radius:12px;padding:9px 11px;font-size:13px;color:#e6e7ea;opacity:.35;transform:translateY(6px);transition:opacity .4s,transform .4s}.pr-after b{display:block;font:500 11px "Geist Mono",monospace;color:#ff8a4c;margin-bottom:2px}.pr-sc.on .pr-after span{opacity:1;transform:none;transition-delay:calc(var(--d)*.25s + 2.4s)}
+/* scene 2 */
+.pr-perm .row{padding:7px 0;border-top:1px solid #23252a}.pr-perm .row:first-of-type{border-top:0}
+.pr-perm .ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;font:600 12px "Geist Mono",monospace;color:#ffb08a;background:#2a1a10;border:1px solid #4a2a16}
+.pr-perm .tx{flex:1}.pr-perm .tx b{display:block;color:#fff;font-size:14px;font-weight:600}.pr-perm .tx small{color:#8d9098;font-size:12px}
+.pr-tg{width:40px;height:23px;border-radius:99px;background:#2a2c31;position:relative;flex:none;transition:background .3s}
+.pr-tg::after{content:"";position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#8d9098;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.pr-sc.on .pr-tg.y{background:#16a34a;transition-delay:calc(var(--d)*.45s + .4s)}
+.pr-sc.on .pr-tg.y::after{transform:translateX(17px);background:#fff;transition-delay:calc(var(--d)*.45s + .4s)}
+.pr-lock{font-size:11.5px;color:#8d9098;border:1px dashed #3a3c43;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.pr-chips{display:flex;flex-wrap:wrap;gap:8px}.pr-chips span{background:#232429;border:1px solid #34363c;border-radius:99px;padding:4px 10px;font-size:12px;color:#e6e7ea}
+/* scene 3 */
+.pr-months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pr-mo{background:#1a1b1f;border:1.5px solid #3b2222;border-radius:14px;padding:12px;position:relative;transition:border-color .4s}
+.pr-mo b{display:block;color:#fff;font-size:15px}.pr-mo .s{position:relative;height:18px;font-size:12px;margin:2px 0 10px}
+.pr-mo .s span{position:absolute;left:0;top:0;transition:opacity .3s}.pr-mo .s .a{color:#f87171}.pr-mo .s .z{color:#4ade80;opacity:0}
+.pr-mo .bar{height:6px;border-radius:9px;background:#2a2c31;overflow:hidden}.pr-mo .bar i{display:block;height:100%;width:0;background:#ff4f00}
+.pr-sc.on .pr-mo .bar i{width:100%;background:#16a34a;transition:width .9s cubic-bezier(.4,0,.2,1) calc(var(--d)*.9s + .3s),background .2s calc(var(--d)*.9s + 1.2s)}
+.pr-sc.on .pr-mo{border-color:#16a34a;transition-delay:calc(var(--d)*.9s + 1.2s)}
+.pr-sc.on .pr-mo .s .a{opacity:0;transition-delay:calc(var(--d)*.9s + 1.2s)}.pr-sc.on .pr-mo .s .z{opacity:1;transition-delay:calc(var(--d)*.9s + 1.2s)}
+.pr-big{display:flex;align-items:center;gap:16px}.pr-big .v{font-size:clamp(30px,4.2vh,40px);font-weight:700;letter-spacing:-.03em;color:#fff}.pr-big .v.ok{color:#4ade80}
+.pr-big .k{color:#8d9098;font-size:12.5px}.pr-big .k b{display:block;color:#e6e7ea;font-size:14px;font-weight:600}
+.pr-acc{margin-left:auto;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:#c9cbd1}.pr-acc span{display:flex;gap:8px;align-items:center}.pr-acc span::before{content:"";width:8px;height:8px;border-radius:50%;background:#16a34a}
+/* scene 4 */
+.pr-mail .hd{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #23252a;margin-bottom:6px}
+.pr-mail .hd .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#ffb347,#ff4f00);display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none}
+.pr-mail .hd b{display:block;color:#fff;font-size:14px}.pr-mail .hd small{color:#8d9098;font-size:12px}
+.pr-mail .sj{color:#fff;font-weight:600;margin:4px 0 2px}
+.pr-mail .need{display:inline-flex;gap:8px;align-items:center;background:#2a1a10;border:1px solid #5a2e14;color:#ffb08a;border-radius:10px;padding:6px 10px;font-size:12.5px;margin-top:6px}
+.pr-year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+.pr-year span{text-align:center;font:500 11px "Geist Mono",monospace;color:#8d9098}
+.pr-year span i{display:block;height:26px;border-radius:8px;background:#232429;margin-bottom:5px;transition:background .3s}
+.pr-sc.on .pr-year span i{background:#ff4f00;transition-delay:calc(var(--d)*.12s + .5s)}
+@media(min-width:1001px){.pr-stage{height:clamp(400px,calc(100svh - 62px - 2*var(--pad,40px) - 10px),580px)}}
+@media(min-width:1001px) and (max-height:700px){.pr-opt{display:none!important}.pr-perm .row{padding:3px 0!important}.pr-perm .ic{width:28px;height:28px}.pr-sc .pc{padding:10px 14px!important}.pr-sc{gap:10px}}
+@media(min-width:1001px) and (max-height:760px){.pr-lede{display:none}.proc h2{font-size:clamp(30px,6vh,46px)}.pr-steps button{padding:8px 0}.pr-steps{margin-bottom:14px}.pr-t p{font-size:14px}.pc{padding:11px 14px}.pr-ck p{padding:5px 0}.pr-perm .row{padding:6px 0}}
+@media(max-width:1000px){.proc .wrap{grid-template-columns:minmax(0,1fr)}.pr-stage{height:500px}}
+@media(max-width:560px){.pr-stage{height:600px}.pr-opt,.pr-mopt{display:none!important}.pr-months{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-acc{display:none}.pr-meta{display:none}.pr-steps .pr-when{display:none}.pr-steps button{grid-template-columns:40px minmax(0,1fr)}}
 </style>
 <section class="band proc snap" id="process"><div class="wrap">
-  <p class="kick">Process</p>
-  <h2>How we'd work together</h2>
-  <div class="steps" id="steps"></div>
+  <div class="pr-l">
+    <p class="kick">Process</p>
+    <h2>How we'd work together</h2>
+    <p class="pr-lede">No long onboarding. Four steps from a first call to books that close on time, every month.</p>
+    <ol class="pr-steps" id="prsteps"></ol>
+    <div class="pr-cta"><a class="btn or" href="#contact">Start with a short call →</a><small>Timeline shown is typical</small></div>
+  </div>
+  <div class="pr-stage" id="prstage" aria-live="polite">
+    <div class="pr-bar"><span id="prlab">Step 1 of 4 · <b>Short call</b></span><div class="pr-dots" id="prdots"><i></i><i></i><i></i><i></i></div></div>
+
+    <div class="pr-sc" data-k="0">
+      <div class="pc"><div class="row"><span class="pr-live"><i></i>Intro call</span><span class="pr-meta">20 min · Zoom or Google Meet</span></div>
+        <div class="pr-av"><div class="av y">You</div><div class="pr-wave">
+          <i style="--d:0"></i><i style="--d:3"></i><i style="--d:6"></i><i style="--d:1"></i><i style="--d:4"></i><i style="--d:7"></i><i style="--d:2"></i><i style="--d:5"></i><i style="--d:8"></i><i style="--d:3"></i><i style="--d:0"></i><i style="--d:6"></i><i style="--d:2"></i><i style="--d:9"></i><i style="--d:4"></i><i style="--d:1"></i><i style="--d:7"></i><i style="--d:5"></i>
+        </div><div class="av m">MT</div></div></div>
+      <div class="pc pr-ck"><h4>WE'LL COVER</h4>
+        <p style="--d:0"><i></i>Which accounts, banks and tools you use</p>
+        <p style="--d:1"><i></i>How far behind the books are</p>
+        <p style="--d:2"><i></i>Deadlines coming up: payroll, taxes, reports</p>
+        <p style="--d:3"><i></i>What you want off your plate</p></div>
+      <div class="pc pr-opt"><h4>AFTER THE CALL</h4><div class="pr-after"><span style="--d:0"><b>01</b>Short written summary</span><span style="--d:1"><b>02</b>Proposed scope</span><span style="--d:2"><b>03</b>Start date</span></div></div>
+    </div>
+
+    <div class="pr-sc" data-k="1">
+      <div class="pc pr-perm"><h4>ACCESS YOU SHARE</h4>
+        <div class="row"><span class="ic">QB</span><span class="tx"><b>QuickBooks Online</b><small>Accountant user invite</small></span><span class="pr-tg y" style="--d:0"></span></div>
+        <div class="row"><span class="ic">BK</span><span class="tx"><b>Bank and card statements</b><small>View only, or monthly PDFs</small></span><span class="pr-tg y" style="--d:1"></span></div>
+        <div class="row"><span class="ic">PR</span><span class="tx"><b>Payroll reports</b><small>View only</small></span><span class="pr-tg y" style="--d:2"></span></div>
+        <div class="row"><span class="ic" style="background:#232429;color:#8d9098;border-color:#34363c">$</span><span class="tx"><b>Move money or pay bills</b><small>Stays with you</small></span><span class="pr-lock">Not needed</span></div></div>
+      <div class="pc"><h4>EXAMPLE SCOPE</h4><div class="pr-chips"><span>Bank reconciliation</span><span>Card reconciliation</span><span>Payroll tie-out</span><span>Month-end note</span></div></div>
+    </div>
+
+    <div class="pr-sc" data-k="2">
+      <div class="pr-months">
+        <div class="pr-mo" style="--d:0"><b>Sep</b><div class="s"><span class="a">Behind</span><span class="z">$0.00 ✓</span></div><div class="bar"><i></i></div></div>
+        <div class="pr-mo" style="--d:1"><b>Oct</b><div class="s"><span class="a">Behind</span><span class="z">$0.00 ✓</span></div><div class="bar"><i></i></div></div>
+        <div class="pr-mo" style="--d:2"><b>Nov</b><div class="s"><span class="a">Behind</span><span class="z">$0.00 ✓</span></div><div class="bar"><i></i></div></div>
+        <div class="pr-mo" style="--d:3"><b>Dec</b><div class="s"><span class="a">Behind</span><span class="z">$0.00 ✓</span></div><div class="bar"><i></i></div></div>
+      </div>
+      <div class="pc pr-big"><div><div class="k">Unexplained difference · sample</div><div class="v num" id="prdiff">$2,418.75</div></div><div class="pr-acc"><span>Operating ••4821</span><span>Savings ••0937</span><span>Card ••1180</span></div></div>
+      <div class="pc pr-ck pr-mopt"><h4>WHILE CATCHING UP</h4>
+        <p style="--d:0"><i></i>Every bank line matched to its statement</p>
+        <p style="--d:1"><i></i>Duplicates and missing entries traced and fixed</p>
+        <p style="--d:2"><i></i>Questions batched into one list for you</p></div>
+    </div>
+
+    <div class="pr-sc" data-k="3">
+      <div class="pc pr-mail"><div class="hd"><span class="av">MT</span><span><b>Mark Terasa</b><small>to you · month-end note · sample</small></span></div>
+        <div class="sj">December close: your books are reconciled</div>
+        <div class="pr-ck">
+          <p style="--d:0"><i></i>Operating ••4821 reconciled to $0.00</p>
+          <p style="--d:1"><i></i>Card ••1180 reconciled to $0.00</p>
+          <p style="--d:2"><i></i>Payroll tied out to the register</p></div>
+        <span class="need">● 2 receipts needed from you: Dec 9 and Dec 21</span></div>
+      <div class="pc"><h4>SAME RHYTHM EVERY MONTH</h4><div class="pr-year">
+        <span style="--d:0"><i></i>J</span><span style="--d:1"><i></i>F</span><span style="--d:2"><i></i>M</span><span style="--d:3"><i></i>A</span><span style="--d:4"><i></i>M</span><span style="--d:5"><i></i>J</span><span style="--d:6"><i></i>J</span><span style="--d:7"><i></i>A</span><span style="--d:8"><i></i>S</span><span style="--d:9"><i></i>O</span><span style="--d:10"><i></i>N</span><span style="--d:11"><i></i>D</span></div></div>
+    </div>
+
+    <div class="pr-out"><i></i><span id="prout"></span></div>
+  </div>
 </div></section>
 
 <style>
@@ -682,7 +898,7 @@ if(!still&&matchMedia('(hover:hover)').matches){stage.addEventListener('pointerm
 
 const feats={cut:[["Safe to spend","Shows what is free to spend after bills and savings, per cutoff."],["Semi-monthly cutoffs","Built around the 1–15 and 16–end pay periods."],["Bills, debt and goals","Status for every bill, debt payoff plans and savings goals."]],
  auto:[["Visual workflow canvas","Triggers, filters and actions, like Zapier, Make and n8n."],["Step-by-step runs","See each node's input and output, and practise fixing errors."],["Practice world","Pretend inbox, phone, sheet and calendar to automate safely."]],
- rec:[["QuickBooks-style flow","Statement balance, cleared items and the difference check."],["Tick to clear","Each matched line moves the difference closer to zero."],["Balanced by design","Every debit matched by a credit, nothing created or lost."]]};
+ rec:[["Auto-match","Bank lines matched to the books, even when order and dates differ."],["Trace every difference","Catches a transposed entry: off by $9.00, so divisible by 9."],["Audit trail and close","Every match, fix and added entry is logged for month-end."]]};
 let cur='cut',appUser=false,ct=null;
 const showApp=a=>{cur=a;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));document.querySelectorAll('.scrn,.pm').forEach(s=>s.classList.toggle('on',s.dataset.s===a));
   $('feat').innerHTML=feats[a].map(([t,d])=>`<div><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join('');if(a==='auto')runAuto();if(a==='rec')runRec();if(a==='cut')runCut()};
@@ -774,16 +990,53 @@ function runAuto(){clearTimeout(at);resetA();const L=LEADS[lead%LEADS.length],br
     let left=go.length;go.forEach(e=>packet(e,650,()=>nodeRun(AE[e][1],L,br,700,()=>{lit(br&&AE[e][1]===3?3:4);if(--left===0){lit(4);const ms=performance.now()-t0;$('aexe').classList.remove('run');runs++;lead++;$('aexn').textContent=128+runs;$('pruns').textContent=runs;logRow(L,ms,br);at=setTimeout(()=>{if(cur==='auto')runAuto()},2800)}})))}))}))})}
 {const L=LEADS[0];showOut(0,L,true,'Waiting for trigger');logRow({name:'Dee Santos'},2600,true)}
 
-/* Reconcile */
-const rr=[["Dec 02","Northwind Co.","Deposit",4950],["Dec 05","Payroll clearing","Deposit",8200],["Dec 09","Office Depot","Payment",-312.4],["Dec 14","Cloud software","Payment",-89],["Dec 28","Bank service fee","Payment",-15]];
-const on=new Set();
-$('rrows').innerHTML=rr.map(([d,p,t,a],i)=>`<tr id="rr${i}"><td><span class="cb"></span></td><td>${esc(d)}</td><td>${esc(p)}</td><td>${esc(t)}</td><td class="num">${usd(a)}</td></tr>`).join('');
-const recPaint=()=>{let pay=0,dep=0;rr.forEach((r,i)=>{$('rr'+i).classList.toggle('on',on.has(i));if(on.has(i))r[3]<0?pay+=r[3]:dep+=r[3]});const diff=Math.round((12733.6-(dep+pay))*100)/100;
-  $('rp').textContent=usd(pay);$('rdp').textContent=usd(dep);$('rdf').textContent=usd(diff);$('pdf').textContent=usd(diff);$('pcl').textContent=usd(dep+pay);$('pst').textContent=diff===0?'Reconciled':(rr.length-on.size)+' lines to tick';$('rdz').classList.toggle('ok',diff===0)};
-let rt=null,recUser=false;
-rr.forEach((_,i)=>$('rr'+i).addEventListener('click',()=>{recUser=true;clearTimeout(rt);on.has(i)?on.delete(i):on.add(i);recPaint()}));
-function runRec(){clearTimeout(rt);if(recUser)return;on.clear();recPaint();if(still){rr.forEach((_,i)=>on.add(i));recPaint();return}let k=0;const go=()=>{if(cur!=='rec'||recUser)return;on.add(k++);recPaint();rt=setTimeout(k<rr.length?go:runRec,k<rr.length?700:2600)};rt=setTimeout(go,600)}
-recPaint();
+/* Reconcile (sample data) */
+const RB=[['Dec 02','Northwind Co.','ACH deposit',4950],['Dec 05','Harbor Dental','Client payment',8200],['Dec 09','Office Depot','Card purchase',-312.4],['Dec 14','Cloud software','Subscription',-89],['Dec 15','Payroll run','Semi-monthly',-3700],['Dec 28','Bank service fee','Monthly fee',-15]];
+const RK=[['Dec 14','Cloud software','Software',-89],['Dec 02','Northwind Co.','Invoice 1042',4950],['Dec 15','Payroll run','Payroll expense',-3700],['Dec 08','Office Depot','Office supplies',-321.4],['Dec 05','Harbor Dental','Invoice 1043',8200],null];
+const RMAP=[1,4,3,0,2,5],RSTMT=13033.6,RBEG=4000,RROW=72,ry=i=>12+30+i*RROW;
+const rln=(id,r)=>r?`<div class="rx-ln" id="${id}"><span class="d">${esc(r[0])}</span><span class="p">${esc(r[1])}<small>${esc(r[2])}</small></span><span class="a num${r[3]>0?' pos':''}">${usd(r[3])}</span></div>`:`<div class="rx-ln ghost" id="${id}"><span class="d">—</span><span class="p">Not in books yet<small>Waiting for a match</small></span><span class="a"></span></div>`;
+$('rxbank').innerHTML=RB.map((r,i)=>rln('rb'+i,r)).join('');
+const rxsvg=$('rxsvg');rxsvg.setAttribute('height',RB.length*RROW+12);
+rxsvg.innerHTML=RB.map((_,i)=>{const a=ry(i),b=ry(RMAP[i]);return `<path id="rxp${i}" pathLength="1" d="M4,${a} C46,${a} 46,${b} 88,${b}"/><circle id="rxa${i}" cx="4" cy="${a}" r="4"/><circle id="rxb${i}" cx="88" cy="${b}" r="4"/>`}).join('');
+let rxFix=0,rxAdd=0,rxTok=0,rxN=0,rxCl=0,rxShown=RSTMT-RBEG,rxRaf=0,rxT=0;
+const rxDiff=()=>Math.round((RSTMT-RBEG-rxCl)*100)/100;
+const rxSet=(id,c)=>{$(id).className='rx-ln'+(c?' '+c:'')};
+const rxPaint=()=>{const n=rxN,to=rxDiff(),from=rxShown,t0=performance.now();cancelAnimationFrame(rxRaf);
+  const step=t=>{const k=still?1:Math.min(1,(t-t0)/450),v=from+(to-from)*(1-Math.pow(1-k,3));rxShown=v;$('rxdf').textContent=usd(Math.round(v*100)/100);$('pdf').textContent=usd(Math.round(v*100)/100);if(k<1)rxRaf=requestAnimationFrame(step);else rxShown=to};rxRaf=requestAnimationFrame(step);
+  $('rxcl').textContent=usd(RBEG+rxCl);$('pcl').textContent=usd(RBEG+rxCl);
+  const msg=n<6?`${6-n} line${6-n>1?'s':''} to match`:'Reconciled · ready to close';$('rxst').textContent=msg;$('pst').textContent=msg;
+  $('rxring').style.strokeDashoffset=1-n/6;$('rxbar').style.width=(n/6*100)+'%';$('pbar').style.width=(n/6*100)+'%';$('rxpc').textContent=`${n} of 6 matched`;$('rxs0').textContent=n;$('rxs1').textContent=rxFix;$('rxs2').textContent=rxAdd;
+  const ok=n===6&&to===0;$('rxdz').classList.toggle('ok',ok);$('pbar').style.background=ok?'#4ade80':'#ff4f00';$('pst').style.color=ok?'#4ade80':'#ff8a4c'};
+const rxTime=()=>{const m=2+rxT++*3;return `9:${String(m).padStart(2,'0')} AM`};
+const rxLog=(c,t,s)=>{const d=document.createElement('div');d.innerHTML=`<i class="${c}"></i><span>${esc(t)}<small>${esc(s||rxTime())}</small></span>`;const L=$('rxlog');L.prepend(d);while(L.children.length>6)L.lastChild.remove()};
+const rxPath=(i,c)=>{$('rxp'+i).setAttribute('class',c);$('rxa'+i).setAttribute('class',c.includes('ok')?'ok':c.includes('bad')?'bad':'');$('rxb'+i).setAttribute('class',c.includes('ok')?'ok':c.includes('bad')?'bad':'')};
+function rxReset(){rxN=0;rxCl=0;rxT=0;rxFix=0;rxAdd=0;
+  $('rxbook').innerHTML=RK.map((r,j)=>rln('rk'+j,r)).join('');RB.forEach((_,i)=>{rxSet('rb'+i,'');rxPath(i,'')});
+  $('rxflag').classList.remove('on');$('rxlog').innerHTML='';rxLog('o','Statement imported · 6 lines','9:00 AM');
+  ['rxc1','rxc2'].forEach(id=>$(id).classList.remove('on'));const g=$('rxgo');g.className='rx-go';g.textContent='Run auto-match';
+  $('pfv').textContent='None';$('pfv').style.color='';$('pcs').textContent='Open';$('pcs').style.color='';rxPaint()}
+const rxMatched=i=>{const j=RMAP[i];rxSet('rb'+i,'ok');rxSet('rk'+j,'ok');rxPath(i,'on ok');rxN++;rxCl+=RB[i][3];rxPaint()};
+function rxFinish(){$('rxdz').classList.add('ok');const g=$('rxgo');g.className='rx-go done';g.textContent='✓ Reconciled';$('rxc1').classList.add('on');$('pcs').textContent='Ready to close';$('pcs').style.color='#15803d'}
+function runRec(){const tok=++rxTok;rxReset();
+  const fixOD=()=>{rxFix=1;const r=$('rk3');r.querySelector('.a').textContent=usd(-312.4);r.querySelector('small').textContent='Corrected from $321.40'};
+  const addFee=()=>{rxAdd=1;const r=$('rk5');r.outerHTML=rln('rk5',['Dec 28','Bank service fee','Added from statement',-15]);rxSet('rk5','new scan')};
+  if(still){[0,3,4,1].forEach(rxMatched);fixOD();rxMatched(2);addFee();rxMatched(5);rxFinish();$('rxc2').classList.add('on');return}
+  const at=(ms,f)=>setTimeout(()=>{if(tok===rxTok&&cur==='rec')f()},ms);
+  const pair=(i,t0,label)=>{const j=RMAP[i];at(t0,()=>rxSet('rb'+i,'scan'));at(t0+350,()=>{rxSet('rk'+j,'scan');rxPath(i,'on')});at(t0+850,()=>{rxMatched(i);rxLog('',`Matched ${RB[i][1]} · ${usd(RB[i][3])}`,label)})};
+  at(500,()=>{const g=$('rxgo');g.className='rx-go run';g.textContent='Matching…'});
+  pair(0,800);pair(3,1900);pair(4,3000);pair(1,4100);
+  at(5200,()=>rxSet('rb2','scan'));at(5550,()=>{rxSet('rk3','scan');rxPath(2,'on')});
+  at(6050,()=>{rxSet('rb2','bad');rxSet('rk3','bad');rxPath(2,'on bad');$('rk3').querySelector('small').textContent='Bank shows $312.40';
+    const f=$('rxflag');f.style.top=(ry(3)+34)+'px';f.innerHTML='<b>Office Depot is off by $9.00</b>The difference divides evenly by 9, a classic sign of transposed digits: <code>321.40</code> was entered for <code>312.40</code>.';f.classList.add('on');
+    rxLog('r','Flagged Office Depot · off by $9.00');$('pfv').textContent='1 to fix';$('pfv').style.color='#dc2626'});
+  at(8200,()=>{$('rxflag').classList.remove('on');fixOD();rxMatched(2);rxLog('','Corrected transposed entry · 321.40 → 312.40');$('pfv').textContent='Resolved';$('pfv').style.color='#15803d'});
+  at(9200,()=>rxSet('rb5','scan'));at(9550,()=>{addFee();rxPath(5,'on')});
+  at(10100,()=>{rxMatched(5);rxLog('','Added bank service fee · −$15.00')});
+  at(10800,()=>{rxFinish();rxLog('','Difference $0.00 · account reconciled')});
+  at(11700,()=>{$('rxc2').classList.add('on');rxLog('o','Month-end note drafted for the client')});
+  at(16500,()=>runRec())}
+$('rxgo').addEventListener('click',()=>{appUser=true;runRec()});
+rxReset();
 showApp('cut');
 
 /* ---------- 401(k) match board (sample) ---------- */
@@ -809,8 +1062,29 @@ drawB();
 new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!bvis)runBoard();bvis=v},{threshold:.3}).observe($('work'));
 
 /* ---------- rest ---------- */
-const steps=[["Step 1","Short call","You show me your accounts, tools and what is behind."],["Step 2","Access and scope","You share view access. We agree what I handle and when."],["Step 3","Catch up and reconcile","I clean up the backlog and match every account to its statement."],["Step 4","Monthly rhythm","Regular entries, reconciliations and a short note on what changed."]];
-$('steps').innerHTML=steps.map(([n,t,d])=>`<div><b>${esc(n)}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+const PRS=[["Short call","You show me your accounts, tools and what is behind.","Day 1","<b>You get</b> a clear picture of what's behind and what I'd take on."],
+ ["Access and scope","You share view access. We agree what I handle and when.","Days 2–3","<b>You stay in control</b> with view-only access. Money never moves through me."],
+ ["Catch up and reconcile","I clean up the backlog and match every account to its statement.","Weeks 1–2","<b>You get</b> every account matched to its statement, backlog cleared."],
+ ["Monthly rhythm","Regular entries, reconciliations and a short note on what changed.","Every month","<b>You get</b> books closed on schedule and a short note on what changed."]];
+$('prsteps').innerHTML=PRS.map(([t,d,w],i)=>`<li><button type="button" data-k="${i}"><span class="pr-n">0${i+1}</span><span class="pr-t"><h3>${esc(t)}</h3><p>${esc(d)}</p></span><span class="pr-when">${esc(w)}</span></button></li>`).join('');
+const prLis=[...document.querySelectorAll('#prsteps li')],prSc=[...document.querySelectorAll('.pr-sc')],prDots=[...document.querySelectorAll('#prdots i')];
+const PRDUR=6200;let prK=0,prUser=false,prVis=false,prHold=false,prEl=0,prLast=0,prDr=0;
+const prDiff=()=>{cancelAnimationFrame(prDr);const el=$('prdiff'),v0=2418.75,t0=performance.now(),d0=600,d1=3600;el.classList.remove('ok');
+  const st=t=>{const k=still?1:Math.max(0,Math.min(1,(t-t0-d0)/d1)),v=v0*(1-k);el.textContent=usd(Math.round(v*100)/100);el.classList.toggle('ok',k>=1);if(k<1)prDr=requestAnimationFrame(st)};prDr=requestAnimationFrame(st)};
+const prShow=k=>{prK=k;prEl=0;
+  prLis.forEach((l,i)=>{l.classList.toggle('on',i===k);l.classList.toggle('done',i<k);l.querySelector('button').setAttribute('aria-current',i===k?'step':'false')});
+  prDots.forEach((d,i)=>{d.className=i<k?'done':i===k?'on':''});
+  prSc.forEach(s=>s.classList.remove('on'));void $('prstage').offsetWidth;prSc[k].classList.add('on');
+  $('prlab').innerHTML=`Step ${k+1} of 4 · <b>${esc(PRS[k][0])}</b>`;$('prout').innerHTML=PRS[k][3];
+  if(k===2)prDiff();prPaint(prUser||still?1:0)};
+const prPaint=p=>{prLis[prK].querySelector('.pr-n').style.setProperty('--p',p);prDots[prK].style.setProperty('--p',p)};
+const prTick=t=>{const dt=prLast?t-prLast:0;prLast=t;
+  if(prVis&&!prUser&&!prHold&&!still){prEl+=dt;const p=Math.min(1,prEl/PRDUR);prPaint(p);if(p>=1)prShow((prK+1)%4)}
+  requestAnimationFrame(prTick)};
+document.querySelectorAll('#prsteps button').forEach(b=>b.addEventListener('click',()=>{prUser=true;prShow(+b.dataset.k)}));
+$('prstage').addEventListener('pointerenter',()=>prHold=true);$('prstage').addEventListener('pointerleave',()=>prHold=false);
+new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!prVis)prShow(prK);prVis=v},{threshold:.35}).observe($('process'));
+prShow(0);requestAnimationFrame(prTick);
 const y0=2022,span=5;const pos=(y,m)=>((y-y0)+(m-1)/12)/span*100;
 const jobs=[["Murphy Collective Co.","Retirement Benefits Support Specialist (401k)","Mar 2025 – Feb 2026",[2025,3],[2026,2],1,"Reconciled daily 401(k) contribution files against payroll and plan-provider records at 100% data alignment, and was the phone contact for clients and plan administrators."],
  ["iQor","Customer Solutions Consultant","Apr 2026 – Dec 2026",[2026,4],[2026,12],0,"Handled US internet customers' account and technical issues end to end and kept complete case notes across several systems."],
