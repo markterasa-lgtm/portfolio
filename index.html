@@ -67,11 +67,11 @@ nav .scroll a:hover{color:#fff}
 .diff{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:#111214;color:#fff;border-radius:10px;padding:12px 14px}
 .diff b{font:500 22px "Geist Mono",monospace}
 .diff span{font-size:12.5px;color:#b9bbc2}
-.stamp{position:absolute;right:5%;bottom:30%;transform:rotate(-9deg);border:2.5px solid var(--or);color:var(--or);font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;background:rgba(255,79,0,.06);opacity:0;transition:opacity .4s}
+.diff{position:relative}.stamp{position:absolute;right:10px;top:calc(100% + 18px);transform:rotate(-9deg);border:2.5px solid var(--or);color:var(--or);font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;background:rgba(255,79,0,.06);opacity:0;transition:opacity .4s}
 .stamp.on{opacity:1}
 .tagl{font-size:14px;color:#8d9098;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:18px}.tagl button{background:none;border:1px solid #3a3c43;color:#ececee;border-radius:999px;min-height:34px;padding:0 14px;font:500 13px Geist,sans-serif;cursor:pointer}.tagl button:hover{border-color:var(--or)}
 @media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .cta{padding-bottom:8px}.desk{height:420px}}
-@media(max-width:560px){.p1{display:none}.p2{left:4%;right:4%;top:28px;transform:rotate(1.5deg)}.desk{height:400px}.stamp{bottom:22%}}
+@media(max-width:560px){.p1{display:none}.p2{left:4%;right:4%;top:28px;transform:rotate(1.5deg)}.desk{height:400px}}
 </style>
 <header class="band hero" id="top"><div class="wrap">
   <div>
@@ -83,8 +83,7 @@ nav .scroll a:hover{color:#fff}
   <div class="desk" aria-label="Illustration: a bank statement and a ledger being reconciled until the difference is zero">
     <div class="paper p1"><h3>Bank statement <small>Dec 1 – 31</small></h3><div class="sub">Operating account ····4821</div><div id="bank"></div></div>
     <div class="paper p2"><h3>Ledger <small>Sample</small></h3><div class="sub">Match each line to the statement</div><div id="book"></div>
-      <div class="diff"><span>Difference</span><b class="num" id="dv">$0.00</b></div></div>
-    <div class="stamp" id="stamp">Reconciled</div>
+      <div class="diff"><span>Difference</span><b class="num" id="dv">$0.00</b><div class="stamp" id="stamp">Reconciled</div></div></div>
   </div>
   </div>
 </div></header>
