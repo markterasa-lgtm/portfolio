@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mark Terasa portfolio</title>
+<meta name="claude:search" content="A one-page freelancer portfolio for a remote bookkeeping, reconciliation and automation support specialist. Visitors tick lines on an interactive bank reconciliation in the hero, run a sample workflow and inspect each node's data, and browse services, case studies, process, experience timeline, tools and an email contact. Aluminium grey, black and orange with subtle animation, like a personal resume website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141517);--ink:light-dark(#111214,#ececee);--mute:light-dark(#5b5e66,#a3a6ae);--line:light-dark(#dfe0e4,#2a2c31);--al:light-dark(#e9eaec,#1c1d21);--or:#ff4f00;--orink:light-dark(#d84300,#ff6a26);--night:#111214}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+::selection{background:var(--or);color:#fff}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Geist,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.or{background:var(--or);color:#fff}
+.btn.line{border-color:currentColor;background:transparent;color:inherit}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--night) 88%,transparent);backdrop-filter:blur(10px);color:#ececee}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:62px;padding-inline:max(5vw,18px);max-width:none}
+nav .me{font-weight:600;margin-right:auto;text-decoration:none;white-space:nowrap}
+nav .me span{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--or);margin-right:9px}
+nav .scroll{display:flex;gap:22px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}nav .scroll a{flex:none}
+nav .scroll a{text-decoration:none;font-size:15px;color:#b9bbc2;padding:10px 0}
+nav .scroll a:hover{color:#fff}
+@media(max-width:700px){nav .me{display:none}nav .scroll{gap:18px}}
+</style>
+<nav><div class="wrap"><a class="me" href="#top"><span></span>Mark Terasa</a><div class="scroll"><a href="#services">Services</a><a href="#work">Work</a><a href="#automation">Automation</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--night);color:#ececee;padding-top:clamp(40px,6vw,90px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:end}
+.hero h1{font-size:clamp(44px,6.6vw,86px);letter-spacing:-.04em;margin-bottom:22px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero .say{font-size:19px;color:#b9bbc2;max-width:46ch;margin:0 0 30px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:clamp(40px,6vw,90px)}
+.hero .btn.line{color:#ececee}
+.desk{position:relative;height:clamp(380px,44vw,540px)}
+.paper{position:absolute;background:#fbfbfa;color:#111214;border-radius:6px 6px 0 0;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);padding:22px 22px 0;font-size:13.5px}
+.p1{left:0;right:52%;bottom:0;top:14%;transform:rotate(-3deg);transform-origin:bottom left}
+.p2{left:40%;right:0;bottom:0;top:0;transform:rotate(2deg);transform-origin:bottom right}
+.paper h3{font-size:15px;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.paper h3 small{font-weight:500;color:#6b6e76;font-size:12.5px}
+.paper .sub{color:#6b6e76;font-size:12.5px;margin-bottom:12px}
+.ln{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ececef}
+.p2 .ln{cursor:pointer;border-radius:6px;transition:background .2s}.p2 .ln:hover{background:#fff3ec}.ln i{width:18px;height:18px;border-radius:50%;border:1.5px solid #c9cbd1;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.ln i svg{width:11px;height:11px;opacity:0;transition:opacity .3s}
+.ln.on i{background:var(--or);border-color:var(--or)}.ln.on i svg{opacity:1}
+.p1 .ln{grid-template-columns:minmax(0,1fr) auto}
+.diff{margin-top:12px;display:flex;justify-content:space-between;align-items:center;background:#111214;color:#fff;border-radius:10px;padding:12px 14px}
+.diff b{font:500 22px "Geist Mono",monospace}
+.diff span{font-size:12.5px;color:#b9bbc2}
+.stamp{position:absolute;right:5%;bottom:30%;transform:rotate(-9deg);border:2.5px solid var(--or);color:var(--or);font-weight:700;font-size:15px;padding:6px 12px;border-radius:8px;background:rgba(255,79,0,.06);opacity:0;transition:opacity .4s}
+.stamp.on{opacity:1}
+.tagl{font-size:14px;color:#8d9098;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:18px}.tagl button{background:none;border:1px solid #3a3c43;color:#ececee;border-radius:999px;min-height:34px;padding:0 14px;font:500 13px Geist,sans-serif;cursor:pointer}.tagl button:hover{border-color:var(--or)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .cta{padding-bottom:8px}.desk{height:420px}}
+@media(max-width:560px){.p1{display:none}.p2{left:4%;right:4%;top:28px;transform:rotate(1.5deg)}.desk{height:400px}.stamp{bottom:22%}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Your books, matched to the <em>cent</em>.</h1>
+    <p class="say">I'm Mark Christian Jay Terasa, a remote bookkeeping and reconciliation specialist in the Philippines. I've spent nearly three years supporting US clients, most recently reconciling daily 401(k) contribution files against payroll.</p>
+    <div class="cta"><a class="btn or" href="#contact">Email me</a><a class="btn line" href="#work">See my work</a></div>
+  </div>
+  <div>
+  <div class="desk" aria-label="Illustration: a bank statement and a ledger being reconciled until the difference is zero">
+    <div class="paper p1"><h3>Bank statement <small>Dec 1 – 31</small></h3><div class="sub">Operating account ····4821</div><div id="bank"></div></div>
+    <div class="paper p2"><h3>Ledger <small>Sample</small></h3><div class="sub">Match each line to the statement</div><div id="book"></div>
+      <div class="diff"><span>Difference</span><b class="num" id="dv">$0.00</b></div></div>
+    <div class="stamp" id="stamp">Reconciled</div>
+  </div>
+  </div>
+</div></header>
+
+<style>
+.state{background:var(--al)}
+.state p{font-size:clamp(26px,3.4vw,42px);line-height:1.2;letter-spacing:-.02em;font-weight:500;margin:0;max-width:24ch}
+.state p span{color:var(--mute)}
+</style>
+<section class="band state"><div class="wrap">
+  <p>I make sure the numbers in your books match the numbers in your bank. <span>When they don't, I find out why, fix it, and leave a note so you know what changed.</span></p>
+</div></section>
+
+<style>
+.svc h2{margin-bottom:clamp(28px,4vw,48px)}
+.menu{border-top:1.5px solid var(--ink)}
+.menu .it{transition:background .25s,padding .25s;border-radius:12px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,.9fr);gap:clamp(16px,3vw,40px);padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.menu .it:hover{background:var(--al);padding-inline:18px}.menu h3{font-size:clamp(22px,2.4vw,28px);transition:color .2s}.menu .it:hover h3{color:var(--orink)}
+.menu p{margin:0;color:var(--mute)}
+.menu ul{margin:0;padding:0;list-style:none;font-size:15px}
+.menu li{padding:3px 0}
+.menu li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--or);margin-right:10px;vertical-align:2px}
+@media(max-width:780px){.menu .it{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
+<section class="band svc" id="services"><div class="wrap">
+  <h2>What I can take off your plate</h2>
+  <div class="menu" id="menu"></div>
+</div></section>
+
+<style>
+.case{background:var(--night);color:#ececee}
+.case .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.case h2{margin-bottom:18px}
+.case .who{color:var(--or);font-weight:600;margin:0 0 14px}
+.case p{color:#b9bbc2;margin:0 0 20px;max-width:52ch}
+.case dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin:26px 0 0}
+.case dt{font-size:14px;color:#8d9098}
+.case dd{margin:2px 0 0;font-weight:500}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);align-items:center;gap:0}
+.srcs{display:grid;gap:12px}
+.src{background:#1c1d21;border:1px solid #2a2c31;border-radius:14px;padding:16px 18px}
+.src b{display:block}
+.src span{font-size:14px;color:#8d9098}
+.flow svg{width:54px;height:100%;min-height:220px}
+.wire path{stroke-dasharray:6 6;animation:flow 1.2s linear infinite}@keyframes flow{to{stroke-dashoffset:-24}}.src{transition:border-color .25s,transform .25s}.src:hover{border-color:var(--or);transform:translateX(4px)}.match{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,79,0,.18)}}.match{background:var(--or);color:#fff;border-radius:18px;padding:24px;text-align:left}
+.match b{display:block;font-size:clamp(40px,5vw,60px);letter-spacing:-.04em;line-height:1}
+.match span{display:block;margin-top:8px;font-size:15px;color:#ffe7db}
+@media(max-width:880px){.case .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.flow{grid-template-columns:minmax(0,1fr)}.flow svg{display:none}.match{margin-top:12px}}
+</style>
+<section class="band case" id="work"><div class="wrap">
+  <div>
+    <p class="who">Client work at Murphy Collective Co.</p>
+    <h2>Daily 401(k) contribution reconciliation</h2>
+    <p>For a US retirement benefits client, every contribution file had to agree with payroll and the plan provider before money reached a participant's account. I matched them every day, traced each mismatch across files, portals and spreadsheets, and flagged errors before files were finalised.</p>
+    <dl><div><dt>Role</dt><dd>Retirement Benefits Support Specialist</dd></div><div><dt>When</dt><dd>Mar 2025 – Feb 2026</dd></div><div><dt>Also handled</dt><dd>100+ client emails a day</dd></div></dl>
+  </div>
+  <div class="flow" aria-label="Diagram: payroll file, provider records and contribution file are matched into one aligned result">
+    <div class="srcs"><div class="src"><b>Payroll file</b><span>Deductions per employee</span></div><div class="src"><b>Plan provider</b><span>Records in the portal</span></div><div class="src"><b>Contribution file</b><span>What gets sent</span></div></div>
+    <svg class="wire" viewBox="0 0 54 220" preserveAspectRatio="none" fill="none" stroke="#ff4f00" stroke-width="2"><path d="M0 36 C30 36 24 110 54 110"/><path d="M0 110 H54"/><path d="M0 184 C30 184 24 110 54 110"/></svg>
+    <div class="match"><b>100%</b><span>data alignment across client accounts, every file</span></div>
+  </div>
+</div></section>
+
+<style>
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,64px);align-items:center}
+.app .who{color:var(--orink);font-weight:600;margin:0 0 14px}
+.app h2{margin-bottom:18px}
+.app p{color:var(--mute);margin:0 0 16px}
+.app ul{margin:0;padding-left:20px}
+.app li{margin:6px 0}
+.screen{background:var(--al);border-radius:22px;padding:clamp(14px,2.4vw,26px)}
+.win{background:#fff;color:#111214;border-radius:14px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35);overflow:hidden}
+.win .bar{display:flex;gap:6px;padding:12px 14px;border-bottom:1px solid #ececef}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#d9dbe0}
+.win .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px}
+.win h4{margin:0 0 10px;font-size:14px}
+.rec .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:7px 0;border-top:1px solid #f0f0f2}
+.rec .r.t{font-weight:600;border-top:1.5px solid #111214}
+.rec .ok{color:#d84300}
+.gl .g{font-size:13.5px;margin:8px 0}
+.gl .g div{height:8px;background:#ececef;border-radius:8px;margin-top:5px;overflow:hidden}
+.gl .g i{display:block;height:100%;background:#111214;border-radius:8px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.screen small{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+@media(max-width:880px){.app .wrap{grid-template-columns:minmax(0,1fr)}.app .screen{order:2}}
+@media(max-width:480px){.win .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band app"><div class="wrap">
+  <div class="screen">
+    <div class="win"><div class="bar"><i></i><i></i><i></i></div>
+      <div class="in">
+        <div class="rec"><h4>Reconcile · Bank account</h4><div id="rec"></div></div>
+        <div class="gl"><h4>Savings goals</h4><div id="goals"></div></div>
+      </div>
+    </div>
+    <small>Simplified view of the app, with sample numbers</small>
+  </div>
+  <div>
+    <p class="who">Personal project, 2026</p>
+    <h2>A finance app I designed and built</h2>
+    <p>To run my own money across semi-monthly pay periods, I built a React app with AI-assisted development.</p>
+    <ul>
+      <li>Bank reconciliation modelled on QuickBooks Online: statement balance, cleared vs uncleared, difference check, tagged adjustments</li>
+      <li>Every transfer balanced, each debit matched by a credit</li>
+      <li>Tracks accounts, bills, debts and savings goals</li>
+      <li>I wrote the specs, reported bugs with steps to reproduce, and tested each fix on desktop and phone</li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+.auto{background:var(--night);color:#ececee}
+.auto .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:center}
+.auto .who{color:var(--or);font-weight:600;margin:0 0 14px}
+.auto h2{margin-bottom:18px}
+.auto p{color:#b9bbc2;margin:0 0 16px;max-width:52ch}
+.auto ul{margin:0;padding-left:20px;color:#d6d7db}
+.auto li{margin:6px 0}
+.canvas{position:relative;background:#1a1b1f;border:1px solid #2a2c31;border-radius:20px;padding:clamp(18px,3vw,30px);background-image:radial-gradient(#2e3036 1px,transparent 1px);background-size:18px 18px}
+.nodes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,28px);position:relative}
+.node{cursor:pointer;transition:border-color .25s,transform .25s;font:inherit;color:inherit;text-align:left;width:100%;position:relative;background:#232429;border:1.5px solid #3a3c43;border-radius:14px;padding:14px 12px;min-height:118px}
+.node:hover{transform:translateY(-3px)}.node.sel{outline:2px solid #ececee;outline-offset:3px}.node.run{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,79,0,.15)}
+.node svg{width:26px;height:26px;stroke:#ececee;fill:none;stroke-width:1.7;margin-bottom:8px}
+.node.run svg{stroke:var(--or)}
+.node b{display:block;font-size:14.5px;line-height:1.25}
+.node span{display:block;font-size:12.5px;color:#8d9098;margin-top:4px}
+.node:not(:last-child)::after{content:"";position:absolute;top:50%;right:calc(-1 * clamp(14px,2.4vw,28px));width:clamp(14px,2.4vw,28px);height:2px;background:#4a4c53}
+.node.run:not(:last-child)::after{background:var(--or)}
+.abar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.abar .btn{min-height:44px}.io{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.io div{background:#111214;border:1px solid #2a2c31;border-radius:12px;padding:12px 14px;font:13px/1.55 'Geist Mono',monospace;color:#d6d7db;white-space:pre-wrap;overflow-wrap:anywhere;min-height:110px}.io h4{margin:0 0 6px;font:600 13px Geist,sans-serif;color:#8d9098}.runlog{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:#8d9098}
+.runlog b{color:#ececee;font-weight:500}
+@media(max-width:880px){.auto .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.nodes{grid-template-columns:repeat(2,minmax(0,1fr))}.node:nth-child(2)::after{display:none}}
+</style>
+<section class="band auto" id="automation"><div class="wrap">
+  <div>
+    <p class="who">Personal project, 2026</p>
+    <h2>Automation VA lab</h2>
+    <p>I'm moving into workflow automation, so I built my own training app to practise the way Zapier, Make and n8n work, with no real accounts at risk.</p>
+    <ul>
+      <li>Node canvas where I build workflows: triggers, filters, paths and actions</li>
+      <li>Simulator that runs a workflow step by step and shows each node's input and output</li>
+      <li>Practice world with a pretend inbox, phone, contacts, sheet and calendar to automate</li>
+      <li>Error handling practice: break a step and fix the failed run</li>
+      <li>Cost calculator comparing Zapier tasks, Make operations and n8n executions</li>
+    </ul>
+  </div>
+  <figure class="canvas" style="margin:0" aria-label="Illustration of a workflow: new form entry, filter, add row to sheet, send email">
+    <div class="nodes" id="nodes"></div>
+    <div class="abar"><button class="btn or" id="runwf" type="button">Run workflow</button><span style="font-size:14px;color:#8d9098">Tap a node to see its data</span></div>
+    <div class="io"><div><h4 id="iot">Input</h4><span id="ioin"></span></div><div><h4>Output</h4><span id="ioout"></span></div></div>
+    <figcaption class="runlog"><span id="runtxt">Sample workflow and data</span><span><b id="runstep">Ready</b></span></figcaption>
+  </figure>
+</div></section>
+
+<style>
+.proc{background:var(--al)}
+.proc h2{margin-bottom:clamp(28px,4vw,48px);max-width:18ch}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.steps div{padding:22px 22px 0 0;transition:transform .25s}.steps div:hover{transform:translateY(-4px)}.steps div:hover h3{color:var(--orink)}
+.steps b{display:block;font:500 15px "Geist Mono",monospace;color:var(--orink);margin-bottom:12px}
+.steps h3{font-size:22px;margin-bottom:8px}
+.steps p{margin:0;color:var(--mute);font-size:16px}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proc" id="process"><div class="wrap">
+  <h2>How we'd work together</h2>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<style>
+.exp h2{margin-bottom:10px}
+.exp .lede{color:var(--mute);margin:0 0 36px;max-width:60ch}
+.years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:13px;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:6px;margin-left:var(--lab)}
+.tl{--lab:clamp(150px,22vw,260px)}
+.job{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:16px 0;gap:0}
+.job .nm b{display:block}
+.job .nm span{font-size:14px;color:var(--mute)}
+.track{position:relative;height:34px}
+.track i{position:absolute;top:0;bottom:0;border-radius:8px;background:var(--ink)}
+.track i.hi{background:var(--or)}
+.job p{grid-column:2;margin:10px 0 0;color:var(--mute);font-size:15.5px}
+@media(max-width:640px){.tl{--lab:0px}.years{margin-left:0}.job{grid-template-columns:minmax(0,1fr)}.job p{grid-column:1}.track{margin-top:10px}}
+</style>
+<section class="band exp" id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lede">US-facing roles since 2022, from order processing to retirement benefits reconciliation.</p>
+  <div class="tl"><div class="years"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div><div id="jobs"></div></div>
+</div></section>
+
+<style>
+.kit{background:var(--night);color:#ececee}
+.kit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.kit h2{margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid #34363c;border-radius:999px;padding:7px 15px;font-size:15px}
+.chips span.hi{border-color:var(--or);color:#ffb08a}
+.certs{list-style:none;margin:28px 0 0;padding:0}
+.certs li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #2a2c31}
+.certs small{color:#8d9098;font-size:14px}
+.certs .prog{color:#ffb08a}
+.spec{margin:0}
+.spec div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid #2a2c31}
+.spec dt{color:#8d9098;font-size:15px}
+.spec dd{margin:0}
+@media(max-width:880px){.kit .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band kit" id="setup"><div class="wrap">
+  <div>
+    <h2>Tools and training</h2>
+    <div class="chips" id="tools"></div>
+    <ul class="certs" id="certs"></ul>
+  </div>
+  <div>
+    <h2>Remote setup</h2>
+    <dl class="spec" id="spec"></dl>
+  </div>
+</div></section>
+
+<style>
+.contact{background:var(--or);color:#fff}
+.contact h2{font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;max-width:12ch;margin-bottom:22px}
+.contact p{font-size:19px;max-width:52ch;margin:0 0 32px;color:#fff3ec}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px;border-top:2px solid rgba(255,255,255,.5);padding-top:22px}
+.mail span{font-size:clamp(18px,2.6vw,28px);font-weight:600;overflow-wrap:anywhere;margin-right:auto}
+.contact .btn.w{background:#111214;color:#fff}
+.contact .btn.line{color:#fff}
+#copied{min-height:24px;margin-top:12px;font-size:15px}
+footer{background:var(--night);color:#8d9098;padding:24px max(5vw,18px);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's get your books in order.</h2>
+  <p>Tell me what you need: monthly reconciliations, bookkeeping support, payroll data checks or help with your clients. I work remotely on US, UK or AU hours.</p>
+  <div class="mail"><span id="addr">markchristianjayterasa265@gmail.com</span><button class="btn w" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/markchristianjayterasa">LinkedIn</a></div>
+  <div id="copied" aria-live="polite"></div>
+</div></section>
+<footer><span>Mark Christian Jay Terasa · Mabalacat, Pampanga, Philippines</span><span>Remote bookkeeping and reconciliation support</span></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tick='<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 6.5l2.5 2.5L10 3.5"/></svg>';
+
+const lines=[["Dec 02","Client payment, INV-1042","4,950.00",4950],["Dec 05","Payroll deposit","8,200.00",8200],["Dec 09","Office supplies","−312.40",-312.4],["Dec 14","Software subscription","−89.00",-89],["Dec 28","Bank service fee","−15.00",-15]];
+$('bank').innerHTML=lines.map(([d,t,a])=>`<div class="ln"><span>${esc(d)}</span><span class="num">${esc(a)}</span></div>`).join('');
+$('book').innerHTML=lines.map(([d,t,a],i)=>`<div class="ln" id="l${i}" role="button" tabindex="0" aria-pressed="false"><i>${tick}</i><span>${esc(t)}</span><span class="num">${esc(a)}</span></div>`).join('');
+const fmt=n=>'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const done=new Set();let timer=null;
+const paint=()=>{lines.forEach((l,i)=>{const on=done.has(i);$('l'+i).classList.toggle('on',on);$('l'+i).setAttribute('aria-pressed',on)});const left=lines.reduce((s,l,i)=>done.has(i)?s:s+l[3],0);$('dv').textContent=(left<0?'−':'')+fmt(left);$('stamp').classList.toggle('on',done.size===lines.length);};
+const autoplay=()=>{clearTimeout(timer);done.clear();paint();if(still){lines.forEach((_,i)=>done.add(i));paint();return}let k=0;const run=()=>{done.add(k++);paint();if(k<lines.length)timer=setTimeout(run,650)};timer=setTimeout(run,700)};
+lines.forEach((_,i)=>{const el=$('l'+i);const flip=()=>{clearTimeout(timer);done.has(i)?done.delete(i):done.add(i);paint()};el.addEventListener('click',flip);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})});
+autoplay();
+
+const menu=[
+ ["Account reconciliation","Bank, credit card and payroll records matched line by line. Every difference traced and explained before the month closes.",["Monthly bank and card recs","Discrepancy investigation","Notes on every adjustment"]],
+ ["Bookkeeping support","Day-to-day entries kept tidy so month-end is quick and your reports make sense.",["Expense and bill entry","Invoices and payments","QuickBooks Online, certification in progress"]],
+ ["Payroll and 401(k) data checks","The work I did every day for a US retirement benefits client.",["Contribution file reconciliation","Payroll deduction checks","Plan provider follow-up"]],
+ ["Client and admin support","Calm, clear replies to your customers and vendors by email, chat or phone.",["Billing, refunds and orders","Data entry and record keeping","Inbox management"]],
+ ["Simple workflow automations","Repetitive admin steps turned into small automations, so forms, sheets and emails stay in sync without copy and paste.",["Form entries to sheets and email","Lead and request routing","Zapier, Make and n8n style workflows"]]
+];
+$('menu').innerHTML=menu.map(([t,d,l])=>`<div class="it"><h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const rec=[["Statement ending balance","12,733.60"],["Cleared payments","−416.40"],["Cleared deposits","13,150.00"],["Difference","0.00"]];
+$('rec').innerHTML=rec.map(([k,v],i)=>`<div class="r${i==3?' t':''}"><span>${esc(k)}</span><span class="num${i==3?' ok':''}">${esc(v)}</span></div>`).join('');
+const goals=[["Emergency fund",62],["School fund",45],["Debt payoff",80]];
+$('goals').innerHTML=goals.map(([n,p])=>`<div class="g">${esc(n)} · ${p}%<div><i data-w="${p}" style="width:${still?p:0}%"></i></div></div>`).join('');
+const fill=()=>document.querySelectorAll('#goals i').forEach(i=>i.style.width=i.dataset.w+'%');
+if(!still&&'IntersectionObserver' in window){const gio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){fill();gio.disconnect()}},{threshold:.4});gio.observe($('goals'))}else fill();
+
+const steps=[["Step 1","Short call","You show me your accounts, tools and what is behind."],["Step 2","Access and scope","You share view access. We agree what I handle and when."],["Step 3","Catch up and reconcile","I clean up the backlog and match every account to its statement."],["Step 4","Monthly rhythm","Regular entries, reconciliations and a short note on what changed."]];
+$('steps').innerHTML=steps.map(([n,t,d])=>`<div><b>${esc(n)}</b><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const y0=2022,span=5;const pos=(y,m)=>((y-y0)+(m-1)/12)/span*100;
+const jobs=[
+ ["Murphy Collective Co.","Retirement Benefits Support Specialist (401k)","Mar 2025 – Feb 2026",[2025,3],[2026,2],1,"Reconciled daily 401(k) contribution files against payroll and plan-provider records at 100% data alignment, and was the phone contact for clients and plan administrators."],
+ ["iQor","Customer Solutions Consultant","Apr 2026 – Dec 2026",[2026,4],[2026,12],0,"Handled US internet customers' account and technical issues end to end and kept complete case notes across several systems."],
+ ["Sutherland Global Services","Customer Service Specialist","Sep 2024 – Apr 2025",[2024,9],[2025,4],0,"Resolved order, billing, refund and product issues by voice and chat, within policy."],
+ ["iQor","Customer Solutions Consultant","Nov 2022 – Dec 2023",[2022,11],[2023,12],0,"Entered and verified orders, product codes, shipping and billing details with high accuracy."]
+];
+$('jobs').innerHTML=jobs.map(([c,r,w,a,b,hi,d])=>{const l=pos(...a),rgt=pos(b[0],b[1]+1);return `<div class="job"><div class="nm"><b>${esc(c)}</b><span>${esc(r)} · ${esc(w)}</span></div><div class="track"><i class="${hi?'hi':''}" style="left:${l}%;width:${Math.max(rgt-l,2)}%"></i></div><p>${esc(d)}</p></div>`}).join('');
+
+const tools=[["QuickBooks Online",1],["Microsoft Excel",1],["Google Sheets",1],["Salesforce",0],["Google Workspace",0],["Microsoft 365",0],["Zoom, Meet, Teams",0],["Canva",0],["Zapier, Make, n8n (practising)",0],["ChatGPT and Claude",0],["Grammarly",0]];
+$('tools').innerHTML=tools.map(([t,h])=>`<span class="${h?'hi':''}">${esc(t)}</span>`).join('');
+const certs=[["QuickBooks Online Certification","In progress",1],["Microsoft Excel Fundamentals","Coursera, 2026",0],["Microsoft 365 Fundamentals","Coursera, 2026",0],["Basic Accounting","Intuit / Coursera, 2026",0],["Senior High School, ABM strand","Jocson College Inc., 2024",0]];
+$('certs').innerHTML=certs.map(([t,s,p])=>`<li><span>${esc(t)}</span><small class="${p?'prog':''}">${esc(s)}</small></li>`).join('');
+const spec=[["Internet","Converge Fiber 150 Mbps, Globe 5G hotspot as backup"],["Power","APC UPS 1100VA, about 3 hours, plus building generator"],["Equipment","MacBook Air M2"],["Workspace","Dedicated, quiet home office"],["Hours","US (EST/PST), UK and AU time zones"],["Languages","English (fluent), Filipino (native)"]];
+$('spec').innerHTML=spec.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+
+
+const ico={form:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',filt:'<svg viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg>',sheet:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></svg>',mail:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'};
+const nodes=[["form","New form entry","Trigger"],["filt","Only new clients","Filter"],["sheet","Add row to sheet","Action"],["mail","Send welcome email","Action"]];
+const io=[
+ ['(waits for a form)','name: Ana Cruz\nemail: ana@example.com\ntype: New client\nneed: Monthly bookkeeping'],
+ ['name: Ana Cruz\ntype: New client','Passed: type is New client\nContinue to next step'],
+ ['name: Ana Cruz\nemail: ana@example.com\nneed: Monthly bookkeeping','Sheet: Client leads\nRow 42 added\nDate: today'],
+ ['to: ana@example.com\nname: Ana Cruz','Email sent: "Thanks, Ana! Here are the next steps."']];
+$('nodes').innerHTML=nodes.map(([k,t,r],i)=>`<button type="button" class="node" id="n${i}">${ico[k]}<b>${esc(t)}</b><span>${esc(r)}</span></button>`).join('');
+const pick=i=>{nodes.forEach((_,j)=>$('n'+j).classList.toggle('sel',j===i));$('iot').textContent='Input · '+nodes[i][1];$('ioin').textContent=io[i][0];$('ioout').textContent=io[i][1];};
+const lightN=k=>{nodes.forEach((_,i)=>$('n'+i).classList.toggle('run',i<k));$('runstep').textContent=k===0?'Ready':k>=nodes.length?'Run finished, 4 of 4 steps':'Running step '+k+' of 4';if(k>0)pick(Math.min(k,nodes.length)-1);};
+let wt=null;
+const runWf=()=>{clearTimeout(wt);if(still){lightN(nodes.length);return}let n=0;lightN(0);const go=()=>{n++;lightN(n);if(n<nodes.length)wt=setTimeout(go,900)};wt=setTimeout(go,300)};
+nodes.forEach((_,i)=>$('n'+i).addEventListener('click',()=>pick(i)));
+$('runwf').addEventListener('click',runWf);
+pick(0);
+if(!still&&'IntersectionObserver' in window){const aio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){runWf();aio.disconnect()}},{threshold:.5});aio.observe($('nodes'))}else lightN(nodes.length);
+
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('addr').textContent);$('copied').textContent='Email copied. Paste it into your email app.';}
+  catch(e){const r=document.createRange();r.selectNodeContents($('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Email selected. Copy it with your keyboard.';}
+});
+}
+</script>
+</body>
+</html>
