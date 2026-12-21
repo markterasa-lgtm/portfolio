@@ -128,7 +128,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
   #closer footer{position:absolute;left:0;right:0;bottom:0;background:rgba(27,18,12,.82)}
 }
 /* ============ HERO ============ */
-#hero{position:relative;background:var(--g2);color:#fff;overflow:hidden;isolation:isolate}
+#hero{position:relative;background:var(--g2);color:#fff;overflow:hidden;overflow:clip;isolation:isolate}
 .sky{position:relative;height:max(44svh,380px)}
 #sky{position:absolute;inset:0;width:100%;height:calc(100% + 16svh);z-index:0}
 .gridl{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/calc((100% - 2*var(--pad))/6) 100%;background-position:var(--pad) 0;mask-image:linear-gradient(#000 30%,transparent 90%)}
@@ -167,6 +167,37 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .phone .scr{position:relative;width:100%;height:100%;border-radius:clamp(21px,2.3vw,36px);overflow:hidden;background:var(--cream)}
 .phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
 .hphone{position:absolute;right:max(calc(var(--pad) + 64px),calc((100vw - var(--max))/2 + var(--pad) + 64px));top:calc(max(44svh,380px) - 30svh);height:min(74svh,680px);pointer-events:auto}
+/* interactive hero phone */
+.hp{transform-style:preserve-3d}
+.hp::before{display:none}
+.hp .scr{touch-action:pan-y;cursor:grab;user-select:none}
+.hp .scr:active{cursor:grabbing}
+.hp .pv{position:absolute;left:0;right:0;top:0;bottom:var(--navh,16.9%);overflow:hidden;background:#f5f4f0}
+.hp .pl{position:absolute;left:0;top:0;width:100%;opacity:0;transform:translateX(18px) scale(.985);transition:opacity .38s ease,transform .45s var(--ease);will-change:transform}
+.hp .pl.on{opacity:1;transform:none}
+.hp .pl.out{opacity:0;transform:translateX(-18px) scale(.985)}
+.hp .scr .pl img,.hp .scr .pnav img{position:static;display:block;width:100%;height:auto;inset:auto;object-fit:fill;pointer-events:none}
+.hp .pnav{position:absolute;left:0;right:0;bottom:0;z-index:3;box-shadow:0 -8px 20px -14px rgba(0,0,0,.25)}
+.navhit{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.navhit button{all:unset;cursor:pointer;border-radius:14px;transition:background .2s}
+.navhit button:hover{background:rgba(46,125,50,.08)}
+.navhit button:focus-visible{outline:2px solid var(--ember);outline-offset:-4px}
+.hlbox{position:absolute;z-index:2;border-radius:14px;pointer-events:none;opacity:0;box-shadow:0 0 0 2.5px var(--ember),0 0 0 9px rgba(242,105,59,.18),0 0 34px rgba(242,105,59,.45)}
+.htap{position:absolute;z-index:5;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(242,105,59,.9),0 6px 14px rgba(0,0,0,.25);opacity:0;pointer-events:none}
+.isl{position:absolute;z-index:6;top:1.4%;left:50%;transform:translateX(-50%);height:4.2%;min-height:20px;width:30%;border-radius:999px;background:#0a0a0a;overflow:hidden;color:#fff;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.isl-in{display:flex;align-items:center;gap:7px;height:100%;padding:0 12px 0 6px;white-space:nowrap;opacity:0}
+.isl-in svg{height:72%;aspect-ratio:1;flex:none}
+.isl-t{font-size:10.5px;font-weight:600;opacity:.7;flex:1;overflow:hidden;text-overflow:ellipsis}
+.isl-in b{font-family:Flex,Roboto;font-weight:800;font-size:13px;color:#ffc46e}
+.pbar{position:absolute;z-index:4;right:3px;top:8%;width:3px;height:10%;border-radius:3px;background:rgba(0,0,0,.28);opacity:0;transition:opacity .3s}
+.hp .scr:hover .pbar,.pbar.vis{opacity:1}
+button.float{border:0;padding:0;margin:0;font:inherit;color:inherit;text-align:left;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;appearance:none}
+.float{transition:box-shadow .25s,filter .25s}
+.float:hover,.float.lit{box-shadow:0 34px 60px -22px rgba(20,12,4,.6),0 0 0 2.5px var(--ember),0 0 30px rgba(242,105,59,.35);z-index:3}
+.float:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+.float .ftag{position:absolute;right:8px;top:8px;padding:3px 8px;border-radius:999px;background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;opacity:0;transform:translateY(-4px);transition:.2s;pointer-events:none}
+.float:hover .ftag{opacity:1;transform:none}
+.beam{position:absolute;left:0;top:0;height:3px;transform-origin:0 50%;border-radius:3px;background:linear-gradient(90deg,rgba(242,105,59,0),var(--ember),#ffc46e);opacity:0;pointer-events:none;z-index:4;filter:drop-shadow(0 0 6px rgba(242,105,59,.7))}
 .float{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 28px 56px -24px rgba(20,12,4,.55),0 0 0 1px rgba(0,0,0,.04)}
 .float img{width:100%}
 .f-sts{width:clamp(190px,16vw,250px);right:calc(100% - 26px);top:27%}
@@ -470,10 +501,18 @@ footer p{max-width:70ch}
     </form>
   </div></div></div>
   <div class="stage-hero"><div class="hphone" id="hphone">
-    <div class="phone"><div class="scr"><img src="frames/d14.webp" alt="Cutoff dashboard on a phone, sample data" width="600" height="1298"></div></div>
-    <div class="float f-sts" data-depth="1.4"><div class="bob"><img src="img/c-sts.webp" alt="Safe to spend card: ₱4,002 available until Dec 23" width="553" height="250"></div></div>
-    <div class="float f-pink" data-depth="2"><div class="bob b2"><img src="img/c-pink.webp" alt="School Fund goal card: saved ₱12,750 of ₱20,000" width="736" height="466"></div></div>
-    <div class="float f-donut" data-depth="1"><div class="bob b3"><img src="img/c-donut.webp" alt="Debt payoff progress chart" width="860" height="840"></div></div>
+    <div class="phone hp" id="hp"><div class="scr" id="hscr">
+      <div class="pv" id="pv" aria-label="Cutoff app, sample data. Scroll or tap the tabs."><div class="pl on" data-t="dashboard"><img src="img/m/dashboard.webp" alt="Cutoff Dashboard, sample data" width="600" height="5309"></div><div class="pl" data-t="accounts"><img src="img/m/accounts.webp" alt="Cutoff Accounts, sample data" width="600" height="3931" loading="lazy"></div><div class="pl" data-t="budget"><img src="img/m/budget.webp" alt="Cutoff Budget, sample data" width="600" height="5714" loading="lazy"></div><div class="pl" data-t="savings"><img src="img/m/savings.webp" alt="Cutoff Savings, sample data" width="600" height="3112" loading="lazy"></div><div class="pl" data-t="debt"><img src="img/m/debt.webp" alt="Cutoff Debt, sample data" width="600" height="2785" loading="lazy"></div>
+        <div class="hlbox" id="hlbox"></div></div>
+      <div class="pnav"><img id="pnav" src="img/m/nav-dashboard.webp" alt="" width="600" height="102"><div class="navhit" role="tablist" aria-label="App tabs"><button role="tab" data-t="dashboard" aria-label="Dashboard"></button><button role="tab" data-t="accounts" aria-label="Accounts"></button><button role="tab" data-t="budget" aria-label="Budget"></button><button role="tab" data-t="savings" aria-label="Savings"></button><button role="tab" data-t="debt" aria-label="Debt"></button></div></div>
+      <div class="htap" id="htap"></div>
+      <div class="isl" id="isl" aria-live="polite"><div class="isl-in"><svg viewBox="0 0 64 64"><use href="#cutoff"/></svg><span class="isl-t" id="islT"></span><b id="islV"></b></div></div>
+      <div class="pbar" id="pbar"></div>
+    </div></div>
+    <button class="float f-sts" data-depth="1.4" data-go="dashboard" type="button" aria-label="Open Safe to spend in the app"><div class="bob"><img src="img/c-sts.webp" alt="Safe to spend card: ₱4,002 available until Dec 23" width="553" height="250" draggable="false"></div><span class="ftag">Tap to open</span></button>
+    <button class="float f-pink" data-depth="2" data-go="savings" type="button" aria-label="Open School Fund in the app"><div class="bob b2"><img src="img/c-pink.webp" alt="School Fund goal card: saved ₱12,750 of ₱20,000" width="736" height="466" draggable="false"></div><span class="ftag">Tap to open</span></button>
+    <button class="float f-donut" data-depth="1" data-go="debt" type="button" aria-label="Open debt payoff in the app"><div class="bob b3"><img src="img/c-donut.webp" alt="Debt payoff progress chart" width="860" height="840" draggable="false"></div><span class="ftag">Tap</span></button>
+    <div class="beam" id="beam" aria-hidden="true"></div>
   </div></div>
 </section>
 
@@ -892,6 +931,57 @@ if(FINE){
 [...$('#track').children].forEach((b,k)=>b.dataset.tip='Dec '+D[k].d+' · '+peso(D[k].sts)+' safe');
 // problem chart: highlight the same day in both rows
 $$('#barsA .col').forEach((c,k)=>{const o=$$('#barsB .col')[k];const on=v=>{c.classList.toggle('hl',v);o&&o.classList.toggle('hl',v)};c.addEventListener('pointerenter',()=>on(true));c.addEventListener('pointerleave',()=>on(false));if(o){o.addEventListener('pointerenter',()=>on(true));o.addEventListener('pointerleave',()=>on(false))}});
+
+/* ===== hero phone: a real, tappable app ===== */
+(function(){const hp=$('#hp');if(!hp)return;const scr=$('#hscr'),pv=$('#pv'),nav=$('#pnav'),hl=$('#hlbox'),tap=$('#htap'),isl=$('#isl'),bar=$('#pbar');
+const T={dashboard:{H:3451,box:[200,210,160,118],at:150,isl:['Safe to spend','₱4,002']},accounts:{H:2555,box:[28,183,334,265],at:120,isl:['Net worth','₱37,186']},budget:{H:3714,box:[28,183,334,150],at:120,isl:['Budgeted','₱14,827']},savings:{H:2023,box:[29,405,332,570],at:360,isl:['School Fund','64%']},debt:{H:1810,box:[28,405,334,330],at:330,isl:['Debt paid off','44%']}};
+const ORDER=['dashboard','savings','debt','budget','accounts'];
+Object.keys(T).forEach(k=>{const im=new Image();im.src='img/m/nav-'+k+'.webp'});
+let cur='dashboard',y=0,tw=null,auto=null,idle=0,vis=true,busy=false;
+const k=()=>scr.clientWidth/390;const navH=()=>scr.clientWidth*102/600;
+const vh=()=>(scr.clientHeight-navH())/k();const maxY=t=>Math.max(0,T[t].H-vh());
+function layer(t){return pv.querySelector('.pl[data-t="'+t+'"]')}
+function render(){const L=layer(cur);L.style.translate='0 '+(-y*k())+'px';const m=maxY(cur);const r=m?y/m:0;bar.style.top=(8+r*72)+'%';hl.style.translate='0 '+(-y*k())+'px'}
+function setY(v,dur=0,ease='power2.inOut'){v=Math.max(0,Math.min(maxY(cur),v));if(tw)tw.kill();if(!dur||RM||!G){y=v;render();return Promise.resolve()}const o={v:y};return new Promise(res=>{tw=gsap.to(o,{v,duration:dur,ease,onUpdate:()=>{y=o.v;render()},onComplete:res})})}
+function island(t){const [a,b]=T[t].isl;$('#islT').textContent=a;$('#islV').textContent=b;if(!G||RM){isl.querySelector('.isl-in').style.opacity=1;return}
+  gsap.timeline().to(isl,{width:'86%',height:'6.2%',duration:.45,ease:'back.out(1.5)'}).to('.isl-in',{opacity:1,duration:.2},'-=.15').to('.isl-in',{opacity:0,duration:.2},'+=1.9').to(isl,{width:'30%',height:'4.2%',duration:.4,ease:'power3.inOut'})}
+function go(t,opts={}){if(!T[t])return Promise.resolve();const same=t===cur;hl.style.opacity=0;
+  $$('.navhit button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  $$('.float').forEach(f=>f.classList.toggle('lit',f.dataset.go===t&&!!opts.lit));
+  if(!same){const old=layer(cur);old.classList.remove('on');old.classList.add('out');setTimeout(()=>old.classList.remove('out'),460);cur=t;y=0;const L=layer(t);L.classList.add('on');nav.src='img/m/nav-'+t+'.webp';render()}
+  island(t);
+  const b=T[t].box;hl.style.left=b[0]*k()+'px';hl.style.top=b[1]*k()+'px';hl.style.width=b[2]*k()+'px';hl.style.height=b[3]*k()+'px';
+  return setY(opts.to!=null?opts.to:(opts.lit?T[t].at-40:0),opts.lit?1:.5).then(()=>{if(opts.lit&&G&&!RM){gsap.fromTo(hl,{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.35,ease:'back.out(2)'});gsap.to(hl,{opacity:0,duration:.5,delay:1.8})}})}
+function tapAt(t){const i=['dashboard','accounts','budget','savings','debt'].indexOf(t);const w=scr.clientWidth;const x=(i+.5)*w/5,yy=scr.clientHeight-navH()/2;if(!G||RM)return Promise.resolve();
+  return new Promise(res=>{gsap.timeline({onComplete:res}).set(tap,{left:x,top:yy}).fromTo(tap,{opacity:0,scale:1.6},{opacity:1,scale:1,duration:.25}).to(tap,{scale:.75,duration:.1}).to(tap,{scale:1.9,opacity:0,duration:.35})})}
+$$('.navhit button').forEach(b=>b.addEventListener('click',()=>{stopAuto();go(b.dataset.t)}));
+// wheel + drag inside the phone scroll the app, not the page (only while there is room)
+scr.addEventListener('wheel',e=>{const m=maxY(cur);if(!m)return;const d=e.deltaY/k();if((d>0&&y>=m-1)||(d<0&&y<=1))return;e.preventDefault();stopAuto();setY(y+d*.9,.25,'power2.out');bar.classList.add('vis');clearTimeout(bar._t);bar._t=setTimeout(()=>bar.classList.remove('vis'),700)},{passive:false});
+let dr=null;scr.addEventListener('pointerdown',e=>{if(e.target.closest('.navhit'))return;dr={y0:e.clientY,v0:y,t:performance.now(),last:e.clientY,vel:0};scr.setPointerCapture(e.pointerId);stopAuto()});
+scr.addEventListener('pointermove',e=>{if(!dr)return;const dy=(dr.y0-e.clientY)/k();const now=performance.now();dr.vel=(dr.last-e.clientY)/k()/Math.max(1,now-dr.t);dr.t=now;dr.last=e.clientY;setY(dr.v0+dy)});
+const endDr=()=>{if(!dr)return;const v=dr.vel;dr=null;if(Math.abs(v)>.05)setY(y+v*420,.9,'power3.out')};scr.addEventListener('pointerup',endDr);scr.addEventListener('pointercancel',endDr);
+// floats: tap opens that spot in the app; drag them and they spring back
+function beamTo(f){const st=$('#hphone').getBoundingClientRect(),a=f.getBoundingClientRect(),b=hl.getBoundingClientRect();if(!G||RM)return;const x1=a.left+a.width/2-st.left,y1=a.top+a.height/2-st.top,x2=b.left+b.width/2-st.left,y2=b.top+b.height/2-st.top;const L=Math.hypot(x2-x1,y2-y1),ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;
+  gsap.fromTo('#beam',{left:x1,top:y1,width:L,rotation:ang,scaleX:0,opacity:1},{scaleX:1,duration:.4,ease:'power2.out'});gsap.to('#beam',{opacity:0,duration:.4,delay:.9})}
+$$('.float').forEach(f=>{let st=null;
+  f.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,m:false};f.setPointerCapture(e.pointerId);if(G)gsap.to(f,{scale:.96,duration:.12})});
+  f.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(Math.hypot(dx,dy)>6)st.m=true;if(st.m&&G)gsap.set(f,{x:dx,y:dy,rotation:dx*.04})});
+  f.addEventListener('pointerup',()=>{if(!st)return;const moved=st.m;st=null;if(G)gsap.to(f,{x:0,y:0,rotation:0,scale:1,duration:.9,ease:'elastic.out(1,.45)'});if(!moved){stopAuto();go(f.dataset.go,{lit:true}).then(()=>beamTo(f))}});
+  f.addEventListener('pointercancel',()=>{st=null;G&&gsap.to(f,{x:0,y:0,rotation:0,scale:1,duration:.6,ease:'elastic.out(1,.45)'})});
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopAuto();go(f.dataset.go,{lit:true}).then(()=>beamTo(f))}})});
+// 3D tilt of the phone with the mouse
+if(G&&!RM&&matchMedia('(pointer:fine)').matches){const rx=gsap.quickTo(hp,'rotationX',{duration:.8,ease:'power3'}),ry=gsap.quickTo(hp,'rotationY',{duration:.8,ease:'power3'});gsap.set(hp,{transformPerspective:1400});
+  $('#hero').addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;ry(nx*10);rx(-ny*7)});$('#hero').addEventListener('pointerleave',()=>{rx(0);ry(0)})}
+// self-running tour: taps tabs, scrolls, lights the matching card
+const wait=ms=>new Promise(r=>setTimeout(r,ms));let tourOn=false,tourId=0;
+async function tour(){const id=++tourId;tourOn=true;await wait(2600);let i=0;while(tourOn&&id===tourId){if(!vis){await wait(600);continue}const t=ORDER[i%ORDER.length];
+    if(t!==cur){await tapAt(t);if(!tourOn||id!==tourId)break}await go(t,{lit:t!=='budget'&&t!=='accounts'});if(!tourOn||id!==tourId)break;
+    await wait(900);await setY(Math.min(maxY(t),T[t].at+520),2.4,'sine.inOut');if(!tourOn||id!==tourId)break;await wait(500);await setY(0,1,'power2.inOut');await wait(700);i++}}
+function stopAuto(){tourOn=false;tourId++;clearTimeout(auto);auto=setTimeout(()=>{if(!RM)tour()},9000)}
+onView($('#hero'),()=>{vis=true},()=>{vis=false});
+addEventListener('resize',()=>{render()});
+go('dashboard');if(!RM)setTimeout(tour,1200);
+})();
 })();
 </script>
 </body>
