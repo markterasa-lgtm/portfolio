@@ -47,6 +47,10 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 @keyframes rvFx{from{opacity:0;transform:perspective(1600px) rotateX(9deg) translateY(30px) scale(.975)}}
 @keyframes rvFl{from{opacity:0;transform:translateX(-26px)}}
 .rm .rv{opacity:1!important;animation:none!important}
+/* ---- section title word reveal ---- */
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.wd>i{display:inline-block;font-style:inherit;transform:translateY(105%);transition:transform .6s cubic-bezier(.2,.85,.25,1);transition-delay:calc(var(--w,0)*38ms + 80ms)}
+.act .wd>i,.rm .wd>i{transform:none}
 /* ---- hover + interaction layer ---- */
 .sec{isolation:isolate}
 .sec::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),rgba(253,186,77,.16),transparent 60%)}
@@ -117,8 +121,9 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
   .ins .shot{height:470px!important}
   .pl-view{height:520px!important}
   .sky{height:44svh!important}
+  .ridge{height:12svh!important}
   .hphone{top:14svh!important;height:min(74svh,680px)!important}
-  .giant{font-size:min(16vw,30svh)!important;top:calc(68px + 2svh)!important}
+  .giant{font-size:min(15vw,24svh)!important;top:calc(68px + 3svh)!important;left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))!important;right:auto!important;text-align:left!important}
   #closer{flex-direction:column;justify-content:center;padding-bottom:0}
   #closer footer{position:absolute;left:0;right:0;bottom:0;background:rgba(27,18,12,.82)}
 }
@@ -127,12 +132,15 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .sky{position:relative;height:max(44svh,380px)}
 #sky{position:absolute;inset:0;width:100%;height:calc(100% + 16svh);z-index:0}
 .gridl{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) 0 0/calc((100% - 2*var(--pad))/6) 100%;background-position:var(--pad) 0;mask-image:linear-gradient(#000 30%,transparent 90%)}
-.sunball{position:absolute;left:50%;top:0;width:clamp(110px,13vw,200px);aspect-ratio:1;z-index:2;transform:translate(-50%,0);pointer-events:none}
-.sunball .halo{position:absolute;inset:-110%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.7) 0,rgba(253,186,77,.32) 22%,rgba(242,105,59,.1) 42%,transparent 66%)}
+.sunpar{position:absolute;inset:0;z-index:2;pointer-events:none}
+.sunball{position:absolute;left:50%;top:0;width:clamp(84px,9vw,150px);aspect-ratio:1;z-index:2;transform:translate(-50%,0);pointer-events:none}
+.sunball .halo{position:absolute;inset:-90%;animation:halo 5s ease-in-out infinite;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.7) 0,rgba(253,186,77,.32) 22%,rgba(242,105,59,.1) 42%,transparent 66%)}
 .sunball svg{position:relative;width:100%;height:100%;filter:drop-shadow(0 18px 44px rgba(242,105,59,.5))}
 .giant{position:absolute;left:0;right:0;top:clamp(74px,10svh,104px);z-index:3;text-align:center;font-family:Flex,Roboto;font-weight:900;font-stretch:151%;font-size:clamp(66px,16vw,270px);line-height:.8;letter-spacing:-.03em;color:rgba(255,240,218,.82);white-space:nowrap;pointer-events:none;user-select:none}
 .giant span{display:inline-block}
-.ridge{position:absolute;left:0;right:0;bottom:-2px;height:min(28svh,260px);z-index:4;pointer-events:none}
+.giant span:nth-child(4){color:transparent}
+@keyframes halo{50%{transform:scale(1.12);opacity:.85}}
+.ridge{position:absolute;left:0;right:0;bottom:-2px;height:min(15svh,130px);z-index:4;pointer-events:none}
 .ridge svg{position:absolute;inset:0;width:100%;height:100%}
 .ground{position:relative;z-index:5;background:var(--g2)}
 .ground .wrap{padding-top:4px;padding-bottom:clamp(40px,6svh,72px)}
@@ -158,18 +166,18 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .phone::before{content:"";position:absolute;top:calc(clamp(7px,.7vw,10px) + 5px);left:50%;transform:translateX(-50%);width:22%;height:2.3%;border-radius:20px;background:#0a0a0a;z-index:6}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:clamp(21px,2.3vw,36px);overflow:hidden;background:var(--cream)}
 .phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
-.hphone{position:absolute;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:calc(max(44svh,380px) - 30svh);height:min(74svh,680px);pointer-events:auto}
+.hphone{position:absolute;right:max(calc(var(--pad) + 64px),calc((100vw - var(--max))/2 + var(--pad) + 64px));top:calc(max(44svh,380px) - 30svh);height:min(74svh,680px);pointer-events:auto}
 .float{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 28px 56px -24px rgba(20,12,4,.55),0 0 0 1px rgba(0,0,0,.04)}
 .float img{width:100%}
-.f-sts{width:clamp(210px,18vw,270px);right:calc(100% - 40px);top:8%}
-.f-pink{width:clamp(210px,17vw,270px);right:calc(100% - 50px);top:47%;border-radius:12px;background:transparent}
-.f-donut{width:clamp(110px,9vw,140px);left:calc(100% - 50px);top:30%;border-radius:22px}
+.f-sts{width:clamp(190px,16vw,250px);right:calc(100% - 26px);top:27%}
+.f-pink{width:clamp(190px,16vw,250px);right:calc(100% - 26px);top:61%;border-radius:12px;background:transparent}
+.f-donut{width:clamp(96px,8vw,124px);left:calc(100% - 44px);top:63%;border-radius:22px}
 .f-sts{border-radius:12px}
 .bob{animation:bob 7s ease-in-out infinite}.bob.b2{animation-duration:8.5s;animation-delay:-2s}.bob.b3{animation-duration:6.2s;animation-delay:-4s}
 @keyframes bob{50%{translate:0 -10px}}
 .m-sts{display:none}
 @media(max-width:959px){.sky{height:max(38svh,290px)}.giant{top:clamp(80px,13svh,110px);font-size:20vw}.hphone{display:none}
-  .m-sts{display:block;position:absolute;z-index:6;left:50%;top:calc(max(38svh,290px) - 170px);width:min(72vw,280px);transform:translateX(-50%)}}
+  .m-sts{display:block;position:absolute;z-index:6;left:50%;top:calc(max(38svh,290px) - 112px);width:min(72vw,280px);transform:translateX(-50%)}}
 
 /* ============ PROBLEM ============ */
 #problem{background:var(--cream)}
@@ -208,6 +216,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 @property --top{syntax:"<color>";inherits:false;initial-value:#FFD79A}
 @property --bot{syntax:"<color>";inherits:false;initial-value:#fff5e4}
 #days{--top:#FFD79A;--bot:#fff5e4;background:linear-gradient(180deg,var(--top),var(--bot) 80%);transition:color .5s,--top .8s ease,--bot .8s ease}
+#days{position:relative;overflow:hidden}
 #days .arc{position:absolute;left:0;right:0;top:68px;height:34%;pointer-events:none;z-index:0}
 #days .arc svg{width:100%;height:100%;overflow:visible}
 #days .arc path{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:1.5;stroke-dasharray:4 8}
@@ -445,7 +454,7 @@ footer p{max-width:70ch}
 <section id="hero" aria-label="Cutoff">
   <div class="sky">
     <canvas id="sky" aria-hidden="true"></canvas><div class="gridl"></div>
-    <div class="sunball" id="sun" aria-hidden="true"><div class="halo"></div><svg viewBox="0 0 64 64"><use href="#cutoff"/></svg></div>
+    <div class="sunpar" id="sunpar" aria-hidden="true"><div class="sunball" id="sun"><div class="halo"></div><svg viewBox="0 0 64 64"><use href="#cutoff"/></svg></div></div>
     <div class="giant" id="giant" aria-hidden="true">CUTOFF</div>
     <div class="ridge" aria-hidden="true"><svg id="ridge" viewBox="0 0 1440 300" preserveAspectRatio="none"></svg></div>
     <div class="m-sts float"><img src="img/c-sts.webp" alt="Safe to spend card from the Cutoff app" width="553" height="250"></div>
@@ -653,7 +662,7 @@ $$('.sec,#closer').forEach(x=>sio.observe(x));
 // fit each section into one screen on desktop (scales the whole slide down when the window is short)
 function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk){if(w.parentElement.id==='closer')w.parentElement.style.paddingBottom='';return}const isC=w.parentElement.id==='closer',ft=isC?$('#closer footer'):null;if(isC)w.parentElement.style.paddingBottom=desk?ft.offsetHeight+'px':'';const foot=isC?ft.offsetHeight:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
   const cp=$('.ground .copy');cp.style.zoom='';if(desk){const avail=innerHeight-$('.sky').offsetHeight-24;const h=cp.scrollHeight+8;cp.style.zoom=Math.min(1,avail/h).toFixed(3)}}
-addEventListener('resize',()=>{fitAll();layoutCal&&layoutCal()});document.fonts&&document.fonts.ready.then(fitAll);addEventListener('load',fitAll);fitAll();
+addEventListener('resize',()=>{fitAll();placeSunBox();typeof gsap!=='undefined'&&introDone&&gsap.set('#sun',{y:sunY(sunR)});layoutCal&&layoutCal()});document.fonts&&document.fonts.ready.then(fitAll);addEventListener('load',fitAll);fitAll();
 const zoomOf=el=>{const w=el.closest('.wrap');return w&&w.style.zoom?parseFloat(w.style.zoom):1};
 function onView(el,on,off){hooks.set(el,{on,off});io.observe(el)}
 
@@ -677,10 +686,12 @@ const cPay=$('#cPay'),cBills=$('#cBills');
 const today=new Date();today.setHours(0,0,0,0);
 function nextPayday(d){const y=d.getFullYear(),m=d.getMonth(),day=d.getDate(),last=new Date(y,m+1,0).getDate();return day<15?new Date(y,m,15):(day<Math.min(30,last)?new Date(y,m,Math.min(30,last)):new Date(y,m+1,15))}
 const np=nextPayday(today),daysLeft=Math.max(1,Math.round((np-today)/864e5));
-let shown=0;
+let shown=0,sunR=1,skyR=1,introDone=false;
 function calc(){const v=el=>+String(el.value).replace(/[^\d]/g,'')||0;const left=v(cPay)-v(cBills);const t=left<0?left:left/daysLeft;
   $('#cOut').classList.toggle('neg',left<0);$('#cLbl').textContent=left<0?'Short before payday':'Safe a day until '+np.toLocaleDateString('en-US',{month:'short',day:'numeric'});
   $('#cDays').textContent=left<0?'':'· '+daysLeft+(daysLeft===1?' day':' days');
+  {const pay=v(cPay)||1;const r=left<0?0:Math.min(1,left/pay*1.6);sunR=.25+.75*r;skyR=left<0?.08:.35+.65*r;
+   if(introDone&&G){gsap.to('#sun',{y:sunY(sunR),duration:.9,ease:'power3.out'});const o2={p:skyP};gsap.to(o2,{p:skyR,duration:.9,ease:'power2.out',onUpdate:()=>{skyP=o2.p}})}}
   if(G){const o={v:shown};gsap.to(o,{v:t,duration:.5,ease:'power3.out',onUpdate:()=>$('#cDay').textContent=peso(o.v)})}else $('#cDay').textContent=peso(t);shown=t}
 [cPay,cBills].forEach(el=>{el.addEventListener('input',()=>{const r=el.value.replace(/[^\d]/g,'').slice(0,7);el.value=r?(+r).toLocaleString('en-US'):'';calc()});el.addEventListener('focus',()=>el.select())});calc();
 $('#cd').textContent=daysLeft===1?'1 day':daysLeft+' days';
@@ -694,18 +705,25 @@ function draw(){if(!heroVis)return requestAnimationFrame(draw);const p=skyP;cons
   cx.save();cx.scale(dpr,dpr);for(const m of motes){if(!RM){m.y-=m.s;m.a+=.02}if(m.y<-5){m.y=H0+5;m.x=Math.random()*W0}cx.globalAlpha=.3+.3*Math.sin(m.a);cx.fillStyle='#ffe3b0';cx.beginPath();cx.arc(m.x,m.y,m.r,0,7);cx.fill()}cx.restore();if(!RM)requestAnimationFrame(draw)}
 requestAnimationFrame(draw);
 onView($('#hero'),()=>{heroVis=true},()=>{heroVis=false});
-(function(){const svg=$('#ridge'),n=6,w=1440,seg=w/(n-.2);
-  const line=(base,amp,ph)=>{const pts=[];for(let c=0;c<n+1;c++){const x0=-40+c*seg+ph;pts.push([x0,base-amp]);for(let k=1;k<=15;k++){const t=k/15;pts.push([x0+t*seg*.985,base-amp+amp*(t*.9+Math.sin(k*1.7+c)*.04)])}}return pts.filter(p=>p[0]<w+60)};
-  const back=line(150,110,-120),front=line(205,105,0);const P=(pts,c)=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+(c?` L${w+60} 310 L-60 310 Z`:'');
-  svg.innerHTML=`<defs><linearGradient id="rgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d32"/><stop offset="1" stop-color="#1b5e20"/></linearGradient></defs><path d="${P(back,1)}" fill="#3f8f44" opacity=".55"/><path d="${P(front,1)}" fill="url(#rgb)"/><path id="rLine" d="${P(front,0)}" fill="none" stroke="#FDBA4D" stroke-width="2.4" vector-effect="non-scaling-stroke"/>${front.filter((p,i)=>i%16===0).map(p=>`<circle class="pd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#FFF1D6"/>`).join('')}`;
+(function(){const svg=$('#ridge'),w=1440;
+  const hill=(base,amps,ph)=>{const pts=[];for(let x=-60;x<=w+60;x+=12){let y=base;amps.forEach(([A,f],k)=>{y+=A*Math.sin(x*f+ph+k*1.9)});pts.push([x,y])}return pts};
+  const back=hill(120,[[38,.0042],[16,.011]],1.2),front=hill(178,[[30,.0035],[14,.0093]],0);
+  const P=(pts,c)=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L')+(c?` L${w+60} 310 L-60 310 Z`:'');
+  svg.innerHTML=`<defs><linearGradient id="rgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e7d32"/><stop offset=".6" stop-color="#1b5e20"/></linearGradient><linearGradient id="rgb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa56c"/><stop offset="1" stop-color="#2e7d32"/></linearGradient></defs><path id="rBack" d="${P(back,1)}" fill="url(#rgb2)" opacity=".7"/><path d="${P(front,1)}" fill="url(#rgb)"/><path id="rLine" d="${P(front,0)}" fill="none" stroke="#FDBA4D" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".9"/>`;
   const L=$('#rLine').getTotalLength();$('#rLine').style.strokeDasharray=L;$('#rLine').style.strokeDashoffset=G?L:0;})();
-$('#giant').innerHTML=[...'CUTOFF'].map(c=>`<span>${c}</span>`).join('');
+$('#giant').innerHTML=[...'CUTOFF'].map(c=>`<span>${c}</span>`).join('');placeSunBox();document.fonts&&document.fonts.ready.then(()=>{placeSunBox();typeof gsap!=='undefined'&&introDone&&gsap.set('#sun',{y:sunY(sunR)})});
 const skyH=()=>$('.sky').clientHeight;
+function oSpan(){return $$('#giant span')[3]}
+function placeSunBox(){const g=$('#giant'),o=oSpan(),sb=$('#sun'),ph=$('#hphone');if(!o)return;
+  g.style.removeProperty('font-size');
+  {const fs0=parseFloat(getComputedStyle(g).fontSize),w0=g.scrollWidth,gl=g.getBoundingClientRect().left;const desk=innerWidth>=960&&ph&&getComputedStyle(ph).display!=='none';const avail=desk?ph.getBoundingClientRect().left-gl-20:innerWidth-40;if(w0>avail)g.style.setProperty('font-size',(fs0*avail/w0).toFixed(1)+'px','important')}
+  const fs=parseFloat(getComputedStyle(g).fontSize);const w=Math.round(fs*.62);sb.style.width=w+'px';sb.style.left=(o.getBoundingClientRect().left-g.getBoundingClientRect().left+g.offsetLeft+o.offsetWidth/2)+'px'}
+const sunY=(r=1)=>{const g=$('#giant'),o=oSpan(),w=$('#sun').offsetWidth;const top=g.offsetTop+(o?o.offsetTop+o.offsetHeight*.47:0)-w/2;return top+(1-r)*(skyH()-top)*.6};
 if(G){gsap.set('#sun',{y:()=>skyH()*.8});gsap.set('#giant span',{yPercent:110,opacity:0});gsap.set('.copy h1 .ln>span',{yPercent:105});gsap.set('[data-hero]',{opacity:0,y:18});gsap.set('#hphone',{y:90,opacity:0});gsap.set('.float',{opacity:0,scale:.88});gsap.set('.pd',{scale:0,transformOrigin:'center'});
-  gsap.timeline({defaults:{ease:'power3.out'},delay:.1}).to({},{duration:2.2,onUpdate(){skyP=this.progress()*.5}},0).to('#sun',{y:()=>skyH()*.2,duration:2,ease:'power2.out'},0).to('#giant span',{yPercent:0,opacity:1,duration:1,stagger:.06},.2).to('#rLine',{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'},.3).to('.pd',{scale:1,duration:.35,stagger:.1,ease:'back.out(3)'},.9).to('.copy h1 .ln>span',{yPercent:0,duration:.9,stagger:.09},.45).to('[data-hero]',{opacity:1,y:0,duration:.7,stagger:.08},.8).to('#hphone',{y:0,opacity:1,duration:1.1},.6).to('.float',{opacity:1,scale:1,duration:.7,stagger:.1,ease:'back.out(1.6)'},1);
+  gsap.timeline({defaults:{ease:'power3.out'},delay:.1,onComplete:()=>{introDone=true}}).to({},{duration:2.2,onUpdate(){skyP=this.progress()*skyR}},0).to('#sun',{y:()=>sunY(sunR),duration:2,ease:'power2.out'},0).to('#giant span',{yPercent:0,opacity:1,duration:1,stagger:.06},.2).to('#rLine',{strokeDashoffset:0,duration:1.6,ease:'power2.inOut'},.3).to('.pd',{scale:1,duration:.35,stagger:.1,ease:'back.out(3)'},.9).to('.copy h1 .ln>span',{yPercent:0,duration:.9,stagger:.09},.45).to('[data-hero]',{opacity:1,y:0,duration:.7,stagger:.08},.8).to('#hphone',{y:0,opacity:1,duration:1.1},.6).to('.float',{opacity:1,scale:1,duration:.7,stagger:.1,ease:'back.out(1.6)'},1);
   if(matchMedia('(pointer:fine)').matches){const qs=$$('.float[data-depth]').map(f=>({x:gsap.quickTo(f.firstElementChild,'x',{duration:.9}),y:gsap.quickTo(f.firstElementChild,'y',{duration:.9}),d:+f.dataset.depth}));
     $('#hero').addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;qs.forEach(q=>{q.x(nx*18*q.d);q.y(ny*12*q.d)})})}
-}else{gsap&&gsap.set&&gsap.set('#sun',{y:()=>skyH()*.2})}
+}else{introDone=true;skyP=skyR;typeof gsap!=='undefined'&&gsap.set('#sun',{y:()=>sunY(sunR)})}
 
 /* ===== PROBLEM: two rows of daily bars, hover for details ===== */
 const DAYS=[{"d": 8, "cash": 16480.0, "bl": 11958.0, "sts": 4522.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Salary", "Security Bank", "+15,500", "Income", "in"], ["Music streaming", "Gcash", "149", "In plan", "ok"], ["Emergency Fund", "Unionbank Savings", "1,500", "Saved first", "sv"], ["School Fund", "Unionbank Bills", "750", "Saved first", "sv"], ["Holiday Trip", "Gotyme Bank", "250", "Saved first", "sv"], ["Commute + lunch", "Cash", "220", "In plan", "ok"]], "why": "Payday. ₱15,500 lands and ₱2,500 goes straight to savings goals. There's ₱16,480 in everyday accounts, and ₱11,958 of it is already planned until Dec 23: bills, groceries, commute and the laptop installment. The rest is safe to spend.", "tb": 71930}, {"d": 9, "cash": 16290.0, "bl": 11768.0, "sts": 4522.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "190", "In plan", "ok"]], "why": "Cash went down ₱190 and budget left went down the same ₱190. It was all planned, so Safe to spend holds.", "tb": 71740}, {"d": 10, "cash": 15771.0, "bl": 11249.0, "sts": 4522.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Phone Load & Data", "Gcash", "299", "In plan", "ok"], ["Commute + lunch", "Cash", "220", "In plan", "ok"]], "why": "Cash went down ₱519 and budget left went down the same ₱519. It was all planned, so Safe to spend holds.", "tb": 71221}, {"d": 11, "cash": 14136.0, "bl": 10014.0, "sts": 4122.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Grab Food", "Gcash", "245", "In plan", "ok"], ["Leisure & Wants", "Security Bank", "1,200", "₱400 over plan", "ov"], ["Commute + lunch", "Cash", "190", "In plan", "ok"]], "why": "Cash went down ₱1,635, but budget left only went down ₱1,235. The ₱400 gap was spent past the plan, so it comes out of Safe to spend.", "tb": 69586}, {"d": 12, "cash": 12826.0, "bl": 8704.0, "sts": 4122.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Groceries", "Gcash", "1,310", "In plan", "ok"]], "why": "Cash went down ₱1,310 and budget left went down the same ₱1,310. It was all planned, so Safe to spend holds.", "tb": 68276}, {"d": 13, "cash": 12406.0, "bl": 8404.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Personal Care", "Cash", "420", "₱120 over plan", "ov"]], "why": "Cash went down ₱420, but budget left only went down ₱300. The ₱120 gap was spent past the plan, so it comes out of Safe to spend.", "tb": 67856}, {"d": 14, "cash": 12186.0, "bl": 8184.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "220", "In plan", "ok"]], "why": "Cash went down ₱220 and budget left went down the same ₱220. It was all planned, so Safe to spend holds.", "tb": 67636}, {"d": 15, "cash": 11966.0, "bl": 7964.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "220", "In plan", "ok"]], "why": "Cash went down ₱220 and budget left went down the same ₱220. It was all planned, so Safe to spend holds.", "tb": 67416}, {"d": 16, "cash": 11776.0, "bl": 7774.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "190", "In plan", "ok"]], "why": "Cash went down ₱190 and budget left went down the same ₱190. It was all planned, so Safe to spend holds.", "tb": 67226}, {"d": 17, "cash": 11337.0, "bl": 7335.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Grab Food", "Gcash", "189", "In plan", "ok"], ["Commute + lunch", "Cash", "250", "In plan", "ok"]], "why": "Cash went down ₱439 and budget left went down the same ₱439. It was all planned, so Safe to spend holds.", "tb": 66787}, {"d": 18, "cash": 8948.0, "bl": 4946.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Internet bill", "Maribank", "1,699", "Bill paid", "bl"], ["Water bill", "Maribank", "480", "Bill paid", "bl"], ["Commute + lunch", "Cash", "210", "In plan", "ok"]], "why": "Cash went down ₱2,389 and budget left went down the same ₱2,389. It was all planned, so Safe to spend holds.", "tb": 64398}, {"d": 19, "cash": 7708.0, "bl": 3706.0, "sts": 4002.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Groceries", "Gcash", "1,240", "In plan", "ok"]], "why": "Cash went down ₱1,240 and budget left went down the same ₱1,240. It was all planned, so Safe to spend holds.", "tb": 63158}, {"d": 20, "cash": 5388.0, "bl": 1556.0, "sts": 3832.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Electricity bill", "Maribank", "2,320", "₱170 over estimate", "ov"]], "why": "Cash went down ₱2,320, but budget left only went down ₱2,150. The ₱170 gap was spent past the plan, so it comes out of Safe to spend.", "tb": 60838}, {"d": 21, "cash": 5138.0, "bl": 1306.0, "sts": 3832.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "250", "In plan", "ok"]], "why": "Cash went down ₱250 and budget left went down the same ₱250. It was all planned, so Safe to spend holds.", "tb": 60588}, {"d": 22, "cash": 4948.0, "bl": 1116.0, "sts": 3832.0, "bll": "Budget left until Dec 23", "tap": [280.5, 261.796875], "e": [["Commute + lunch", "Cash", "190", "In plan", "ok"]], "why": "Cash went down ₱190 and budget left went down the same ₱190. It was all planned, so Safe to spend holds.", "tb": 60398}, {"d": 23, "cash": 22480.0, "bl": 16159.0, "sts": 6321.0, "bll": "Budget left until Jan 8", "tap": [280.5, 261.796875], "e": [["Salary", "Security Bank", "+15,500", "Income", "in"], ["Emergency Fund", "Unionbank Savings", "1,500", "Saved first", "sv"], ["School Fund", "Unionbank Bills", "750", "Saved first", "sv"], ["Holiday Trip", "Gotyme Bank", "250", "Saved first", "sv"], ["Commute + lunch", "Cash", "220", "In plan", "ok"]], "why": "New cutoff. Sweldo in, savings out first. ₱16,159 is planned until Jan 8, including rent on Jan 3, so ₱6,321 is free.", "tb": 81180}];
@@ -847,6 +865,8 @@ function st(){if(!sOn)return;sx.clearRect(0,0,sv.width,sv.height);for(const s of
 onView($('#investors'),()=>{if(!sOn){sOn=true;st()}},()=>{sOn=false});
 let counted=false;onView($('.facts'),()=>{if(counted||!G)return;counted=true;$$('.fact b[data-to]').forEach(b=>{const to=+b.dataset.to,dec=+(b.dataset.dec||0),suf=b.dataset.suf||'',o={v:0};gsap.to(o,{v:to,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=o.v.toFixed(dec)+suf})})});
 
+/* ===== section titles: word-by-word reveal ===== */
+$$('.sec h2,#closer h2').forEach(h=>{let k=0;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const parts=c.textContent.split(/(\s+)/);const f=document.createDocumentFragment();parts.forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const w=document.createElement('span');w.className='wd';w.innerHTML='<i style="--w:'+(k++)+'"></i>';w.firstChild.textContent=t;f.appendChild(w)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('wd')){if(c.id==='cd'||c.children.length===0){const w=document.createElement('span');w.className='wd';const i=document.createElement('i');i.style.setProperty('--w',k++);c.replaceWith(w);i.appendChild(c);w.appendChild(i)}else walk(c)}})};walk(h)});
 /* ===== interaction layer: spotlight, tilt, magnetic, hovers ===== */
 const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
 const F1=['Safe to spend','Budget per payday','Bills with carry-over','Savings goals','Emergency fund streak','Debt payoff','Lending tracker'],F2=['Paluwagan','Freelance income','Allowance by the day','Net worth','Annual report','Monthly statement','Habits & streaks','Achievements'];
@@ -861,7 +881,7 @@ if(FINE){
   ['.dphone','#view','.pl-stage .win','.ins .win','#cal','#duo','#tilt','.eq'].forEach(q=>tilt($(q),q==='.eq'||q==='#duo'?4:7));
   $$('.btn').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.28);qy((e.clientY-r.top-r.height/2)*.4)});b.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
   // hero: the whole scene follows the mouse a little
-  const hq=[['#giant',-14,-6],['#sun',22,14],['.ridge',-8,4]].map(([q,ax,ay])=>({x:gsap.quickTo(q,'x',{duration:1.1,ease:'power3'}),y:gsap.quickTo(q,'y',{duration:1.1,ease:'power3'}),ax,ay}));
+  const hq=[['#giant',-14,-6],['#sunpar',24,12],['#rBack',-10,0]].map(([q,ax,ay])=>({x:gsap.quickTo(q,'x',{duration:1.1,ease:'power3'}),y:gsap.quickTo(q,'y',{duration:1.1,ease:'power3'}),ax,ay}));
   $('#hero').addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;hq.forEach(h=>{h.x(nx*h.ax*2);if(h.ay)h.y(ny*h.ay*2)})});
   // How: hover a step to preview it
   $$('#steps .step').forEach((s,k)=>s.addEventListener('pointerenter',()=>{clearInterval(hT);hT=false;how(k)}));
