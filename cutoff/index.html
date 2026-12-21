@@ -39,10 +39,10 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .lede{font-size:clamp(15.5px,1.15vw,17.5px);color:var(--mute);max-width:56ch}
 .kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ember);margin-bottom:10px}
 .card{background:#fff;border-radius:20px;box-shadow:0 24px 50px -36px rgba(30,20,5,.45),0 0 0 1px rgba(0,0,0,.05)}
-.rv{opacity:0;transform:translateY(28px)}
-.rv.fx{transform:perspective(1400px) rotateX(16deg) translateY(56px) scale(.95);transform-origin:50% 100%}
-.rv.fl{transform:translateX(-46px)}
-.act .rv{animation:rvIn .85s var(--ease) both;animation-delay:var(--d,0ms)}
+.rv{opacity:0;transform:translateY(18px)}
+.rv.fx{transform:perspective(1600px) rotateX(9deg) translateY(30px) scale(.975);transform-origin:50% 100%}
+.rv.fl{transform:translateX(-26px)}
+.act .rv{animation:rvIn 1s cubic-bezier(.22,.9,.3,1) both;animation-delay:var(--d,0ms)}
 @keyframes rvIn{to{opacity:1;transform:none}}
 .rm .rv{opacity:1;transform:none;animation:none}
 /* buttons */
@@ -76,7 +76,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 
 /* ============ ONE SECTION = ONE SCREEN (desktop) ============ */
 @media (min-width:960px){
-  html{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  html{scroll-padding-top:0;scroll-behavior:auto}
   #hero,.sec,#closer{scroll-snap-align:start;scroll-snap-stop:always}
   #hero{height:100svh}
   .sec,#closer{position:relative;height:100svh;padding:68px 0 0;display:flex;align-items:center;overflow:hidden}
@@ -84,7 +84,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
   .dphone{height:560px!important}
   .view{height:500px!important}
   .ins .shot{height:470px!important}
-  .pl-view{max-height:400px!important}
+  .pl-view{height:400px!important}
   .sky{height:44svh!important}
   .hphone{top:14svh!important;height:min(74svh,680px)!important}
   .giant{font-size:min(16vw,30svh)!important;top:calc(68px + 2svh)!important}
@@ -272,15 +272,18 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .win .bar i{width:10px;height:10px;border-radius:50%;background:#d6d3ca}
 .win .bar i:nth-child(1){background:#ff6b5e}.win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#28c840}
 .win .bar span{margin-left:10px}
-.pl-view{position:relative;max-height:min(44svh,420px);overflow:auto;transition:height .4s var(--ease)}
-.pl-view img{width:100%;transition:opacity .3s}
+.pl-view{position:relative;height:min(44svh,420px);overflow:hidden;background:#fff}
+.pl-view img{position:absolute;left:0;top:0;width:100%;will-change:opacity}
+.pl-side{min-height:300px}
+#plp{min-height:4.6em}
+.kv{min-height:150px;align-content:start}
 .pl-side h3{font-family:Flex,Roboto;font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1.08}
 .pl-side p{margin-top:8px;color:var(--mute);font-size:14.5px}
 .kv{margin-top:14px;display:grid;gap:8px}
 .kv div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:13.5px}
 .kv b{font-family:Flex,Roboto;font-weight:800;font-size:15px;text-align:right}
 .small{margin-top:12px;font-size:12px;color:var(--mute)}
-@media(max-width:959px){.pl-stage{grid-template-columns:1fr}.pl-view{max-height:none;overflow-x:auto}.pl-view img{width:820px;max-width:none}.split .seg b{display:none}}
+@media(max-width:959px){.pl-stage{grid-template-columns:1fr}.pl-view{height:auto;overflow-x:auto}.pl-view img{position:relative;width:820px;max-width:none}.pl-view img+img{position:absolute}.pl-side{min-height:0}.split .seg b{display:none}}
 
 /* ============ SAVE ============ */
 #save{background:linear-gradient(180deg,#fff6e8,var(--cream))}
@@ -304,8 +307,10 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 #inside .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:none}
 .ins{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4fr);gap:clamp(20px,3vw,36px);margin-top:18px;align-items:center}
 .ins .win{box-shadow:0 50px 90px -40px rgba(0,0,0,.7)}
-.ins .shot{position:relative;height:min(50svh,480px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#f5f4f0}
-.ins .shot img{width:100%;transition:opacity .3s}
+.ins .shot{position:relative;height:min(50svh,480px);overflow:hidden;background:#f5f4f0;cursor:grab;touch-action:pan-x}
+.ins .shot img.lay{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform,opacity}
+#inh,#inp{min-height:1.2em}
+#inp{min-height:7.5em}
 .sbar{height:3px;background:#e4e1d8}.sbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ember))}
 .ins h3{font-family:Flex,Roboto;font-weight:800;font-size:clamp(22px,2vw,28px)}
 .ins p{margin-top:8px;color:rgba(255,255,255,.72);font-size:15px}
@@ -491,7 +496,7 @@ footer p{max-width:70ch}
   <div class="split rv" id="split"><div class="bar" id="sbar"></div><div class="legend"><span>₱14,827 planned across 15 lines</span><span>8th payday · ₱15,500 sweldo</span></div></div>
   <div class="tabs rv" id="pltabs" role="tablist" aria-label="Budget planner groups" style="margin-top:14px"></div>
   <div class="pl-stage rv">
-    <div class="win"><div class="bar"><i></i><i></i><i></i><span id="plbar">Cutoff · Budget &amp; bills · Bills</span></div><div class="pl-view" id="plview" role="tabpanel"><img id="plimg" src="img/bp-bills.webp" alt="" width="1600" height="856"></div></div>
+    <div class="win"><div class="bar"><i></i><i></i><i></i><span id="plbar">Cutoff · Budget &amp; bills · Bills</span></div><div class="pl-view" id="plview" role="tabpanel"></div></div>
     <aside class="pl-side" aria-live="polite"><h3 id="plh"></h3><p id="plp"></p><div class="kv" id="plkv"></div><p class="small">Real app screens, sample data.</p></aside>
   </div>
 </div></section>
@@ -516,7 +521,7 @@ footer p{max-width:70ch}
 
 <!-- INSIDE -->
 <section id="inside" class="sec" aria-label="Inside the app"><div class="wrap">
-  <div class="head rv"><div><span class="kick" style="color:var(--gold)">INSIDE THE APP</span><h2>Seven real screens.</h2></div><p class="lede">Every screen shown top to bottom, same sample profile and same cutoff. It scrolls by itself; scroll inside or pick a screen anytime.</p></div>
+  <div class="head rv"><div><span class="kick" style="color:var(--gold)">INSIDE THE APP</span><h2>Seven real screens.</h2></div><p class="lede">Every screen shown top to bottom, same sample profile and same cutoff. It scrolls by itself; drag the screen or pick another anytime.</p></div>
   <div class="tabs rv" id="intabs" role="tablist"></div>
   <div class="ins rv">
     <div class="win"><div class="bar"><i></i><i></i><i></i><span id="inbar">Cutoff · Dashboard</span><em id="inpct" style="margin-left:auto;font-style:normal;font-size:11px;color:#8a877c"></em></div><div class="shot" id="inshot"><img id="inimg" alt="" width="1400" height="2060"></div><div class="sbar"><i id="inprog"></i></div></div>
@@ -602,8 +607,8 @@ const hooks=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.classList.add('in');const h=hooks.get(el);if(h&&h.on)h.on()}else{const h=hooks.get(el);if(h&&h.off)h.off()}}),{threshold:.18});
 $$('.rv').forEach(el=>io.observe(el));
 // section entrance: every section plays its entrance each time it comes on screen
-$$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').forEach(el=>{el.style.setProperty('--d',(k++*110)+'ms');if(el.matches('.duo,.view,.pl-stage,.goalwrap,.ins,.dright,.tbl,.facts,.cal'))el.classList.add('fx');else if(el.querySelector&&el.matches('.steps'))el.classList.add('fl')})});
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.35)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.35]});
+$$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').forEach(el=>{el.style.setProperty('--d',(k++*80)+'ms');if(el.matches('.duo,.view,.pl-stage,.goalwrap,.ins,.dright,.tbl,.facts,.cal'))el.classList.add('fx');else if(el.querySelector&&el.matches('.steps'))el.classList.add('fl')})});
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.12)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.12]});
 $$('.sec,#closer').forEach(x=>sio.observe(x));
 // fit each section into one screen on desktop (scales the whole slide down when the window is short)
 function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk)return;const foot=w.parentElement.id==='closer'?70:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
@@ -614,6 +619,23 @@ function onView(el,on,off){hooks.set(el,{on,off});io.observe(el)}
 
 /* nav */
 const nav=$('#nav');const ns=()=>nav.classList.toggle('solid',scrollY>innerHeight*.4);addEventListener('scroll',ns,{passive:true});ns();
+
+/* smooth one-section-at-a-time scrolling on desktop */
+const SECS=()=>[$('#hero'),...$$('.sec'),$('#closer')];
+let secAnim=null,lastWheel=0,lastAbs=0;
+const deskMode=()=>innerWidth>=960&&!RM;
+const curSec=()=>{const y=scrollY+innerHeight*.5;let k=0;SECS().forEach((s,i)=>{if(s.offsetTop<=y)k=i});return k};
+function goSec(n,dur=1.05){const L=SECS();n=Math.max(0,Math.min(L.length-1,n));const target=L[n].offsetTop;if(Math.abs(target-scrollY)<2)return;
+  if(secAnim)secAnim.kill();const o={y:scrollY};secAnim=gsap.to(o,{y:target,duration:dur,ease:'power3.inOut',onUpdate:()=>scrollTo(0,o.y),onComplete:()=>{secAnim=null}})}
+const canInner=(el,dy)=>{for(let e=el;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2){if(dy>0&&e.scrollTop+e.clientHeight<e.scrollHeight-1)return true;if(dy<0&&e.scrollTop>0)return true}}return false};
+if(typeof gsap!=='undefined'){
+addEventListener('wheel',e=>{if(!deskMode()||e.ctrlKey)return;const dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:0;if(!dy)return;if(canInner(e.target,dy))return;e.preventDefault();
+  const now=performance.now(),a=Math.abs(dy),fresh=now-lastWheel>260||a>lastAbs*1.8+8;lastWheel=now;lastAbs=a;if(secAnim||!fresh||a<3)return;goSec(curSec()+(dy>0?1:-1))},{passive:false});
+addEventListener('keydown',e=>{if(!deskMode()||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const k=e.key;let d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;else if(k==='Home'){e.preventDefault();goSec(0);return}else if(k==='End'){e.preventDefault();goSec(99);return}
+  if(!d||document.activeElement.closest&&document.activeElement.closest('#track,#dPlay,#dPrev,#dNext'))return;e.preventDefault();if(!secAnim)goSec(curSec()+d)});
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1)||'top';const t=id==='top'?$('#hero'):document.getElementById(id);if(!t)return;const n=SECS().indexOf(t.closest('#hero,.sec,#closer'));if(n<0)return;e.preventDefault();goSec(n,1.2)}));
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(deskMode())scrollTo(0,SECS()[curSec()].offsetTop)},180)});
+}
 
 /* calculator */
 const cPay=$('#cPay'),cBills=$('#cBills');
@@ -731,9 +753,13 @@ const PL=[
 const tot=PL.reduce((a,b)=>a+b.amt,0);let pI=-1,pT=null;
 PL.forEach((g,i)=>{if(g.amt){const s=document.createElement('div');s.className='seg';s.style.background=g.c;s.dataset.w=(g.amt/tot*100).toFixed(2);s.innerHTML=`${g.n}<b>₱${g.amt.toLocaleString()}</b>`;s.onclick=()=>{pStop();pl(i)};$('#sbar').appendChild(s);g.seg=s}
   const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i style="background:${g.c}"></i>${g.n}<span class="t"></span>`;b.onclick=()=>{pStop();pl(i)};$('#pltabs').appendChild(b);g.btn=b;new Image().src='img/bp-'+g.k+'.webp'});
-function pl(i){if(i===pI)return;pI=i;const g=PL[i],img=$('#plimg');
-  if(G){gsap.to(img,{opacity:0,duration:.15,onComplete:()=>{img.src='img/bp-'+g.k+'.webp';img.onload=()=>gsap.to(img,{opacity:1,duration:.3})}})}else img.src='img/bp-'+g.k+'.webp';
-  img.alt='Budget planner, '+g.n+' group, from the Cutoff app';$('#plbar').textContent='Cutoff · Budget & bills · '+g.n;$('#plh').textContent=g.h3;$('#plp').textContent=g.p;$('#plkv').innerHTML=g.kv.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+function pl(i){if(i===pI)return;pI=i;const g=PL[i],view=$('#plview'),old=view.querySelector('img:last-child');
+  const im=document.createElement('img');im.src='img/bp-'+g.k+'.webp';im.alt='Budget planner, '+g.n+' group, from the Cutoff app';im.width=1600;im.style.opacity=0;view.appendChild(im);
+  const go=()=>{if(G){gsap.to(im,{opacity:1,duration:.55,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.55,onComplete:()=>old.remove()})}else{im.style.opacity=1;if(old)old.remove()}};
+  im.decode?im.decode().then(go,go):(im.onload=go);
+  $('#plbar').textContent='Cutoff · Budget & bills · '+g.n;
+  const side=()=>{$('#plh').textContent=g.h3;$('#plp').textContent=g.p;$('#plkv').innerHTML=g.kv.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')};
+  if(G&&old){gsap.to('.pl-side>*',{opacity:0,y:-6,duration:.18,onComplete:()=>{side();gsap.to('.pl-side>*',{opacity:1,y:0,duration:.35,stagger:.04})}})}else side();
   PL.forEach((x,k)=>{x.btn.setAttribute('aria-selected',k===i);if(x.seg)x.seg.classList.toggle('on',k===i)});$('#split').classList.toggle('focus',!!g.seg)}
 function pStop(){clearInterval(pT);pT=false}
 pl(0);
@@ -742,20 +768,28 @@ onView($('#split'),()=>{$$('#sbar .seg').forEach(s=>s.style.width=s.dataset.w+'%
 /* ===== SAVE: tilt ===== */
 const tilt=$('#tilt');if(G&&matchMedia('(pointer:fine)').matches){tilt.parentElement.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${nx*12}deg) rotateX(${-ny*9}deg)`});tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='')}
 
-/* ===== INSIDE: full screens with auto-scroll ===== */
+/* ===== INSIDE: full screens, smooth pan + crossfade ===== */
 const IN=[['dashboard','Dashboard','Safe to spend, income and spending, cash flow, quick entry and the ledger tape of every entry.',2060],['budgetbills','Budget & bills','Each payday\'s plan next to what\'s due: budget vs bills, the 50/30/20 check, where the budget goes, the planner and the allowance.',2298],['savingsgoals','Savings goals','Goals tied to real accounts, with a monthly plan, a done-by date and an emergency fund that counts paydays.',1396],['accounts','Accounts','Net worth at a glance, where your money sits by bank, and cash and wallets. Every transfer has two sides.',1855],['debt','Debt','What\'s left to pay, payoff progress by loan, and each loan\'s schedule.',1431],['lending','Lending','Money lent to friends and family, what\'s been paid back and what\'s still due.',875],['networth','Net worth','Everything you own minus everything you owe, month by month, with best and worst months.',2338]];
-const shot=$('#inshot'),inimg=$('#inimg');let iI=-1,raf=null,hold=0,userHold=false,inVis=false,pos=0,last=0;
-IN.forEach((x,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=x[1];b.onclick=()=>{userHold=false;inn(i)};$('#intabs').appendChild(b)});
-function inn(i){iI=i;const x=IN[i];inimg.style.opacity=0;const nim=new Image();nim.src='img/full-'+x[0]+'.webp';nim.onload=()=>{inimg.src=nim.src;inimg.height=x[3];inimg.alt='Cutoff '+x[1]+' screen, top to bottom, sample data';shot.scrollTop=0;pos=0;inimg.style.opacity=1;hold=performance.now()+1400};
-  [...$('#intabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('#inbar').textContent='Cutoff · '+x[1];$('#inh').textContent=x[1];$('#inp').textContent=x[2];$('#incnt').textContent=(i+1)+' / '+IN.length}
-function loop(t){raf=requestAnimationFrame(loop);const dt=Math.min(50,t-last);last=t;const max=shot.scrollHeight-shot.clientHeight;
-  $('#inprog').style.width=(max>0?shot.scrollTop/max*100:100)+'%';
-  if(!inVis||userHold||RM||t<hold)return;
-  if(max<=2||shot.scrollTop>=max-1){if(!hold||t>hold){hold=t+1800;setTimeout(()=>{if(!userHold&&inVis)inn((iI+1)%IN.length)},1700)}return}
-  pos=Math.max(pos,shot.scrollTop)+dt*0.09;shot.scrollTop=pos}
-['wheel','touchstart','pointerdown','keydown'].forEach(ev=>shot.addEventListener(ev,()=>{userHold=true},{passive:true}));
+const shot=$('#inshot');shot.innerHTML='';let iI=-1,layer=null,panTw=null,nextT=null,userHold=false,inVis=false;
+IN.forEach((x,i)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=x[1];b.onclick=()=>{userHold=false;inn(i)};$('#intabs').appendChild(b);new Image().src='img/full-'+x[0]+'.webp'});
+const maxY=l=>Math.max(0,l.offsetHeight-shot.clientHeight);
+const prog=l=>{const m=maxY(l);$('#inprog').style.width=(m?(-gsap.getProperty(l,'y'))/m*100:100)+'%'};
+function inn(i){iI=i;const x=IN[i];clearTimeout(nextT);if(panTw)panTw.kill();
+  const im=document.createElement('img');im.className='lay';im.src='img/full-'+x[0]+'.webp';im.width=1400;im.height=x[3];im.alt='Cutoff '+x[1]+' screen, top to bottom, sample data';
+  const old=layer;layer=im;shot.appendChild(im);gsap.set(im,{y:0,opacity:0});
+  const go=()=>{gsap.to(im,{opacity:1,duration:.7,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.7,ease:'power2.out',onComplete:()=>old.remove()});prog(im);if(!userHold)startPan(1.4)};
+  im.decode?im.decode().then(go,go):(im.onload=go);
+  [...$('#intabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('#inbar').textContent='Cutoff · '+x[1];
+  gsap.to(['#inh','#inp'],{opacity:0,duration:.15,onComplete:()=>{$('#inh').textContent=x[1];$('#inp').textContent=x[2];gsap.to(['#inh','#inp'],{opacity:1,duration:.35})}});$('#incnt').textContent=(i+1)+' / '+IN.length}
+function startPan(delay){if(RM||!inVis||userHold||!layer)return;if(panTw)panTw.kill();const l=layer,m=maxY(l),cur=-gsap.getProperty(l,'y'),rest=m-cur;
+  panTw=gsap.to(l,{y:-m,duration:Math.max(1.5,rest/70),delay,ease:'sine.inOut',onUpdate:()=>prog(l),onComplete:()=>{nextT=setTimeout(()=>{if(!userHold&&inVis)inn((iI+1)%IN.length)},1800)}})}
+let dragY=null,dragStart=0;shot.addEventListener('pointerdown',e=>{if(!layer)return;dragY=e.clientY;dragStart=-gsap.getProperty(layer,'y');userHold=true;clearTimeout(nextT);if(panTw)panTw.kill();shot.setPointerCapture(e.pointerId)});
+shot.addEventListener('pointermove',e=>{if(dragY===null||!layer)return;const m=maxY(layer);const ny=Math.max(0,Math.min(m,dragStart+(dragY-e.clientY)*1.6));gsap.to(layer,{y:-ny,duration:.3,ease:'power2.out',overwrite:true,onUpdate:()=>prog(layer)})});
+shot.addEventListener('pointerup',()=>{dragY=null});shot.addEventListener('pointercancel',()=>{dragY=null});
+let tY=null;shot.addEventListener('touchstart',e=>{tY=e.touches[0].clientY;userHold=true;if(panTw)panTw.kill()},{passive:true});
+shot.addEventListener('touchmove',e=>{if(tY===null||!layer)return;const dy=tY-e.touches[0].clientY;tY=e.touches[0].clientY;const m=maxY(layer),y=-gsap.getProperty(layer,'y'),ny=Math.max(0,Math.min(m,y+dy));if(ny!==y){e.preventDefault();gsap.set(layer,{y:-ny});prog(layer)}},{passive:false});
 shot.tabIndex=0;inn(0);
-onView($('.ins'),()=>{inVis=true;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}},()=>{inVis=false});
+onView($('.ins'),()=>{inVis=true;if(layer&&!userHold)startPan(1)},()=>{inVis=false;if(panTw)panTw.pause();clearTimeout(nextT)});
 
 /* ===== COMPARE ===== */
 const cd=$('#caldays');for(let i=1;i<=31;i++){const e=document.createElement('div');e.textContent=i;if(i===8||i===23)e.classList.add('pay');cd.appendChild(e)}
