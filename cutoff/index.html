@@ -129,24 +129,49 @@ h2.big{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:108%;font
 .m-sts{display:none}
 
 /* ============ PAIN ============ */
-#pain{position:relative;padding:clamp(90px,14vw,180px) 0 clamp(80px,10vw,140px);background:var(--cream)}
+#pain{position:relative;background:var(--cream);padding:clamp(40px,6vw,80px) 0}
 .pain{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,6vw,100px);align-items:start}
 .reveal-words{font-family:Flex,Roboto;font-weight:700;font-stretch:100%;font-size:clamp(30px,3.9vw,58px);line-height:1.12;letter-spacing:-.015em}
 .reveal-words .w{opacity:.14;transition:none}
 .reveal-words .hl{color:var(--ember)}
 .pain .after{margin-top:34px;font-size:clamp(17px,1.35vw,20px);color:var(--mute);max-width:48ch}
-.receipt-wrap{position:sticky;top:110px}
-.receipt{position:relative;background:var(--paper);padding:28px 26px 34px;font-size:14.5px;box-shadow:0 30px 60px -30px rgba(40,30,10,.35);transform:rotate(1.6deg);--jag:radial-gradient(circle at 8px 0,transparent 7px,var(--paper) 7.5px) -8px 0/16px 100%}
-.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7px,var(--paper) 7.5px) 0 0/16px 12px repeat-x}
-.receipt h3{font-family:Flex,Roboto;font-stretch:120%;font-size:15px;letter-spacing:.12em;text-align:center}
-.receipt .sub{text-align:center;color:var(--mute);font-size:12.5px;margin:4px 0 16px}
-.receipt .r{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px dashed #ddd6c6;font-variant-numeric:tabular-nums}
+.pos{position:relative;width:min(100%,420px);margin-left:auto}
+.lcd{position:relative;z-index:3;background:radial-gradient(120% 140% at 0 0,#203126,#0d1510 60%);border-radius:26px 26px 14px 14px;padding:20px 22px 18px;color:#e9f3df;box-shadow:0 40px 70px -35px rgba(10,20,12,.7),inset 0 0 0 1px rgba(255,255,255,.06),inset 0 -10px 30px rgba(0,0,0,.35);overflow:hidden}
+.lcd::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);pointer-events:none}
+.lcd .top{display:flex;justify-content:space-between;font-size:11px;font-weight:800;letter-spacing:.16em;color:rgba(233,243,223,.55)}
+.lcd .top i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff5a4e;margin-right:7px;box-shadow:0 0 10px #ff5a4e;animation:rec 1.2s steps(2) infinite}
+@keyframes rec{50%{opacity:.25}}
+.lcd .bal{font-family:Flex,Roboto;font-weight:900;font-stretch:125%;font-size:clamp(46px,4.6vw,64px);line-height:1;margin-top:12px;letter-spacing:-.01em;color:var(--sunlit);text-shadow:0 0 24px rgba(255,214,140,.35);transition:color .4s,text-shadow .4s}
+.lcd.low .bal{color:#ffb15e}.lcd.zero .bal{color:#ff6b5e;text-shadow:0 0 30px rgba(255,90,78,.55)}
+.lcd .meta{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:600;color:rgba(233,243,223,.7)}
+.lcd .meta b{color:#fff}
+.fuel{height:8px;border-radius:8px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.fuel i{display:block;height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#ff5a4e,#ffb15e 35%,#7bd389 70%);background-size:420px 100%;transition:width .45s var(--ease)}
+.pips{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin-top:12px}
+.pips span{height:16px;border-radius:4px;background:rgba(255,255,255,.08);transition:background .3s}
+.pips span.on{background:#7bd389}.pips span.mid{background:#ffb15e}.pips span.dead{background:#ff5a4e;box-shadow:0 0 12px rgba(255,90,78,.6)}
+.pips span.pay{outline:1.5px solid rgba(255,214,140,.7);outline-offset:1px}
+.slot{position:relative;z-index:2;height:22px;margin:-4px 14px 0;border-radius:0 0 14px 14px;background:linear-gradient(#0d1510,#1d2a21);box-shadow:inset 0 -2px 0 rgba(255,255,255,.06)}
+.slot::after{content:"";position:absolute;left:18px;right:18px;bottom:5px;height:4px;border-radius:4px;background:#000;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.paper{position:relative;z-index:1;margin:-8px 34px 0;overflow:hidden;padding-bottom:16px}
+.receipt{position:relative;background:var(--paper);padding:20px 20px 22px;font-size:13.5px;box-shadow:0 24px 40px -26px rgba(40,30,10,.45);background-image:linear-gradient(180deg,rgba(0,0,0,.08),transparent 26px)}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:radial-gradient(circle at 7px 10px,transparent 6px,var(--paper) 6.5px) 0 0/14px 10px repeat-x}
+.receipt h3{font-family:Flex,Roboto;font-stretch:125%;font-size:13px;letter-spacing:.16em;text-align:center}
+.receipt .sub{text-align:center;color:var(--mute);font-size:11.5px;margin:3px 0 10px}
+.receipt .r{display:grid;grid-template-columns:1fr auto 64px;gap:10px;padding:5px 0;border-top:1px dashed #ddd6c6;font-variant-numeric:tabular-nums;align-items:baseline;transition:background .4s}
 .receipt .r span:first-child{color:#4a554c}
-.receipt .r.in span:last-child{color:var(--g1);font-weight:700}
-.receipt .tot{display:flex;justify-content:space-between;margin-top:10px;padding-top:12px;border-top:2px solid var(--ink);font-weight:800;font-size:17px}
-.receipt .stamp{position:absolute;right:16px;top:16px;border:3px solid var(--red);color:var(--red);font-family:Flex,Roboto;font-weight:900;font-stretch:130%;letter-spacing:.08em;font-size:22px;padding:4px 12px;border-radius:8px;transform:rotate(10deg) scale(1.6);opacity:0}
-.receipt .note{font-size:12px;color:var(--mute);text-align:center;margin-top:14px}
-@media(max-width:899px){.pain{grid-template-columns:1fr}.receipt-wrap{position:relative;top:0;max-width:420px}}
+.receipt .r span:nth-child(2){font-weight:700}
+.receipt .r span:last-child{text-align:right;font-size:11.5px;color:#9b978b}
+.receipt .r.in span:nth-child(2){color:var(--g1)}
+.receipt .r.flash{background:#fff1d6}
+.receipt .tot{display:flex;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:2px solid var(--ink);font-weight:900;font-size:16px}
+.receipt .tot span:last-child{color:var(--red)}
+.receipt .stamp{position:absolute;right:12px;bottom:34px;border:3px solid var(--red);color:var(--red);font-family:Flex,Roboto;font-weight:900;font-stretch:130%;letter-spacing:.06em;font-size:20px;line-height:1;padding:6px 10px 5px;border-radius:8px;transform:rotate(-9deg) scale(1.8);opacity:0;background:rgba(255,253,248,.85);text-align:center}
+.receipt .stamp small{display:block;font-size:10px;letter-spacing:.12em}
+.pos.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-7px) rotate(-1deg)}40%{transform:translateX(6px) rotate(.8deg)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+#pain .pin{min-height:100svh;display:flex;align-items:center}
+@media(max-width:899px){.pain{grid-template-columns:1fr}.pos{margin:0 auto}#pain .pin{min-height:0}}
 
 /* ============ DAYS ============ */
 #days{position:relative;background:var(--cream)}
@@ -228,6 +253,43 @@ h2.big{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:108%;font
 .shot.small .card{max-width:440px;margin:0 auto}
 .shot.mid .card{max-width:560px;margin:0 auto}
 @media(max-width:899px){.step,.step.flip{grid-template-columns:1fr;gap:26px}.step.flip .txt{order:0}.steps svg.wire{display:none}}
+
+
+/* ============ PLANNER ============ */
+#planner{position:relative;padding:clamp(100px,13vw,170px) 0;background:linear-gradient(180deg,var(--paper),#eef3ec);overflow:hidden}
+.pl-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.split{margin-top:clamp(40px,5vw,60px)}
+.split .bar{display:flex;height:64px;border-radius:18px;overflow:hidden;background:#e3e8df;box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.split .seg{position:relative;height:100%;width:0;display:flex;align-items:flex-end;padding:0 0 8px 12px;color:#fff;font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;cursor:pointer;transition:filter .3s,opacity .3s}
+.split .seg b{display:block;font-family:Flex,Roboto;font-size:17px;font-weight:800}
+.split .seg span{opacity:.85}
+.split.focus .seg{opacity:.35}.split.focus .seg.on{opacity:1}
+.split .legend{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute);font-weight:600}
+.pl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.pl-tabs button{position:relative;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#fff;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;box-shadow:0 0 0 1px var(--line);overflow:hidden;transition:color .3s,box-shadow .3s}
+.pl-tabs button i{width:10px;height:10px;border-radius:50%}
+.pl-tabs button .t{position:absolute;left:0;bottom:0;height:3px;width:0;background:currentColor;opacity:.35}
+.pl-tabs button[aria-selected=true]{box-shadow:0 0 0 2px var(--ink);color:var(--ink)}
+.pl-stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.45fr);gap:clamp(24px,3vw,44px);margin-top:22px;align-items:start}
+.pl-shot{position:relative;perspective:1600px}
+.pl-win{position:relative;border-radius:20px;background:#fff;box-shadow:0 50px 90px -50px rgba(20,40,20,.55),0 0 0 1px rgba(0,0,0,.05);overflow:hidden;transform-origin:50% 0}
+.pl-win .bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ecebe6;color:#6b6b6b;font-size:12px;font-weight:600}
+.pl-win .bar i{width:11px;height:11px;border-radius:50%;background:#d6d3ca}
+.pl-win .bar i:nth-child(1){background:#ff6b5e}.pl-win .bar i:nth-child(2){background:#ffbd2e}.pl-win .bar i:nth-child(3){background:#28c840}
+.pl-win .bar span{margin-left:10px}
+.pl-view{position:relative;overflow:hidden;transition:height .55s var(--ease)}
+.pl-view img{width:100%;display:block}
+.pl-view img.out{position:absolute;left:0;top:0}
+.pl-side{position:sticky;top:110px}
+.pl-side h3{font-family:Flex,Roboto;font-weight:800;font-stretch:110%;font-size:clamp(24px,2.2vw,32px);line-height:1.05}
+.pl-side p{margin-top:12px;color:var(--mute);font-size:16.5px}
+.pl-side .kv{margin-top:20px;display:grid;gap:10px}
+.pl-side .kv div{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:14px}
+.pl-side .kv b{font-family:Flex,Roboto;font-weight:800;font-size:16px}
+.pl-side .tip{margin-top:16px;font-size:13px;color:var(--mute)}
+@media(max-width:899px){.pl-head,.pl-stage{grid-template-columns:1fr}.pl-side{position:relative;top:0}
+  .pl-view{overflow-x:auto}.pl-view img{width:860px;max-width:none}.pl-view img.out{display:none}
+  .split .seg b{font-size:13px}.split .seg span{display:none}.split .bar{height:52px}}
 
 /* ============ SAVE ============ */
 #save{position:relative;padding:clamp(100px,13vw,170px) 0;background:linear-gradient(180deg,#fff6e8,var(--cream));overflow:hidden}
@@ -370,7 +432,7 @@ footer p{max-width:70ch}
 
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Cutoff home"><svg><use href="#cutoff"/></svg><span><b>Cutoff</b><small>BUDGET BY PAYDAY</small></span></a>
-  <nav aria-label="Sections"><a href="#days">Day by day</a><a href="#how">How it works</a><a href="#inside">Inside the app</a><a href="#investors">Investors</a></nav>
+  <nav aria-label="Sections"><a href="#days">Day by day</a><a href="#how">How it works</a><a href="#planner">Planner</a><a href="#inside">Inside the app</a><a href="#investors">Investors</a></nav>
   <a class="btn sun mag" href="#investors">Talk to the founder</a>
 </div></header>
 
@@ -384,7 +446,7 @@ footer p{max-width:70ch}
     <div class="giant shadow" aria-hidden="true">CUTOFF</div>
     <div class="giant" id="giant" aria-hidden="true">CUTOFF</div>
     <div class="ridge" aria-hidden="true"><svg id="ridge" viewBox="0 0 1440 300" preserveAspectRatio="none"></svg></div>
-    <div class="m-sts float"><img src="img/c-sts.webp" alt="Safe to spend card from the Cutoff app showing ₱3,452 available until Dec 23" width="553" height="250"></div>
+    <div class="m-sts float"><img src="img/c-sts.webp" alt="Safe to spend card from the Cutoff app showing ₱4,002 available until Dec 23" width="553" height="250"></div>
   </div>
   <div class="ground"><div class="wrap">
     <div class="copy">
@@ -404,7 +466,7 @@ footer p{max-width:70ch}
   <div class="stage-hero">
     <div class="hphone" id="hphone">
       <div class="phone"><div class="scr"><img src="frames/d14.webp" alt="Cutoff dashboard on a phone, Dec 14, sample data" width="600" height="1298"></div></div>
-      <div class="float f-sts" data-depth="1.4"><div class="bob"><img src="img/c-sts.webp" alt="Safe to spend card: ₱3,452 available until Dec 23" width="553" height="250"></div></div>
+      <div class="float f-sts" data-depth="1.4"><div class="bob"><img src="img/c-sts.webp" alt="Safe to spend card: ₱4,002 available until Dec 23" width="553" height="250"></div></div>
       <div class="float f-pink" data-depth="2.1"><div class="bob b2"><img src="img/c-pink.webp" alt="School Fund goal card: saved ₱12,750 of ₱20,000" width="732" height="440"></div></div>
       <div class="float f-donut" data-depth="1"><div class="bob b3"><img src="img/c-donut.webp" alt="Debt payoff progress chart" width="860" height="840"></div></div>
     </div>
@@ -412,30 +474,29 @@ footer p{max-width:70ch}
 </section>
 
 <!-- ============ PAIN ============ -->
-<section id="pain"><div class="wrap pain">
+<section id="pain"><div class="pin"><div class="wrap pain">
   <div>
     <p class="reveal-words" id="rw">Sweldo lands on the 15th. By the 25th, it's <span class="hl">gone</span>. Most budgeting apps plan by the month, but your pay comes <span class="hl">twice</span>. So the plan never matches the money.</p>
     <p class="after" data-rv>Philippine law requires wages to be paid at least twice a month, no more than 16 days apart. The trouble lives in the gap between one payday and the next, and a monthly budget can't see it.</p>
   </div>
-  <div class="receipt-wrap">
-    <div class="receipt" id="receipt" aria-label="Example: a cutoff spent without a plan">
+  <div class="pos" id="pos" aria-label="Example: a cutoff spent without a plan">
+    <div class="lcd" id="lcd" aria-hidden="true">
+      <div class="top"><span><i></i>NO PLAN · LIVE</span><span id="lDate">DEC 08</span></div>
+      <div class="bal num" id="lBal">₱15,500</div>
+      <div class="meta"><span id="lLeft"><b>15</b> days to payday</span><span id="lItem">Sweldo lands</span></div>
+      <div class="fuel"><i id="lFuel"></i></div>
+      <div class="pips" id="pips"></div>
+    </div>
+    <div class="slot"></div>
+    <div class="paper"><div class="receipt" id="receipt">
       <h3>ONE CUTOFF, NO PLAN</h3>
       <div class="sub">An example · Dec 8 to Dec 22</div>
-      <div class="r in"><span>Dec 8 · Sweldo</span><span>+₱14,250</span></div>
-      <div class="r"><span>Dec 9 · Grab, twice</span><span>−₱389</span></div>
-      <div class="r"><span>Dec 11 · Weekend out</span><span>−₱2,400</span></div>
-      <div class="r"><span>Dec 12 · Groceries</span><span>−₱1,900</span></div>
-      <div class="r"><span>Dec 14 · 12.12 sale</span><span>−₱1,850</span></div>
-      <div class="r"><span>Dec 15 · Sent home</span><span>−₱2,000</span></div>
-      <div class="r"><span>Dec 17 · Birthday gift</span><span>−₱1,212</span></div>
-      <div class="r"><span>Dec 18 · Internet + water</span><span>−₱2,179</span></div>
-      <div class="r"><span>Dec 20 · Electricity</span><span>−₱2,320</span></div>
+      <div class="r in"><span>Dec 8 · Sweldo</span><span>+₱15,500</span><span>₱15,500</span></div><div class="r"><span>Dec 9 · Grab, twice</span><span>−₱389</span><span>₱15,111</span></div><div class="r"><span>Dec 11 · Weekend out</span><span>−₱2,400</span><span>₱12,711</span></div><div class="r"><span>Dec 12 · Groceries</span><span>−₱1,900</span><span>₱10,811</span></div><div class="r"><span>Dec 14 · 12.12 sale</span><span>−₱1,850</span><span>₱8,961</span></div><div class="r"><span>Dec 15 · Sent home</span><span>−₱2,000</span><span>₱6,961</span></div><div class="r"><span>Dec 17 · Birthday gift</span><span>−₱1,212</span><span>₱5,749</span></div><div class="r"><span>Dec 18 · Internet + water</span><span>−₱2,179</span><span>₱3,570</span></div><div class="r"><span>Dec 19 · Food delivery, again</span><span>−₱1,250</span><span>₱2,320</span></div><div class="r"><span>Dec 20 · Electricity</span><span>−₱2,320</span><span>₱0</span></div>
       <div class="tot"><span>Left on Dec 20</span><span>₱0</span></div>
-      <div class="note">3 days to payday. Nothing set aside.</div>
-      <div class="stamp">SHORT</div>
-    </div>
+      <div class="stamp">SHORT<small>3 DAYS TO PAYDAY</small></div>
+    </div></div>
   </div>
-</div></section>
+</div></div></section>
 
 <!-- ============ DAYS ============ -->
 <section id="days" aria-label="One cutoff, day by day">
@@ -451,9 +512,9 @@ footer p{max-width:70ch}
         <div class="dleftlbl"><span id="dLeft" class="dmute">15 days to payday</span><span class="pill" id="dPay">PAYDAY</span></div>
         <div class="dstats">
           <div class="dstat"><span>Total balance</span><b class="num" id="dTb">₱70,930</b></div>
-          <div class="dstat sts"><span>Safe to spend</span><b class="num" id="dSts">₱3,772</b><em class="delta" id="dDelta" style="font-style:normal">On plan</em></div>
+          <div class="dstat sts"><span>Safe to spend</span><b class="num" id="dSts">₱4,522</b><em class="delta" id="dDelta" style="font-style:normal">On plan</em></div>
         </div>
-        <p class="dnote" id="dNote">Payday. ₱14,250 lands, and ₱3,250 goes to savings goals before you can touch it.</p>
+        <p class="dnote" id="dNote">Payday. ₱15,500 lands, and ₱2,500 goes to savings goals before you can touch it.</p>
         <div class="track" id="track" aria-label="Pick a day"></div>
         <div class="tlbl"><span>DEC 8 · PAYDAY</span><span>DEC 23 · PAYDAY</span></div>
         <div class="dkeys"><button id="dPrev" aria-label="Previous day"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dNext" aria-label="Next day"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 5l7 7-7 7"/></svg></button><small>or keep scrolling</small></div>
@@ -481,8 +542,32 @@ footer p{max-width:70ch}
     </div>
     <div class="step">
       <div class="txt" data-rv><span class="k"><svg viewBox="0 0 24 24"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2.2 2.8 5 3.4 5 1.6 5 3.6-2.2 3-5 3-5-1.1-5-3"/></svg></span><h3>One number for today.</h3><p>Safe to spend is the cash in your everyday accounts minus what's still planned before payday. Tap it and Cutoff shows every peso behind it.</p></div>
-      <div class="shot small"><div class="card" data-tilt-in><img src="img/c-sts.webp" alt="Safe to spend: ₱3,452, available until Dec 23, 9 days" width="553" height="250" loading="lazy"></div></div>
+      <div class="shot small"><div class="card" data-tilt-in><img src="img/c-sts.webp" alt="Safe to spend: ₱4,002, available until Dec 23, 9 days" width="553" height="250" loading="lazy"></div></div>
     </div>
+  </div>
+</div></section>
+
+<!-- ============ PLANNER ============ -->
+<section id="planner" aria-label="Budget planner"><div class="wrap">
+  <div class="pl-head">
+    <h2 class="big" data-rv>Plan every peso before payday spends it.</h2>
+    <p class="lede" data-rv>The budget planner in Budget &amp; bills gives each payday its own table: bills, subscriptions, everyday spending, savings and debt, with planned, spent and what's left for every line. This is the sample 8th payday, Dec 8 to 23.</p>
+  </div>
+  <div class="split" id="split" data-rv>
+    <div class="bar" id="sbar"></div>
+    <div class="legend"><span>₱14,827 planned across 15 lines</span><span>8th payday · ₱15,500 sweldo</span></div>
+  </div>
+  <div class="pl-tabs" id="pltabs" role="tablist" aria-label="Budget planner groups"></div>
+  <div class="pl-stage">
+    <div class="pl-shot"><div class="pl-win" id="plwin"><div class="bar"><i></i><i></i><i></i><span id="plbar">Cutoff · Budget &amp; bills · Bills</span></div>
+      <div class="pl-view" id="plview" role="tabpanel"><img id="plimg" src="img/bp-bills.webp" alt="Budget planner, Bills group: groceries, electricity, water and internet with planned, spent and left" width="1600" height="856" loading="lazy"></div>
+    </div></div>
+    <aside class="pl-side" aria-live="polite">
+      <h3 id="plh">Bills, with money set aside</h3>
+      <p id="plp">Each bill shows its due date, how much is already covered, and what's left to pay this cutoff.</p>
+      <div class="kv" id="plkv"></div>
+      <p class="tip">Real app screens, sample data. Tap a group to switch.</p>
+    </aside>
   </div>
 </div></section>
 
@@ -535,15 +620,15 @@ footer p{max-width:70ch}
     <div class="lanes" id="lanes">
       <div class="knife" id="k1"><span>CUT · DEC 8</span></div><div class="knife" id="k2"><span>CUT · DEC 23</span></div>
       <div class="blk prev" id="bPrev"><h4>Last cutoff</h4><p>Still paying off Nov 23</p></div>
-      <div class="blk m" id="bA"><h4 id="bAh">December · ₱28,500</h4><p id="bAp">One pot for 31 days</p></div>
-      <div class="blk c2" id="bB"><h4>23rd payday · ₱14,250</h4><p>Dec 23 to Jan 7</p></div>
+      <div class="blk m" id="bA"><h4 id="bAh">December · ₱31,000</h4><p id="bAp">One pot for 31 days</p></div>
+      <div class="blk c2" id="bB"><h4>23rd payday · ₱15,500</h4><p>Dec 23 to Jan 7</p></div>
       <div class="chips" id="chips">
         <span class="chip" data-d="3" data-c="23"><i></i>Rent</span>
         <span class="chip" data-d="18" data-c="8"><i></i>Water + internet</span>
         <span class="chip" data-d="20" data-c="8"><i></i>Electricity</span>
       </div>
     </div>
-    <p class="cmpnote" id="cmpnote">One budget for the whole month. Rent on the 3rd and electricity on the 20th draw from the same pot, as if all ₱28,500 arrived on Dec 1.</p>
+    <p class="cmpnote" id="cmpnote">One budget for the whole month. Rent on the 3rd and electricity on the 20th draw from the same pot, as if all ₱31,000 arrived on Dec 1.</p>
   </div>
   <div class="tbl">
     <div class="tr h"><div></div><div class="o">A typical budget app</div><div>Cutoff</div></div>
@@ -638,22 +723,22 @@ $('#cd').textContent=daysLeft===1?'1 day':daysLeft+' days';
 
 /* ---------- days data (from real app renders, sample profile) ---------- */
 const D=[
- [8,70930,3772,'Payday. ₱14,250 lands, and ₱3,250 goes to savings goals before you can touch it.',1],
- [9,70740,3772,'Commute and lunch. Both planned, so Safe to spend holds.'],
- [10,70221,3772,'Phone load, ₱299. Already in the plan.'],
- [11,68586,3572,'Weekend out: ₱1,200 against a ₱1,000 plan. Safe to spend drops by the ₱200 extra.',0,200],
- [12,67276,3572,'Groceries, ₱1,310. Planned. No change.'],
- [13,66856,3452,'Toiletries ran ₱120 over plan. Safe to spend shows it right away.',0,120],
- [14,66636,3452,'A normal Monday: commute and lunch.'],
- [15,66416,3452,'Balance keeps falling. Safe to spend stays put.'],
- [16,66226,3452,'Halfway through the cutoff, still on plan.'],
- [17,65787,3452,'Grab Food, ₱189. Inside the plan.'],
- [18,63398,3452,'Internet and water, ₱2,179, paid from money set aside on payday.'],
- [19,62158,3452,'Groceries, ₱1,240.'],
- [20,59838,3282,'Electricity came in ₱170 above the estimate.',0,170],
- [21,59588,3282,'Two days left.'],
- [22,59398,3282,'Last day of the cutoff, and still ₱3,282 safe to spend.'],
- [23,80680,4071,'Payday again. Sixteen fresh days, and the savings share goes out first.',1]
+ [8,70930,4522,'Payday. ₱15,500 lands, and ₱2,500 goes to savings goals before you can touch it.',1],
+ [9,70740,4522,'Commute and lunch. Both planned, so Safe to spend holds.'],
+ [10,70221,4522,'Phone load, ₱299. Already in the plan.'],
+ [11,68586,4122,'Weekend out: ₱1,200 against an ₱800 plan. Safe to spend drops by the ₱400 extra.',0,400],
+ [12,67276,4122,'Groceries, ₱1,310. Planned. No change.'],
+ [13,66856,4002,'Toiletries ran ₱120 over plan. Safe to spend shows it right away.',0,120],
+ [14,66636,4002,'A normal Monday: commute and lunch.'],
+ [15,66416,4002,'Balance keeps falling. Safe to spend stays put.'],
+ [16,66226,4002,'Halfway through the cutoff, still on plan.'],
+ [17,65787,4002,'Grab Food, ₱189. Inside the plan.'],
+ [18,63398,4002,'Internet and water, ₱2,179, paid from money set aside on payday.'],
+ [19,62158,4002,'Groceries, ₱1,240.'],
+ [20,59838,3832,'Electricity came in ₱170 above the estimate.',0,170],
+ [21,59588,3832,'Two days left.'],
+ [22,59398,3832,'Last day of the cutoff, and still ₱3,832 safe to spend.'],
+ [23,81180,6321,'Payday again. Sixteen fresh days, and the savings share goes out first.',1]
 ];
 const N=D.length;
 const tr=$('#track');
@@ -702,22 +787,59 @@ $('#dPrev').onclick=()=>goDay(cur-1);$('#dNext').onclick=()=>goDay(cur+1);
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight')goDay(cur+1);if(e.key==='ArrowLeft')goDay(cur-1)});
 setDay(0);paint(0);
 
+
+/* ---------- planner ---------- */
+const PL=[
+ {k:'bills',n:'Bills',c:'#3D6FE0',amt:6929,w:1600,h:856,h3:'Bills, with money set aside',p:'Each bill shows its due date, how much is already covered, and what\'s left to pay this cutoff.',kv:[['Planned','₱6,929'],['Spent so far','₱1,310'],['Due next','Water + internet, Dec 18']],alt:'Budget planner, Bills group: groceries, electricity, water and internet with planned, spent and left'},
+ {k:'subscriptions',n:'Subscriptions',c:'#7B4FE0',amt:149,w:1600,h:628,h3:'Subscriptions in their own lane',p:'Recurring plans sit apart from bills, so you see what renews every cutoff.',kv:[['Planned','₱149'],['Status','Paid']],alt:'Budget planner, Subscriptions group: music streaming, paid'},
+ {k:'expenses',n:'Expenses',c:'#E0483D',amt:4249,w:1600,h:995,h3:'Everyday spending, line by line',p:'A used bar fills as you spend. Go past the plan and the line turns red, like Leisure & Wants at 150%.',kv:[['Planned','₱4,249'],['Over plan','2 lines'],['Paid in full','Phone load']],alt:'Budget planner, Expenses group with used bars; two lines over plan'},
+ {k:'savings',n:'Savings',c:'#14957F',amt:2500,w:1600,h:732,h3:'Savings planned like a bill',p:'Goals get a line in the plan and are paid on payday, so saving isn\'t whatever is left.',kv:[['Planned','₱2,500'],['Paid','100%']],alt:'Budget planner, Savings group: Emergency Fund, School Fund and Holiday Trip, all paid'},
+ {k:'debt',n:'Debt',c:'#D9822B',amt:1000,w:1600,h:628,h3:'Debt payments on the calendar',p:'Installments land in the cutoff they fall due, with a countdown to the due date.',kv:[['Planned','₱1,000'],['Due','Dec 15']],alt:'Budget planner, Debt group: laptop installment due Dec 15'},
+ {k:'allowance',n:'Allowance',c:'#2e7d32',amt:0,w:1600,h:405,h3:'Commute and meals by the day',p:'Work days times your daily rate. Skip a day and Cutoff suggests a lower plan you can apply in one tap.',kv:[['Work days','10'],['Suggested change','−₱200']],alt:'Allowance for this cutoff: transport and meals by the day, with a suggested lower plan'}
+];
+const sbar=$('#sbar'),tabs=$('#pltabs'),split=$('#split');const tot=PL.reduce((a,b)=>a+b.amt,0);
+PL.forEach((g,i)=>{
+  if(g.amt){const sg=document.createElement('div');sg.className='seg';sg.style.background=g.c;sg.dataset.w=(g.amt/tot*100).toFixed(2);sg.innerHTML=`<div><span>${g.n}</span><b>₱${g.amt.toLocaleString()}</b></div>`;sg.addEventListener('click',()=>{plStop();plGo(i)});sbar.appendChild(sg);g.seg=sg}
+  const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i style="background:${g.c}"></i>${g.n}<em class="t" style="font-style:normal"></em>`;b.addEventListener('click',()=>{plStop();plGo(i)});tabs.appendChild(b);g.btn=b;
+  const im=new Image();im.src='img/bp-'+g.k+'.webp';
+});
+let plI=-1,plTimer=null,plProg=null;
+function plGo(i){
+  if(i===plI)return;const g=PL[i];const view=$('#plview');const old=$('#plimg');
+  const nw=document.createElement('img');nw.src='img/bp-'+g.k+'.webp';nw.alt=g.alt;nw.width=g.w;nw.height=g.h;
+  if(plI>=0&&hasG&&!RM&&DESK()){
+    view.style.height=old.offsetHeight+'px';old.classList.add('out');old.removeAttribute('id');view.appendChild(nw);nw.id='plimg';
+    requestAnimationFrame(()=>{view.style.height=(view.clientWidth*g.h/g.w)+'px'});
+    gsap.fromTo(nw,{opacity:0,y:18,filter:'blur(6px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.55,ease:'power3.out',onComplete:()=>{view.style.height='';}});
+    gsap.to(old,{opacity:0,y:-12,duration:.35,onComplete:()=>old.remove()});
+    gsap.fromTo('#plwin',{rotationX:4},{rotationX:0,duration:.7,ease:'power3.out'});
+  }else{old.replaceWith(nw);nw.id='plimg'}
+  plI=i;$('#plbar').textContent='Cutoff · Budget & bills · '+g.n;
+  $('#plh').textContent=g.h3;$('#plp').textContent=g.p;$('#plkv').innerHTML=g.kv.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+  PL.forEach((x,k)=>{x.btn.setAttribute('aria-selected',k===i);if(x.seg)x.seg.classList.toggle('on',k===i)});
+  split.classList.toggle('focus',!!g.seg);
+  if(plProg)plProg.kill();PL.forEach(x=>x.btn.querySelector('.t').style.width='0');
+  if(plTimer!==false&&hasG&&!RM){plProg=gsap.fromTo(g.btn.querySelector('.t'),{width:'0%'},{width:'100%',duration:5,ease:'none',onComplete:()=>plGo((i+1)%PL.length)});}
+}
+function plStop(){plTimer=false;if(plProg)plProg.kill();PL.forEach(x=>x.btn.querySelector('.t').style.width='0')}
+plGo(0);if(plProg)plProg.pause();
+
 /* ---------- compare toggle ---------- */
 const cd=$('#caldays');for(let i=1;i<=31;i++){const e=document.createElement('div');e.textContent=i;if(i===8||i===23)e.classList.add('pay');cd.appendChild(e)}
 let mode='m';
 function layoutCal(){
   const W=$('#lanes').clientWidth;const col=W/31;const x=d=>(d-1)*col;
   const bA=$('#bA'),bB=$('#bB'),bP=$('#bPrev');
-  if(mode==='m'){Object.assign(bA.style,{left:'0px',width:W+'px'});bA.className='blk m';$('#bAh').textContent='December · ₱28,500';$('#bAp').textContent='One pot for 31 days';
+  if(mode==='m'){Object.assign(bA.style,{left:'0px',width:W+'px'});bA.className='blk m';$('#bAh').textContent='December · ₱31,000';$('#bAp').textContent='One pot for 31 days';
     Object.assign(bB.style,{left:W+'px',width:'0px',opacity:0});Object.assign(bP.style,{left:'0px',width:'0px',opacity:0});
     $('#k1').style.opacity=0;$('#k2').style.opacity=0;}
-  else{Object.assign(bP.style,{left:'0px',width:(x(8)-4)+'px',opacity:1});Object.assign(bA.style,{left:x(8)+'px',width:(x(23)-x(8)-4)+'px'});bA.className='blk c1';$('#bAh').textContent='8th payday · ₱14,250';$('#bAp').textContent='Dec 8 to 22';
+  else{Object.assign(bP.style,{left:'0px',width:(x(8)-4)+'px',opacity:1});Object.assign(bA.style,{left:x(8)+'px',width:(x(23)-x(8)-4)+'px'});bA.className='blk c1';$('#bAh').textContent='8th payday · ₱15,500';$('#bAp').textContent='Dec 8 to 22';
     Object.assign(bB.style,{left:x(23)+'px',width:(W-x(23))+'px',opacity:1});
     $('#k1').style.left=(x(8)-2)+'px';$('#k2').style.left=(x(23)-2)+'px';$('#k1').style.opacity=1;$('#k2').style.opacity=1;}
   const chips=$$('#chips .chip');let acc={8:x(8)+12,23:x(23)+12};
   chips.forEach(c=>{let px;if(mode==='m'){px=x(+c.dataset.d)}else{px=acc[c.dataset.c];acc[c.dataset.c]+=c.offsetWidth+8}
     px=Math.max(4,Math.min(W-c.offsetWidth-4,px));c.style.left=px+'px';});
-  $('#cmpnote').textContent=mode==='m'?'One budget for the whole month. Rent on the 3rd and electricity on the 20th draw from the same pot, as if all ₱28,500 arrived on Dec 1.':'Two cutoffs, each funded by its own payday. Water, internet and electricity are due in the 8th cutoff. Rent on Jan 3 is planned from the 23rd. Nothing is counted before it arrives.';
+  $('#cmpnote').textContent=mode==='m'?'One budget for the whole month. Rent on the 3rd and electricity on the 20th draw from the same pot, as if all ₱31,000 arrived on Dec 1.':'Two cutoffs, each funded by its own payday. Water, internet and electricity are due in the 8th cutoff. Rent on Jan 3 is planned from the 23rd. Nothing is counted before it arrives.';
   const btns=$$('#toggle button');const on=btns.find(b=>b.dataset.v===mode);const kn=$('#knob');kn.style.left=on.offsetLeft+'px';kn.style.width=on.offsetWidth+'px';
   btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===mode));
 }
@@ -816,12 +938,38 @@ else gsap.set('[data-rv]',{opacity:1,y:0});
 /* ---------- pain: words + receipt ---------- */
 const rw=$('#rw');
 (function split(el){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const frag=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){frag.appendChild(document.createTextNode(t))}else{const s=document.createElement('span');s.className='w';s.textContent=t;frag.appendChild(s)}});n.replaceChild(frag,c)}else if(c.nodeType===1){c.classList.add('w');}})};walk(el)})(rw);
-if(!RM){gsap.to('#rw .w',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'#rw',start:'top 80%',end:'bottom 45%',scrub:true}});
-  const rows=$$('#receipt .r, #receipt .tot, #receipt .note');gsap.set(rows,{opacity:0,y:-8});
-  gsap.timeline({scrollTrigger:{trigger:'#pain',start:'top 55%',end:'bottom 70%',scrub:.6}})
-   .to(rows,{opacity:1,y:0,stagger:.3,duration:.3})
-   .to('#receipt .stamp',{opacity:1,scale:1,duration:.4,ease:'back.out(2)'});
-}else{$$('#rw .w').forEach(w=>w.style.opacity=1);$('#receipt .stamp').style.cssText+='opacity:1;transform:rotate(10deg)'}
+const PR=[[8,'Sweldo lands',15500],[9,'Grab, twice',-389],[11,'Weekend out',-2400],[12,'Groceries',-1900],[14,'12.12 sale',-1850],[15,'Sent home',-2000],[17,'Birthday gift',-1212],[18,'Internet + water',-2179],[19,'Food delivery, again',-1250],[20,'Electricity',-2320]];
+const pips=$('#pips');for(let d=8;d<=23;d++){const sp=document.createElement('span');if(d===8||d===23)sp.className='pay';pips.appendChild(sp)}
+const rrows=$$('#receipt .r');let pIdx=-1;const lb={v:15500};
+function posStep(i){if(i===pIdx)return;pIdx=i;const ix=Math.max(0,Math.min(i,PR.length-1));let run=0;for(let k=0;k<=ix;k++)run+=PR[k][2];
+  const d=PR[ix][0];const ended=i>=PR.length;
+  $('#lDate').textContent='DEC '+String(ended?20:d).padStart(2,'0');
+  const left=23-(ended?20:d);$('#lLeft').innerHTML='<b>'+left+'</b> '+(left===1?'day':'days')+' to payday';
+  $('#lItem').textContent=ended?'Nothing left':PR[ix][1];
+  if(ended)run=0;
+  gsap.to(lb,{v:run,duration:.5,ease:'power2.out',onUpdate:()=>$('#lBal').textContent=peso(lb.v)});
+  $('#lFuel').style.width=Math.max(0,run/15500*100)+'%';
+  $('#lcd').classList.toggle('low',run<5000&&run>0);$('#lcd').classList.toggle('zero',run<=0&&ended);
+  [...pips.children].forEach((p,k)=>{const day=8+k;p.className=(day===8||day===23?'pay ':'')+(day<=(ended?20:d)?(run/15500>.35?'on':'mid'):(ended&&day>20&&day<23?'dead':''))});
+  rrows.forEach((r,k)=>r.classList.toggle('flash',k===i));
+}
+posStep(0);
+const rcpt=$('#receipt');
+if(!RM){
+  const paper=$('.paper');const fullH=()=>rcpt.offsetHeight+16;
+  gsap.set(paper,{height:0});
+  const ptl=gsap.timeline({paused:true});
+  ptl.to('#rw .w',{opacity:1,stagger:.04,duration:.3,ease:'none'},0)
+     .fromTo(paper,{height:0},{height:()=>fullH(),duration:3,ease:'none',immediateRender:false},.2)
+     .to({},{duration:3,onUpdate(){const p=this.progress();posStep(Math.min(PR.length-1,Math.floor(p*PR.length)))}},.2)
+     .call(()=>posStep(PR.length),null,3.25)
+     .to('#receipt .stamp',{opacity:1,scale:1,duration:.35,ease:'back.out(2.2)',onStart:()=>{const p=$('#pos');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}},3.3)
+     .to({},{duration:.6});
+  ScrollTrigger.matchMedia({
+    '(min-width: 900px)':()=>{ScrollTrigger.create({trigger:'#pain .pin',start:'top top',end:'+='+innerHeight*1.6,pin:true,scrub:.6,animation:ptl,onLeaveBack:()=>{pIdx=-2;posStep(0)}})},
+    '(max-width: 899px)':()=>{ptl.progress(0);ScrollTrigger.create({trigger:'#pos',start:'top 70%',once:true,onEnter:()=>{gsap.to(ptl,{progress:1,duration:6,ease:'none'})}});gsap.set('#rw .w',{opacity:1})}
+  });
+}else{$$('#rw .w').forEach(w=>w.style.opacity=1);posStep(PR.length);$('#receipt .stamp').style.cssText+='opacity:1;transform:rotate(-9deg)'}
 
 /* ---------- days: pinned scrub ---------- */
 if(!RM){
@@ -837,6 +985,16 @@ function drawWire(){const st=$('#steps');if(!DESK())return;const r=st.getBoundin
 const WL=drawWire();
 if(!RM&&WL){const w=$('#wire');w.style.strokeDashoffset=WL;gsap.to(w,{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'#steps',start:'top 60%',end:'bottom 60%',scrub:true,invalidateOnRefresh:true,onRefresh:()=>{const L=drawWire();if(L)gsap.set(w,{strokeDasharray:L})}}})}
 $$('[data-tilt-in]').forEach((c,i)=>{if(RM)return;gsap.fromTo(c,{rotationY:i%2?-22:22,rotationX:8,y:60,opacity:0,scale:.92},{rotationY:0,rotationX:0,y:0,opacity:1,scale:1,ease:'power2.out',scrollTrigger:{trigger:c,start:'top 92%',end:'top 45%',scrub:.8}})});
+
+
+/* ---------- planner: animate split + start autoplay in view ---------- */
+ScrollTrigger.create({trigger:'#planner',start:'top 60%',once:true,onEnter:()=>{
+  if(RM){$$('#sbar .seg').forEach(s=>s.style.width=s.dataset.w+'%');return}
+  gsap.to('#sbar .seg',{width:i=>$$('#sbar .seg')[i].dataset.w+'%',duration:1.1,ease:'power3.inOut',stagger:.12});
+  if(plProg)plProg.play();
+}});
+ScrollTrigger.create({trigger:'#planner',start:'top bottom',end:'bottom top',onToggle:s=>{if(!plProg)return;s.isActive&&plTimer!==false?plProg.play():plProg.pause()}});
+if(!RM)gsap.fromTo('#plwin',{rotationX:14,y:60,opacity:0},{rotationX:0,y:0,opacity:1,ease:'power2.out',scrollTrigger:{trigger:'.pl-stage',start:'top 92%',end:'top 50%',scrub:.8}});
 
 /* ---------- save: tilt + count ---------- */
 const tilt=$('#tilt');
