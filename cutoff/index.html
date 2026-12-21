@@ -42,7 +42,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .rv{opacity:0;transform:translateY(18px)}
 .rv.fx{transform:perspective(1600px) rotateX(9deg) translateY(30px) scale(.975);transform-origin:50% 100%}
 .rv.fl{transform:translateX(-26px)}
-.act .rv{animation:rvIn 1s cubic-bezier(.22,.9,.3,1) both;animation-delay:var(--d,0ms)}
+.act .rv{animation:rvIn .55s cubic-bezier(.22,.9,.3,1) both;animation-delay:var(--d,0ms)}
 @keyframes rvIn{to{opacity:1;transform:none}}
 .rm .rv{opacity:1;transform:none;animation:none}
 /* buttons */
@@ -615,8 +615,8 @@ const hooks=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.classList.add('in');const h=hooks.get(el);if(h&&h.on)h.on()}else{const h=hooks.get(el);if(h&&h.off)h.off()}}),{threshold:.18});
 $$('.rv').forEach(el=>io.observe(el));
 // section entrance: every section plays its entrance each time it comes on screen
-$$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').forEach(el=>{el.style.setProperty('--d',(k++*80)+'ms');if(el.matches('.duo,.view,.pl-stage,.goalwrap,.ins,.dright,.tbl,.facts,.cal'))el.classList.add('fx');else if(el.querySelector&&el.matches('.steps'))el.classList.add('fl')})});
-const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.12)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.12]});
+$$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').forEach(el=>{el.style.setProperty('--d',Math.min(k++*50,250)+'ms');if(el.matches('.duo,.view,.pl-stage,.goalwrap,.ins,.dright,.tbl,.facts,.cal'))el.classList.add('fx');else if(el.querySelector&&el.matches('.steps'))el.classList.add('fl')})});
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.05)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.05]});
 $$('.sec,#closer').forEach(x=>sio.observe(x));
 // fit each section into one screen on desktop (scales the whole slide down when the window is short)
 function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk)return;const foot=w.parentElement.id==='closer'?70:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
@@ -634,14 +634,15 @@ let secAnim=null,lastWheel=0,lastAbs=0;
 const deskMode=()=>innerWidth>=960&&!RM;
 const curSec=()=>{const y=scrollY+innerHeight*.5;let k=0;SECS().forEach((s,i)=>{if(s.offsetTop<=y)k=i});return k};
 function goSec(n,dur=1.05){const L=SECS();n=Math.max(0,Math.min(L.length-1,n));const target=L[n].offsetTop;if(Math.abs(target-scrollY)<2)return;
-  if(secAnim)secAnim.kill();const o={y:scrollY};secAnim=gsap.to(o,{y:target,duration:dur,ease:'power3.inOut',onUpdate:()=>scrollTo(0,o.y),onComplete:()=>{secAnim=null}})}
+  if(secAnim)secAnim.kill();const o={y:scrollY};secAnim=gsap.to(o,{y:target,duration:dur,ease:'power2.out',onUpdate:()=>scrollTo(0,o.y),onComplete:()=>{secAnim=null}})}
 const canInner=(el,dy)=>{for(let e=el;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2){if(dy>0&&e.scrollTop+e.clientHeight<e.scrollHeight-1)return true;if(dy<0&&e.scrollTop>0)return true}}return false};
 if(typeof gsap!=='undefined'){
-addEventListener('wheel',e=>{if(!deskMode()||e.ctrlKey)return;const dy=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:0;if(!dy)return;if(canInner(e.target,dy))return;e.preventDefault();
-  const now=performance.now(),a=Math.abs(dy),fresh=now-lastWheel>260||a>lastAbs*1.8+8;lastWheel=now;lastAbs=a;if(secAnim||!fresh||a<3)return;goSec(curSec()+(dy>0?1:-1))},{passive:false});
-addEventListener('keydown',e=>{if(!deskMode()||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const k=e.key;let d=0;if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))d=1;else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))d=-1;else if(k==='Home'){e.preventDefault();goSec(0);return}else if(k==='End'){e.preventDefault();goSec(99);return}
-  if(!d||document.activeElement.closest&&document.activeElement.closest('#track,#dPlay,#dPrev,#dNext'))return;e.preventDefault();if(!secAnim)goSec(curSec()+d)});
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1)||'top';const t=id==='top'?$('#hero'):document.getElementById(id);if(!t)return;const n=SECS().indexOf(t.closest('#hero,.sec,#closer'));if(n<0)return;e.preventDefault();goSec(n,1.2)}));
+// free, native scrolling; when you stop near a section edge it glides the last bit into place
+let stT=null;
+const settle=()=>{if(!deskMode()||secAnim)return;const L=SECS(),y=scrollY;let best=0,bd=1e9;L.forEach((s,i)=>{const d=Math.abs(s.offsetTop-y);if(d<bd){bd=d;best=i}});if(bd>2&&bd<innerHeight*.3)goSec(best,.42)};
+addEventListener('scroll',()=>{if(secAnim)return;clearTimeout(stT);stT=setTimeout(settle,160)},{passive:true});
+['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>{if(secAnim){secAnim.kill();secAnim=null}},{passive:true}));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1)||'top';const t=id==='top'?$('#hero'):document.getElementById(id);if(!t)return;const n=SECS().indexOf(t.closest('#hero,.sec,#closer'));if(n<0)return;e.preventDefault();goSec(n,.75)}));
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(deskMode())scrollTo(0,SECS()[curSec()].offsetTop)},180)});
 }
 
@@ -763,7 +764,7 @@ PL.forEach((g,i)=>{if(g.amt){const s=document.createElement('div');s.className='
   const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i style="background:${g.c}"></i>${g.n}${g.amt?` <b>₱${g.amt.toLocaleString()}</b>`:''}<span class="t"></span>`;b.onclick=()=>{pStop();pl(i)};$('#pltabs').appendChild(b);g.btn=b;new Image().src='img/bp-'+g.k+'.webp'});
 function pl(i){if(i===pI)return;pI=i;const g=PL[i],view=$('#plview'),old=view.querySelector('img:last-child');
   const im=document.createElement('img');im.src='img/bp-'+g.k+'.webp';im.alt='Budget planner, '+g.n+' group, from the Cutoff app';im.width=1600;im.style.opacity=0;view.appendChild(im);
-  const go=()=>{if(G){gsap.to(im,{opacity:1,duration:.55,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.55,onComplete:()=>old.remove()})}else{im.style.opacity=1;if(old)old.remove()}};
+  const go=()=>{if(G){gsap.to(im,{opacity:1,duration:.35,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.35,onComplete:()=>old.remove()})}else{im.style.opacity=1;if(old)old.remove()}};
   im.decode?im.decode().then(go,go):(im.onload=go);
   $('#plbar').textContent='Cutoff · Budget & bills · '+g.n;
   const side=()=>{$('#plh').textContent=g.h3;$('#plp').textContent=g.p;$('#plkv').innerHTML=g.kv.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')};
@@ -785,7 +786,7 @@ const prog=l=>{const m=maxY(l);$('#inprog').style.width=(m?(-gsap.getProperty(l,
 function inn(i){iI=i;const x=IN[i];clearTimeout(nextT);if(panTw)panTw.kill();
   const im=document.createElement('img');im.className='lay';im.src='img/full-'+x[0]+'.webp';im.width=1400;im.height=x[3];im.alt='Cutoff '+x[1]+' screen, top to bottom, sample data';
   const old=layer;layer=im;shot.appendChild(im);gsap.set(im,{y:0,opacity:0});
-  const go=()=>{gsap.to(im,{opacity:1,duration:.7,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.7,ease:'power2.out',onComplete:()=>old.remove()});prog(im);if(!userHold)startPan(1.4)};
+  const go=()=>{gsap.to(im,{opacity:1,duration:.4,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.4,ease:'power2.out',onComplete:()=>old.remove()});prog(im);if(!userHold)startPan(1.4)};
   im.decode?im.decode().then(go,go):(im.onload=go);
   [...$('#intabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('#inbar').textContent='Cutoff · '+x[1];
   gsap.to(['#inh','#inp'],{opacity:0,duration:.15,onComplete:()=>{$('#inh').textContent=x[1];$('#inp').textContent=x[2];gsap.to(['#inh','#inp'],{opacity:1,duration:.35})}});$('#incnt').textContent=(i+1)+' / '+IN.length}
