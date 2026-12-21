@@ -84,7 +84,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
   .dphone{height:560px!important}
   .view{height:500px!important}
   .ins .shot{height:470px!important}
-  .pl-view{height:400px!important}
+  .pl-view{height:520px!important}
   .sky{height:44svh!important}
   .hphone{top:14svh!important;height:min(74svh,680px)!important}
   .giant{font-size:min(16vw,30svh)!important;top:calc(68px + 2svh)!important}
@@ -261,20 +261,28 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 
 /* ============ PLANNER ============ */
 #planner{background:linear-gradient(180deg,#f4f7f2,#eef3ec)}
-.split .bar{display:flex;height:44px;border-radius:14px;overflow:hidden;background:#e3e8df}
-.split .seg{height:100%;width:0;display:flex;align-items:center;padding:0 12px;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;cursor:pointer;transition:opacity .3s,width .9s var(--ease)}
-.split .seg b{font-family:Flex,Roboto;font-size:15px;margin-left:6px}
+.split{margin-top:10px}
+.split .bar{display:flex;height:8px;border-radius:8px;overflow:hidden;background:#e3e8df}
+.split .seg{height:100%;width:0;cursor:pointer;transition:opacity .3s,width .9s var(--ease)}
+.plhead{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:14px}
+.plhead h2{font-size:clamp(26px,2.5vw,36px);white-space:nowrap}
+.plhead .lede{max-width:44ch;font-size:15px}
+.pltop{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.pltop .tabs button b{font-family:Flex,Roboto;font-weight:800;font-size:13px;color:var(--mute);margin-left:2px}
+.plsum{font-size:13.5px;color:var(--mute)}.plsum b{color:var(--ink);font-family:Flex,Roboto}
 .split.focus .seg{opacity:.35}.split.focus .seg.on{opacity:1}
 .split .legend{display:flex;justify-content:space-between;margin-top:8px;font-size:12.5px;color:var(--mute);font-weight:600}
-.pl-stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.4fr);gap:clamp(20px,3vw,36px);margin-top:16px;align-items:start}
+.pl-stage{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:26px;margin-top:14px;align-items:start}
 .win{border-radius:18px;background:#fff;box-shadow:0 40px 80px -50px rgba(20,40,20,.55),0 0 0 1px rgba(0,0,0,.05);overflow:hidden}
 .win .bar{height:32px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#ecebe6;color:#6b6b6b;font-size:12px;font-weight:600}
 .win .bar i{width:10px;height:10px;border-radius:50%;background:#d6d3ca}
 .win .bar i:nth-child(1){background:#ff6b5e}.win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#28c840}
 .win .bar span{margin-left:10px}
 .pl-view{position:relative;height:min(44svh,420px);overflow:hidden;background:#fff}
-.pl-view img{position:absolute;left:0;top:0;width:100%;will-change:opacity}
+.pl-view img{position:absolute;left:0;right:0;top:0;margin:0 auto;width:auto!important;height:auto;max-width:100%;max-height:100%;will-change:opacity}
 .pl-side{min-height:300px}
+.pl-side h3{font-size:22px!important}
+@media(max-width:959px){.plhead{display:block}.plhead h2{white-space:normal}}
 #plp{min-height:4.6em}
 .kv{min-height:150px;align-content:start}
 .pl-side h3{font-family:Flex,Roboto;font-weight:800;font-size:clamp(20px,1.8vw,26px);line-height:1.08}
@@ -492,9 +500,9 @@ footer p{max-width:70ch}
 
 <!-- PLANNER -->
 <section id="planner" class="sec" aria-label="Budget planner"><div class="wrap">
-  <div class="head rv"><div><span class="kick">BUDGET PLANNER</span><h2>Plan every peso before payday spends it.</h2></div><p class="lede">Budget &amp; bills gives each payday its own table: bills, subscriptions, everyday spending, savings and debt, with planned, spent and left for every line. Sample 8th payday, Dec 8 to 23.</p></div>
-  <div class="split rv" id="split"><div class="bar" id="sbar"></div><div class="legend"><span>₱14,827 planned across 15 lines</span><span>8th payday · ₱15,500 sweldo</span></div></div>
-  <div class="tabs rv" id="pltabs" role="tablist" aria-label="Budget planner groups" style="margin-top:14px"></div>
+  <div class="plhead rv"><div><span class="kick">BUDGET PLANNER</span><h2>Plan every peso before payday spends it.</h2></div><p class="lede">Each payday gets its own table, with planned, spent and left for every line. Sample 8th payday, Dec 8 to 23.</p></div>
+  <div class="pltop rv"><div class="tabs" id="pltabs" role="tablist" aria-label="Budget planner groups"></div><div class="plsum"><b>₱14,827</b> planned of <b>₱15,500</b> sweldo</div></div>
+  <div class="split rv" id="split"><div class="bar" id="sbar"></div></div>
   <div class="pl-stage rv">
     <div class="win"><div class="bar"><i></i><i></i><i></i><span id="plbar">Cutoff · Budget &amp; bills · Bills</span></div><div class="pl-view" id="plview" role="tabpanel"></div></div>
     <aside class="pl-side" aria-live="polite"><h3 id="plh"></h3><p id="plp"></p><div class="kv" id="plkv"></div><p class="small">Real app screens, sample data.</p></aside>
@@ -751,8 +759,8 @@ const PL=[
  {k:'debt',n:'Debt',c:'#D9822B',amt:1000,h3:'Debt payments on the calendar',p:'Installments land in the cutoff they fall due, with a countdown to the due date.',kv:[['Planned','₱1,000'],['Due','Dec 15']]},
  {k:'allowance',n:'Allowance',c:'#2e7d32',amt:0,h3:'Commute and meals by the day',p:'Work days times your daily rate. Skip a day and Cutoff suggests a lower plan you can apply in one tap.',kv:[['Work days','10'],['Suggested change','−₱200']]}];
 const tot=PL.reduce((a,b)=>a+b.amt,0);let pI=-1,pT=null;
-PL.forEach((g,i)=>{if(g.amt){const s=document.createElement('div');s.className='seg';s.style.background=g.c;s.dataset.w=(g.amt/tot*100).toFixed(2);s.innerHTML=`${g.n}<b>₱${g.amt.toLocaleString()}</b>`;s.onclick=()=>{pStop();pl(i)};$('#sbar').appendChild(s);g.seg=s}
-  const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i style="background:${g.c}"></i>${g.n}<span class="t"></span>`;b.onclick=()=>{pStop();pl(i)};$('#pltabs').appendChild(b);g.btn=b;new Image().src='img/bp-'+g.k+'.webp'});
+PL.forEach((g,i)=>{if(g.amt){const s=document.createElement('div');s.className='seg';s.style.background=g.c;s.dataset.w=(g.amt/tot*100).toFixed(2);s.title=g.n+' ₱'+g.amt.toLocaleString();s.onclick=()=>{pStop();pl(i)};$('#sbar').appendChild(s);g.seg=s}
+  const b=document.createElement('button');b.setAttribute('role','tab');b.innerHTML=`<i style="background:${g.c}"></i>${g.n}${g.amt?` <b>₱${g.amt.toLocaleString()}</b>`:''}<span class="t"></span>`;b.onclick=()=>{pStop();pl(i)};$('#pltabs').appendChild(b);g.btn=b;new Image().src='img/bp-'+g.k+'.webp'});
 function pl(i){if(i===pI)return;pI=i;const g=PL[i],view=$('#plview'),old=view.querySelector('img:last-child');
   const im=document.createElement('img');im.src='img/bp-'+g.k+'.webp';im.alt='Budget planner, '+g.n+' group, from the Cutoff app';im.width=1600;im.style.opacity=0;view.appendChild(im);
   const go=()=>{if(G){gsap.to(im,{opacity:1,duration:.55,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.55,onComplete:()=>old.remove()})}else{im.style.opacity=1;if(old)old.remove()}};
