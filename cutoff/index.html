@@ -39,9 +39,12 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .lede{font-size:clamp(15.5px,1.15vw,17.5px);color:var(--mute);max-width:56ch}
 .kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ember);margin-bottom:10px}
 .card{background:#fff;border-radius:20px;box-shadow:0 24px 50px -36px rgba(30,20,5,.45),0 0 0 1px rgba(0,0,0,.05)}
-.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.rm .rv{opacity:1;transform:none;transition:none}
+.rv{opacity:0;transform:translateY(28px)}
+.rv.fx{transform:perspective(1400px) rotateX(16deg) translateY(56px) scale(.95);transform-origin:50% 100%}
+.rv.fl{transform:translateX(-46px)}
+.act .rv{animation:rvIn .85s var(--ease) both;animation-delay:var(--d,0ms)}
+@keyframes rvIn{to{opacity:1;transform:none}}
+.rm .rv{opacity:1;transform:none;animation:none}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:background .25s,box-shadow .25s,transform .25s}
 .btn:hover{transform:translateY(-2px)}
@@ -71,6 +74,23 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .nav.solid{background:rgba(245,244,240,.96);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 @media(max-width:959px){.nav nav{display:none}.nav .btn{margin-left:auto;height:38px;padding:0 14px}}
 
+/* ============ ONE SECTION = ONE SCREEN (desktop) ============ */
+@media (min-width:960px){
+  html{scroll-snap-type:y mandatory;scroll-padding-top:0}
+  #hero,.sec,#closer{scroll-snap-align:start;scroll-snap-stop:always}
+  #hero{height:100svh}
+  .sec,#closer{position:relative;height:100svh;padding:68px 0 0;display:flex;align-items:center;overflow:hidden}
+  .sec>.wrap,#closer>.wrap{width:100%}
+  .dphone{height:560px!important}
+  .view{height:500px!important}
+  .ins .shot{height:470px!important}
+  .pl-view{max-height:400px!important}
+  .sky{height:44svh!important}
+  .hphone{top:14svh!important;height:min(74svh,680px)!important}
+  .giant{font-size:min(16vw,30svh)!important;top:calc(68px + 2svh)!important}
+  #closer{flex-direction:column;justify-content:center;padding-bottom:0}
+  #closer footer{position:absolute;left:0;right:0;bottom:0;background:rgba(27,18,12,.82)}
+}
 /* ============ HERO ============ */
 #hero{position:relative;background:var(--g2);color:#fff;overflow:hidden;isolation:isolate}
 .sky{position:relative;height:max(44svh,380px)}
@@ -154,7 +174,18 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 @media(max-width:959px){.prob{grid-template-columns:1fr}.duo{padding:14px}.duo .row{grid-template-columns:1fr}.duo .lab{display:flex;gap:8px;align-items:baseline}.duo .bars{height:96px;gap:2px}.duo .days{grid-template-columns:repeat(16,1fr);gap:2px}.duo .days span:first-child{display:none}}
 
 /* ============ DAYS ============ */
-#days{background:linear-gradient(180deg,#fff3dc,#fffaf1)}
+#days{--top:#FFD79A;--bot:#fff5e4;background:linear-gradient(180deg,var(--top),var(--bot) 80%);transition:color .6s}
+#days .arc{position:absolute;left:0;right:0;top:68px;height:34%;pointer-events:none;z-index:0}
+#days .arc svg{width:100%;height:100%;overflow:visible}
+#days .arc path{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:1.5;stroke-dasharray:4 8}
+.minisun{position:absolute;left:0;top:0;width:52px;height:52px;margin:-26px 0 0 -26px;transition:transform .9s var(--ease)}
+.minisun::before{content:"";position:absolute;inset:-170%;border-radius:50%;background:radial-gradient(circle,rgba(255,214,140,.7),rgba(253,186,77,.2) 38%,transparent 66%)}
+.minisun svg{position:relative;width:100%;height:100%}
+#days>.wrap{position:relative;z-index:1}
+#days.dusk{color:#fff}
+#days.dusk .lede,#days.dusk .dlbl,#days.dusk .tlbl,#days.dusk .logged h5,#days.dusk .phase{color:rgba(255,255,255,.78)}
+#days.dusk .kick{color:var(--gold)}
+#days .eq,#days .logged li{color:var(--ink)}
 .dgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,64px);align-items:center}
 .dtop{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
 .ddate{font-family:Flex,Roboto;font-weight:900;font-stretch:140%;font-size:clamp(44px,4.6vw,68px);line-height:.86;letter-spacing:-.02em;display:flex;gap:.16em;align-items:flex-end}
@@ -217,13 +248,12 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .step p{font-size:14.5px;color:var(--mute);margin-top:4px}
 .step[aria-selected=true]{background:#fff;box-shadow:0 0 0 2px var(--ink),0 18px 40px -30px rgba(0,0,0,.4)}
 .step[aria-selected=true] .k{background:linear-gradient(135deg,var(--gold),var(--ember));color:#fff}
-.view{position:relative;height:min(62svh,520px);border-radius:24px;background:linear-gradient(160deg,#f3efe4,#ece6d6);display:grid;place-items:center;overflow:hidden;padding:22px}
-.view>*{grid-area:1/1}
-.view img.v{max-height:100%;width:auto;max-width:100%;border-radius:16px;box-shadow:0 30px 60px -30px rgba(30,20,5,.5),0 0 0 1px rgba(0,0,0,.05);opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s,transform .45s var(--ease)}
-.view img.v.on{opacity:1;transform:none}
-.view .ph{height:100%;max-height:100%;opacity:0;transition:opacity .45s}
-.view .ph.on{opacity:1}
-@media(max-width:959px){.how{grid-template-columns:1fr}.view{height:auto;min-height:300px}}
+.view{position:relative;height:min(62svh,520px);border-radius:24px;background:linear-gradient(160deg,#f3efe4,#ece6d6);overflow:hidden}
+.view .slot{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
+.view .slot.on{opacity:1;transform:none}
+.view .slot>img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px -30px rgba(30,20,5,.5),0 0 0 1px rgba(0,0,0,.05)}
+.view .slot .ph{height:100%}
+@media(max-width:959px){.how{grid-template-columns:1fr}.view{height:440px}}
 
 /* ============ PLANNER ============ */
 #planner{background:linear-gradient(180deg,#f4f7f2,#eef3ec)}
@@ -343,7 +373,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 #closer p{font-size:clamp(15.5px,1.2vw,18px);opacity:.88;max-width:48ch;margin:16px auto 0}
 #closer .cta{justify-content:center;margin-top:26px}
 #closer .btn.dark{background:#1b120c}
-footer{background:#1b120c;color:rgba(255,255,255,.6);font-size:13px;padding:36px 0 44px}
+footer{background:#1b120c;color:rgba(255,255,255,.6);font-size:12.5px;padding:18px 0 22px;text-align:left}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer a{color:rgba(255,255,255,.75)}
 footer p{max-width:70ch}
@@ -412,7 +442,7 @@ footer p{max-width:70ch}
 </div></section>
 
 <!-- DAYS -->
-<section id="days" class="sec" aria-label="One cutoff, day by day"><div class="wrap">
+<section id="days" class="sec" aria-label="One cutoff, day by day"><div class="arc" aria-hidden="true"><svg id="arcsvg" viewBox="0 0 1000 300" preserveAspectRatio="none"><path id="arcp" d="M-40 290 C 200 -90, 800 -90, 1040 290"/></svg><div class="minisun" id="minisun"><svg viewBox="0 0 64 64"><use href="#cutoff"/></svg></div></div><div class="wrap">
   <div class="head rv"><div><span class="kick">ONE REAL CUTOFF</span><h2>Your balance falls every day. Safe to spend doesn't.</h2></div><p class="lede">Dec 8 to Dec 23 in the real Cutoff app, with a sample profile. Each day shows what was logged and the app's own math. It plays by itself; tap a day or pause anytime.</p></div>
   <div class="dgrid rv">
     <div class="dleft">
@@ -445,9 +475,9 @@ footer p{max-width:70ch}
     </div>
   </div>
   <div class="view rv" id="view">
-    <img class="v on" src="img/c-quick.webp" alt="Quick entry panel from the app with your usual expenses" width="750" height="1400">
-    <img class="v" src="img/bp-bills.webp" alt="Budget planner for the 8th payday with bills, planned and spent" width="1600" height="856" loading="lazy">
-    <div class="phone ph"><div class="scr"><img src="frames/p14.webp" alt="Safe to spend breakdown in the app: cash you can use minus budget left" width="600" height="1298" loading="lazy"></div></div>
+    <div class="slot on"><img src="img/c-quick.webp" alt="Quick entry panel from the app with your usual expenses" width="750" height="1400"></div>
+    <div class="slot"><img src="img/bp-bills.webp" alt="Budget planner for the 8th payday with bills, planned and spent" width="1600" height="856"></div>
+    <div class="slot"><div class="phone ph"><div class="scr"><img src="frames/p14.webp" alt="Safe to spend breakdown in the app: cash you can use minus budget left" width="600" height="1298"></div></div></div>
   </div>
 </div></section>
 
@@ -547,12 +577,12 @@ footer p{max-width:70ch}
   <h2>Your next cutoff starts in <span class="cd" id="cd">a few days</span>.</h2>
   <p>Start it knowing what's safe to spend. Cutoff is in early development. If you want to try it, partner on it or invest, send a message.</p>
   <div class="cta"><a class="btn dark" href="mailto:markchristianjayterasa265@gmail.com?subject=Cutoff%20beta">Ask about the beta</a><a class="btn line" href="#top">Back to the top</a></div>
-</div></section>
-</main>
-<footer><div class="wrap">
+</div><footer><div class="wrap">
   <p>Screens are from the Cutoff app, rendered with a sample profile (Juan Dela Cruz) and made-up numbers. The "without a plan" bars are an illustration. © 2026 Cutoff · Mark Terasa</p>
   <p>Sources: <a href="https://wageindicator.org/en-ph/work-in-philippines/labour-law/work-and-wages" target="_blank" rel="noopener">WageIndicator · Labor Code Art. 103</a> · <a href="https://www.dof.gov.ph/more-filipinos-find-jobs-as-unemployment-declines-to-5-1-in-february-2026/" target="_blank" rel="noopener">DOF on PSA LFS</a> · <a href="https://www.sunstar.com.ph/cebu/only-3-in-10-filipinos-financially-resilient" target="_blank" rel="noopener">SunStar on BSP CFIS</a> · <a href="https://www.bworldonline.com/editors-picks/2026/04/17/743500/financial-account-ownership-among-filipinos-at-50-bsp/" target="_blank" rel="noopener">BusinessWorld on BSP CFIS</a></p>
-</div></footer>
+</div></footer></section>
+</main>
+
 
 <script src="js/gsap.min.js"></script>
 <script>
@@ -567,6 +597,15 @@ const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));const
 const hooks=new Map();
 const io=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting){el.classList.add('in');const h=hooks.get(el);if(h&&h.on)h.on()}else{const h=hooks.get(el);if(h&&h.off)h.off()}}),{threshold:.18});
 $$('.rv').forEach(el=>io.observe(el));
+// section entrance: every section plays its entrance each time it comes on screen
+$$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').forEach(el=>{el.style.setProperty('--d',(k++*110)+'ms');if(el.matches('.duo,.view,.pl-stage,.goalwrap,.ins,.dright,.tbl,.facts,.cal'))el.classList.add('fx');else if(el.querySelector&&el.matches('.steps'))el.classList.add('fl')})});
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.35)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.35]});
+$$('.sec,#closer').forEach(x=>sio.observe(x));
+// fit each section into one screen on desktop (scales the whole slide down when the window is short)
+function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk)return;const foot=w.parentElement.id==='closer'?70:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
+  const cp=$('.ground .copy');cp.style.zoom='';if(desk){const avail=innerHeight-$('.sky').offsetHeight-24;const h=cp.scrollHeight+8;cp.style.zoom=Math.min(1,avail/h).toFixed(3)}}
+addEventListener('resize',()=>{fitAll();layoutCal&&layoutCal()});document.fonts&&document.fonts.ready.then(fitAll);addEventListener('load',fitAll);fitAll();
+const zoomOf=el=>{const w=el.closest('.wrap');return w&&w.style.zoom?parseFloat(w.style.zoom):1};
 function onView(el,on,off){hooks.set(el,{on,off});io.observe(el)}
 
 /* nav */
@@ -614,7 +653,7 @@ const MAXV=17000;const bA=$('#barsA'),bB=$('#barsB'),tip=$('#tip'),duo=$('#duo')
 NOPLAN.forEach(([d,v,n],i)=>{const c=document.createElement('div');c.className='col'+(v===0?' zero':'')+(d===8||d===23?' pay':'');c.innerHTML=`<div class="s" style="height:${v/MAXV*100}%;background:${d===23?'#f6b48d':'#E0483D'};opacity:${d===23?1:.35+.65*(v/15500)}"></div>`;c.dataset.t=`<b>Dec ${d} · no plan</b>${n?n+'<br>':''}Left: ${peso(v)}`;bA.appendChild(c)});
 DAYS.forEach(x=>{const c=document.createElement('div');c.className='col'+(x.d===8||x.d===23?' pay':'');c.innerHTML=`<div class="s" style="height:${x.bl/MAXV*100}%;background:#cfd8cf"></div><div class="s" style="height:${x.sts/MAXV*100}%;background:#2e7d32"></div>`;c.dataset.t=`<b>Dec ${x.d} · Cutoff</b>Cash ${peso(x.cash)}<br>Planned ${peso(x.bl)}<br>Safe to spend ${peso(x.sts)}`;bB.appendChild(c)});
 $('#dayslbl').innerHTML='<span></span>'+DAYS.map(x=>`<span>${x.d}</span>`).join('');
-$$('#duo .col').forEach(c=>{c.addEventListener('pointerenter',()=>{const r=c.getBoundingClientRect(),R=duo.getBoundingClientRect();tip.innerHTML=c.dataset.t;tip.style.left=(r.left-R.left+r.width/2)+'px';tip.style.top=(r.top-R.top-tip.offsetHeight-8)+'px';tip.style.opacity=1});c.addEventListener('pointerleave',()=>tip.style.opacity=0)});
+$$('#duo .col').forEach(c=>{c.addEventListener('pointerenter',()=>{const r=c.getBoundingClientRect(),R=duo.getBoundingClientRect();tip.innerHTML=c.dataset.t;const z=zoomOf(duo);tip.style.left=((r.left-R.left+r.width/2)/z)+'px';tip.style.top=((r.top-R.top)/z-tip.offsetHeight-8)+'px';tip.style.opacity=1});c.addEventListener('pointerleave',()=>tip.style.opacity=0)});
 if(G){$$('#duo .s').forEach(s=>s.style.transform='scaleY(0)');onView(duo,()=>{$$('#duo .col').forEach((c,i)=>c.querySelectorAll('.s').forEach(s=>{s.style.transitionDelay=(i%16)*45+'ms';s.style.transform='scaleY(1)'}))})}
 
 /* ===== DAYS: autoplay player ===== */
@@ -623,6 +662,11 @@ D.forEach((d,i)=>{const b=document.createElement('button');b.setAttribute('aria-
 D.forEach(d=>{const a=new Image();a.src='frames/d'+String(d.d).padStart(2,'0')+'.webp';const b=new Image();b.src='frames/p'+String(d.d).padStart(2,'0')+'.webp'});
 const ICON={in:['#2e7d32','+'],sv:['#14957F','↑'],ok:['#5b6b60','✓'],ov:['#E0483D','!'],bl:['#3D6FE0','✓']};
 let cur=-1,seq=null,playing=true,timer=null,inView=false;const tw={tb:{v:0},st:{v:0},ec:{v:0},eb:{v:0}};
+const SKY=[[0,'#FFD79A','#fff5e4'],[.25,'#FFEBC4','#fffaf1'],[.55,'#FFD9A6','#fff3e2'],[.75,'#F7A36B','#ffe6cf'],[.88,'#B65766','#f3c3a6'],[.94,'#4a2a4f','#a8606c'],[1,'#FFC86B','#fff2dc']];
+function daySky(i){const p=i/(N-1);let t='#FFC86B',b='#fff2dc';for(let k=1;k<SKY.length;k++){if(p<=SKY[k][0]){const A=SKY[k-1],B=SKY[k],f=(p-A[0])/(B[0]-A[0]);t=mix(A[1],B[1],f);b=mix(A[2],B[2],f);break}}
+  const sec=$('#days');sec.style.setProperty('--top',t);sec.style.setProperty('--bot',b);sec.classList.toggle('dusk',p>.86&&p<.97);
+  const path=$('#arcp'),L=path.getTotalLength(),sp=i===N-1?0:i/(N-2),pt=path.getPointAtLength(L*(.06+.88*Math.min(1,sp))),r=$('#arcsvg').getBoundingClientRect(),z=zoomOf($('#days .dgrid'));
+  $('#minisun').style.transform=`translate(${pt.x/1000*$('#arcsvg').clientWidth}px,${pt.y/300*$('#arcsvg').clientHeight}px) scale(${i===N-1?1.25:1})`}
 function setDay(i){i=(i+N)%N;if(i===cur)return;const prev=cur;cur=i;const d=D[i];
   const roll=$('#roll'),dd=String(d.d).padStart(2,'0'),up=prev<0||i>prev,nw=document.createElement('span');nw.textContent=dd;roll.appendChild(nw);const olds=[...roll.children].slice(0,-1);
   if(G&&prev>=0){gsap.fromTo(nw,{yPercent:up?100:-100},{yPercent:0,duration:.4,ease:'power3.out'});olds.forEach(o=>gsap.to(o,{yPercent:up?-100:100,duration:.4,onComplete:()=>o.remove()}))}else olds.forEach(o=>o.remove());
@@ -645,7 +689,9 @@ function setDay(i){i=(i+N)%N;if(i===cur)return;const prev=cur;cur=i;const d=D[i]
       .add(()=>{P.style.opacity=1;P.alt='Safe to spend breakdown for Dec '+d.d;ph.textContent='The app shows the math'},'-=0.25')}
   else{P.style.opacity=1;T.innerHTML=''}
   [...tr.children].forEach((el,k)=>{el.classList.toggle('cur',k===i);el.classList.toggle('past',k<i)});
+  daySky(i);
 }
+addEventListener('resize',()=>{if(cur>=0)daySky(cur)});
 function tick(){clearTimeout(timer);if(!playing||!inView)return;timer=setTimeout(()=>{setDay(cur+1);tick()},cur===0||cur===N-1?5200:4300)}
 function setIcon(){$('#dPlay').setAttribute('aria-label',playing?'Pause':'Play');$('#dPlayIc').innerHTML=playing?'<rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/>':'<path d="M7 4l13 8-13 8z"/>'}
 function stopPlay(){playing=false;clearTimeout(timer);setIcon()}
