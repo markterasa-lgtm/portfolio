@@ -39,12 +39,43 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .lede{font-size:clamp(15.5px,1.15vw,17.5px);color:var(--mute);max-width:56ch}
 .kick{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--ember);margin-bottom:10px}
 .card{background:#fff;border-radius:20px;box-shadow:0 24px 50px -36px rgba(30,20,5,.45),0 0 0 1px rgba(0,0,0,.05)}
-.rv{opacity:0;transform:translateY(18px)}
-.rv.fx{transform:perspective(1600px) rotateX(9deg) translateY(30px) scale(.975);transform-origin:50% 100%}
-.rv.fl{transform:translateX(-26px)}
-.act .rv{animation:rvIn .55s cubic-bezier(.22,.9,.3,1) both;animation-delay:var(--d,0ms)}
-@keyframes rvIn{to{opacity:1;transform:none}}
-.rm .rv{opacity:1;transform:none;animation:none}
+.sec:not(.act) .rv,#closer:not(.act) .rv{opacity:0}
+.act .rv{animation:rvIn .5s cubic-bezier(.22,.9,.3,1) backwards;animation-delay:var(--d,0ms)}
+.act .rv.fx{animation-name:rvFx;transform-origin:50% 100%}
+.act .rv.fl{animation-name:rvFl}
+@keyframes rvIn{from{opacity:0;transform:translateY(18px)}}
+@keyframes rvFx{from{opacity:0;transform:perspective(1600px) rotateX(9deg) translateY(30px) scale(.975)}}
+@keyframes rvFl{from{opacity:0;transform:translateX(-26px)}}
+.rm .rv{opacity:1!important;animation:none!important}
+/* ---- hover + interaction layer ---- */
+.sec{isolation:isolate}
+.sec::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),rgba(253,186,77,.16),transparent 60%)}
+.sec:hover::before{opacity:1}
+#inside::before,#investors::before{background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),rgba(253,186,77,.12),transparent 60%)}
+.sec>.wrap{position:relative;z-index:1}
+.lift{transition:transform .25s var(--ease),box-shadow .25s,border-color .25s,background .25s}
+.lift:hover{transform:translateY(-3px);box-shadow:0 16px 34px -18px rgba(30,20,5,.45),0 0 0 1px rgba(242,105,59,.35)}
+#investors .lift:hover,#inside .lift:hover{box-shadow:0 16px 34px -18px rgba(0,0,0,.6),0 0 0 1px rgba(253,186,77,.45)}
+.tabs button:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--ember)}
+.tabs button{transition:transform .2s var(--ease),box-shadow .2s,background .2s}
+.tl{transform-style:preserve-3d;will-change:transform}
+.tl .glare{position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .3s;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);mix-blend-mode:soft-light}
+.tl:hover .glare{opacity:1}
+.track button:hover{transform:scaleY(1.25);background:#a9998a}
+.track button::before{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:5px 9px;border-radius:8px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.track button:hover::before{opacity:1;transform:translate(-50%,0)}
+.duo .col.hl{background:rgba(242,105,59,.08)}
+.step:hover{background:#fff;box-shadow:0 0 0 1.5px var(--ember),0 14px 30px -22px rgba(0,0,0,.4)}
+.btn{will-change:transform}
+.lanes{margin-top:28px;display:grid;gap:10px;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);overflow:hidden}
+.lane{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+.lane.r{animation-direction:reverse;animation-duration:44s}
+.lanes:hover .lane{animation-play-state:paused}
+.fchip{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);font-weight:700;font-size:14.5px;white-space:nowrap;transition:transform .2s,background .2s}
+.fchip:hover{transform:translateY(-3px);background:rgba(255,255,255,.24)}
+.fchip i{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.rm .lane{animation:none}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap;transition:background .25s,box-shadow .25s,transform .25s}
 .btn:hover{transform:translateY(-2px)}
@@ -76,8 +107,8 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 
 /* ============ ONE SECTION = ONE SCREEN (desktop) ============ */
 @media (min-width:960px){
-  html{scroll-padding-top:0;scroll-behavior:auto}
-  #hero,.sec,#closer{scroll-snap-align:start;scroll-snap-stop:always}
+  html{scroll-padding-top:0;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+  #hero,.sec,#closer{scroll-snap-align:start}
   #hero{height:100svh}
   .sec,#closer{position:relative;height:100svh;padding:68px 0 0;display:flex;align-items:center;overflow:hidden}
   .sec>.wrap,#closer>.wrap{width:100%}
@@ -126,7 +157,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .phone{position:relative;height:100%;aspect-ratio:390/844;border-radius:clamp(28px,3vw,46px);padding:clamp(7px,.7vw,10px);background:linear-gradient(160deg,#2b2b2b,#0d0d0d);box-shadow:0 0 0 1.5px #3a3a3a inset,0 44px 80px -30px rgba(0,0,0,.55)}
 .phone::before{content:"";position:absolute;top:calc(clamp(7px,.7vw,10px) + 5px);left:50%;transform:translateX(-50%);width:22%;height:2.3%;border-radius:20px;background:#0a0a0a;z-index:6}
 .phone .scr{position:relative;width:100%;height:100%;border-radius:clamp(21px,2.3vw,36px);overflow:hidden;background:var(--cream)}
-.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.phone .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease}
 .hphone{position:absolute;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));top:calc(max(44svh,380px) - 30svh);height:min(74svh,680px);pointer-events:auto}
 .float{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 28px 56px -24px rgba(20,12,4,.55),0 0 0 1px rgba(0,0,0,.04)}
 .float img{width:100%}
@@ -176,7 +207,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 /* ============ DAYS ============ */
 @property --top{syntax:"<color>";inherits:false;initial-value:#FFD79A}
 @property --bot{syntax:"<color>";inherits:false;initial-value:#fff5e4}
-#days{--top:#FFD79A;--bot:#fff5e4;background:linear-gradient(180deg,var(--top),var(--bot) 80%);transition:color .8s,--top 1.4s ease,--bot 1.4s ease}
+#days{--top:#FFD79A;--bot:#fff5e4;background:linear-gradient(180deg,var(--top),var(--bot) 80%);transition:color .5s,--top .8s ease,--bot .8s ease}
 #days .arc{position:absolute;left:0;right:0;top:68px;height:34%;pointer-events:none;z-index:0}
 #days .arc svg{width:100%;height:100%;overflow:visible}
 #days .arc path{fill:none;stroke:currentColor;stroke-opacity:.18;stroke-width:1.5;stroke-dasharray:4 8}
@@ -253,7 +284,7 @@ h2{font-family:Flex,Roboto,sans-serif;font-weight:800;font-stretch:106%;font-siz
 .step[aria-selected=true]{background:#fff;box-shadow:0 0 0 2px var(--ink),0 18px 40px -30px rgba(0,0,0,.4)}
 .step[aria-selected=true] .k{background:linear-gradient(135deg,var(--gold),var(--ember));color:#fff}
 .view{position:relative;height:min(62svh,520px);border-radius:24px;background:linear-gradient(160deg,#f3efe4,#ece6d6);overflow:hidden}
-.view .slot{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .5s,transform .6s var(--ease);pointer-events:none}
+.view .slot{position:absolute;inset:24px;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(14px) scale(.97);transition:opacity .32s,transform .4s var(--ease);pointer-events:none}
 .view .slot.on{opacity:1;transform:none}
 .view .slot>img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 60px -30px rgba(30,20,5,.5),0 0 0 1px rgba(0,0,0,.05)}
 .view .slot .ph{height:100%}
@@ -594,6 +625,7 @@ footer p{max-width:70ch}
   <h2>Your next cutoff starts in <span class="cd" id="cd">a few days</span>.</h2>
   <p>Start it knowing what's safe to spend. Cutoff is in early development. If you want to try it, partner on it or invest, send a message.</p>
   <div class="cta"><a class="btn dark" href="mailto:markchristianjayterasa265@gmail.com?subject=Cutoff%20beta">Ask about the beta</a><a class="btn line" href="#top">Back to the top</a></div>
+  <div class="lanes" aria-label="Everything in Cutoff"><div class="lane" id="ln1"></div><div class="lane r" id="ln2"></div></div>
 </div><footer><div class="wrap">
   <p>Screens are from the Cutoff app, rendered with a sample profile (Juan Dela Cruz) and made-up numbers. The "without a plan" bars are an illustration. © 2026 Cutoff · Mark Terasa</p>
   <p>Sources: <a href="https://wageindicator.org/en-ph/work-in-philippines/labour-law/work-and-wages" target="_blank" rel="noopener">WageIndicator · Labor Code Art. 103</a> · <a href="https://www.dof.gov.ph/more-filipinos-find-jobs-as-unemployment-declines-to-5-1-in-february-2026/" target="_blank" rel="noopener">DOF on PSA LFS</a> · <a href="https://www.sunstar.com.ph/cebu/only-3-in-10-filipinos-financially-resilient" target="_blank" rel="noopener">SunStar on BSP CFIS</a> · <a href="https://www.bworldonline.com/editors-picks/2026/04/17/743500/financial-account-ownership-among-filipinos-at-50-bsp/" target="_blank" rel="noopener">BusinessWorld on BSP CFIS</a></p>
@@ -619,7 +651,7 @@ $$('#problem,.sec,#closer').forEach(sec=>{let k=0;sec.querySelectorAll('.rv').fo
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.05)e.target.classList.add('act');else if(e.intersectionRatio===0)e.target.classList.remove('act')}),{threshold:[0,.05]});
 $$('.sec,#closer').forEach(x=>sio.observe(x));
 // fit each section into one screen on desktop (scales the whole slide down when the window is short)
-function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk)return;const foot=w.parentElement.id==='closer'?70:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
+function fitAll(){const desk=innerWidth>=960;$$('.sec>.wrap,#closer>.wrap').forEach(w=>{w.style.zoom='';if(!desk){if(w.parentElement.id==='closer')w.parentElement.style.paddingBottom='';return}const isC=w.parentElement.id==='closer',ft=isC?$('#closer footer'):null;if(isC)w.parentElement.style.paddingBottom=desk?ft.offsetHeight+'px':'';const foot=isC?ft.offsetHeight:0;const avail=innerHeight-68-28-foot;const h=w.scrollHeight;w.style.zoom=Math.min(1,avail/h).toFixed(3)});
   const cp=$('.ground .copy');cp.style.zoom='';if(desk){const avail=innerHeight-$('.sky').offsetHeight-24;const h=cp.scrollHeight+8;cp.style.zoom=Math.min(1,avail/h).toFixed(3)}}
 addEventListener('resize',()=>{fitAll();layoutCal&&layoutCal()});document.fonts&&document.fonts.ready.then(fitAll);addEventListener('load',fitAll);fitAll();
 const zoomOf=el=>{const w=el.closest('.wrap');return w&&w.style.zoom?parseFloat(w.style.zoom):1};
@@ -637,13 +669,7 @@ function goSec(n,dur=1.05){const L=SECS();n=Math.max(0,Math.min(L.length-1,n));c
   if(secAnim)secAnim.kill();const o={y:scrollY};secAnim=gsap.to(o,{y:target,duration:dur,ease:'power2.out',onUpdate:()=>scrollTo(0,o.y),onComplete:()=>{secAnim=null}})}
 const canInner=(el,dy)=>{for(let e=el;e&&e!==document.body;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+2){if(dy>0&&e.scrollTop+e.clientHeight<e.scrollHeight-1)return true;if(dy<0&&e.scrollTop>0)return true}}return false};
 if(typeof gsap!=='undefined'){
-// free, native scrolling; when you stop near a section edge it glides the last bit into place
-let stT=null;
-const settle=()=>{if(!deskMode()||secAnim)return;const L=SECS(),y=scrollY;let best=0,bd=1e9;L.forEach((s,i)=>{const d=Math.abs(s.offsetTop-y);if(d<bd){bd=d;best=i}});if(bd>2&&bd<innerHeight*.3)goSec(best,.42)};
-addEventListener('scroll',()=>{if(secAnim)return;clearTimeout(stT);stT=setTimeout(settle,160)},{passive:true});
-['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>{if(secAnim){secAnim.kill();secAnim=null}},{passive:true}));
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1)||'top';const t=id==='top'?$('#hero'):document.getElementById(id);if(!t)return;const n=SECS().indexOf(t.closest('#hero,.sec,#closer'));if(n<0)return;e.preventDefault();goSec(n,.75)}));
-let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{if(deskMode())scrollTo(0,SECS()[curSec()].offsetTop)},180)});
+
 }
 
 /* calculator */
@@ -706,7 +732,7 @@ function placeSun(){const path=$('#arcp'),L=path.getTotalLength(),pt=path.getPoi
 function moveSun(i){if(sunTw)sunTw.kill();const ms=$('#minisun');const tp=i/(N-1);
   if(!G){sunO.p=tp;placeSun();return}
   if(i===0&&sunO.p>.5){sunTw=gsap.timeline().to(ms,{opacity:0,duration:.35}).add(()=>{sunO.p=0;placeSun()}).to(ms,{opacity:.95,duration:.6});return}
-  sunTw=gsap.to(sunO,{p:tp,duration:1.6,ease:'sine.inOut',onUpdate:placeSun})}
+  sunTw=gsap.to(sunO,{p:tp,duration:.9,ease:'power2.inOut',onUpdate:placeSun})}
 function setDay(i){i=(i+N)%N;if(i===cur)return;const prev=cur;cur=i;const d=D[i];
   const roll=$('#roll'),dd=String(d.d).padStart(2,'0'),up=prev<0||i>prev,nw=document.createElement('span');nw.textContent=dd;roll.appendChild(nw);const olds=[...roll.children].slice(0,-1);
   if(G&&prev>=0){gsap.fromTo(nw,{yPercent:up?100:-100},{yPercent:0,duration:.4,ease:'power3.out'});olds.forEach(o=>gsap.to(o,{yPercent:up?-100:100,duration:.4,onComplete:()=>o.remove()}))}else olds.forEach(o=>o.remove());
@@ -716,29 +742,29 @@ function setDay(i){i=(i+N)%N;if(i===cur)return;const prev=cur;cur=i;const d=D[i]
   $('#eqBlL').textContent='− '+d.bll;
   const logHTML=d.e.slice(0,3).map(e=>`<li><span>${e[0]}<small>${e[1]}</small></span><b>${e[4]==='in'?'+':'−'}₱${e[2].replace('+','')}</b><span class="tag ${e[4]}">${e[3]}</span></li>`).join('')+(d.e.length>3?`<li style="background:none;padding:2px 10px"><span><small style="margin:0">+${d.e.length-3} more entries</small></span></li>`:'');
   const note=$('#dNote'),log=$('#dLog');
-  if(G&&prev>=0){gsap.to([note,log],{opacity:0,duration:.18,onComplete:()=>{note.textContent=d.why;log.innerHTML=logHTML;gsap.to([note,log],{opacity:1,duration:.35})}})}else{note.textContent=d.why;log.innerHTML=logHTML}
-  const set=(o,v,id)=>{if(G)gsap.to(o,{v,duration:.6,ease:'power2.out',onUpdate:()=>$(id).textContent=peso(o.v)});else $(id).textContent=peso(v)};
+  if(G&&prev>=0){gsap.to([note,log],{opacity:0,duration:.1,onComplete:()=>{note.textContent=d.why;log.innerHTML=logHTML;gsap.to([note,log],{opacity:1,duration:.22})}})}else{note.textContent=d.why;log.innerHTML=logHTML}
+  const set=(o,v,id)=>{if(G)gsap.to(o,{v,duration:.45,ease:'power2.out',onUpdate:()=>$(id).textContent=peso(o.v)});else $(id).textContent=peso(v)};
   set(tw.tb,d.tb,'#dTb');set(tw.st,d.sts,'#dSts');set(tw.ec,d.cash,'#eqCash');set(tw.eb,d.bl,'#eqBl');
   if(ds<0){const q=$('#eq');q.classList.remove('hit');void q.offsetWidth;q.classList.add('hit')}
   const P=$('#fP'),T=$('#toasts'),dot=$('#tapdot'),ph=$('#phase');
   const fr=dashFront,bk=fr.id==='fA'?$('#fB'):$('#fA'),nsrc='frames/d'+dd+'.webp';
   const swap=()=>{bk.style.opacity=1;fr.style.opacity=0;bk.alt='Cutoff dashboard for Dec '+d.d+', sample data';fr.alt='';dashFront=bk};
   if(prev<0){fr.src=nsrc}else{bk.onload=null;if(bk.src.endsWith(nsrc)&&bk.complete)swap();else{bk.onload=swap;bk.src=nsrc}}
-  P.style.opacity=0;const psrc='frames/p'+dd+'.webp';setTimeout(()=>{if(cur===i)P.src=psrc},500);if(seq)seq.kill();
+  P.style.opacity=0;const psrc='frames/p'+dd+'.webp';setTimeout(()=>{if(cur===i)P.src=psrc},300);if(seq)seq.kill();
   if(G)gsap.to('#toasts .toast',{opacity:0,y:-8,duration:.2,onComplete:()=>buildToasts()});else buildToasts();
   function buildToasts(){if(cur!==i)return;T.innerHTML='';
   d.e.slice(0,3).forEach(e=>{const [c,g]=ICON[e[4]]||ICON.ok;const el=document.createElement('div');el.className='toast';el.innerHTML=`<i style="background:${c}">${g}</i><div><b>${e[0]}</b><small>${e[1]}</small></div><em>${e[4]==='in'?'+':'−'}₱${e[2].replace('+','')}<small style="color:${e[4]==='ov'?'#c62828':'#6b7268'}">${e[3]}</small></em>`;T.appendChild(el)});
   dot.style.left=(d.tap[0]/390*100)+'%';dot.style.top=(d.tap[1]/844*100)+'%';
-  if(G){ph.textContent='Logged on Dec '+d.d;seq=gsap.timeline({delay:.45});
-    seq.fromTo('#toasts .toast',{y:-24,opacity:0},{y:0,opacity:1,duration:.35,stagger:.22,ease:'back.out(1.6)'}).to('#toasts .toast',{opacity:0,duration:.25},'+=0.9')
-      .add(()=>{ph.textContent='Tap Safe to spend'}).fromTo(dot,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.2}).to(dot,{scale:1.8,opacity:0,duration:.4})
+  if(G){ph.textContent='Logged on Dec '+d.d;seq=gsap.timeline({delay:.2});
+    seq.fromTo('#toasts .toast',{y:-24,opacity:0},{y:0,opacity:1,duration:.28,stagger:.12,ease:'back.out(1.6)'}).to('#toasts .toast',{opacity:0,duration:.2},'+=0.55')
+      .add(()=>{ph.textContent='Tap Safe to spend'}).fromTo(dot,{opacity:0,scale:.4},{opacity:1,scale:1,duration:.14}).to(dot,{scale:1.8,opacity:0,duration:.28})
       .add(()=>{P.style.opacity=1;P.alt='Safe to spend breakdown for Dec '+d.d;ph.textContent='The app shows the math'},'-=0.25')}
   else{P.style.opacity=1;T.innerHTML=''}}
   [...tr.children].forEach((el,k)=>{el.classList.toggle('cur',k===i);el.classList.toggle('past',k<i)});
   daySky(i);
 }
 addEventListener('resize',()=>{if(cur>=0)daySky(cur)});
-function tick(){clearTimeout(timer);if(!playing||!inView)return;timer=setTimeout(()=>{setDay(cur+1);tick()},cur===0||cur===N-1?5200:4300)}
+function tick(){clearTimeout(timer);if(!playing||!inView)return;timer=setTimeout(()=>{setDay(cur+1);tick()},cur===0||cur===N-1?3600:2900)}
 function setIcon(){$('#dPlay').setAttribute('aria-label',playing?'Pause':'Play');$('#dPlayIc').innerHTML=playing?'<rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/>':'<path d="M7 4l13 8-13 8z"/>'}
 function stopPlay(){playing=false;clearTimeout(timer);setIcon()}
 $('#dPlay').onclick=()=>{playing=!playing;setIcon();tick()};$('#dPrev').onclick=()=>{stopPlay();setDay(cur-1)};$('#dNext').onclick=()=>{stopPlay();setDay(cur+1)};
@@ -749,7 +775,7 @@ onView($('.dgrid'),()=>{inView=true;tick()},()=>{inView=false;clearTimeout(timer
 const vis=[...$('#view').children];let hI=0,hT=null;
 function how(i){hI=i;$$('#steps .step').forEach((s,k)=>s.setAttribute('aria-selected',k===i));vis.forEach((v,k)=>v.classList.toggle('on',k===i))}
 $$('#steps .step').forEach((s,k)=>s.onclick=()=>{clearInterval(hT);hT=false;how(k)});
-onView($('#view'),()=>{if(hT===false||RM)return;clearInterval(hT);hT=setInterval(()=>how((hI+1)%3),4500)},()=>{if(hT)clearInterval(hT),hT=null});
+onView($('#view'),()=>{if(hT===false||RM)return;clearInterval(hT);hT=setInterval(()=>how((hI+1)%3),3400)},()=>{if(hT)clearInterval(hT),hT=null});
 
 /* ===== PLANNER ===== */
 const PL=[
@@ -772,7 +798,7 @@ function pl(i){if(i===pI)return;pI=i;const g=PL[i],view=$('#plview'),old=view.qu
   PL.forEach((x,k)=>{x.btn.setAttribute('aria-selected',k===i);if(x.seg)x.seg.classList.toggle('on',k===i)});$('#split').classList.toggle('focus',!!g.seg)}
 function pStop(){clearInterval(pT);pT=false}
 pl(0);
-onView($('#split'),()=>{$$('#sbar .seg').forEach(s=>s.style.width=s.dataset.w+'%');if(pT===false||RM)return;clearInterval(pT);pT=setInterval(()=>pl((pI+1)%PL.length),5000)},()=>{if(pT)clearInterval(pT),pT=null});
+onView($('#split'),()=>{$$('#sbar .seg').forEach(s=>s.style.width=s.dataset.w+'%');if(pT===false||RM)return;clearInterval(pT);pT=setInterval(()=>pl((pI+1)%PL.length),3600)},()=>{if(pT)clearInterval(pT),pT=null});
 
 /* ===== SAVE: tilt ===== */
 const tilt=$('#tilt');if(G&&matchMedia('(pointer:fine)').matches){tilt.parentElement.addEventListener('pointermove',e=>{const r=tilt.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width-.5,ny=(e.clientY-r.top)/r.height-.5;tilt.style.transform=`rotateY(${nx*12}deg) rotateX(${-ny*9}deg)`});tilt.parentElement.addEventListener('pointerleave',()=>tilt.style.transform='')}
@@ -786,12 +812,12 @@ const prog=l=>{const m=maxY(l);$('#inprog').style.width=(m?(-gsap.getProperty(l,
 function inn(i){iI=i;const x=IN[i];clearTimeout(nextT);if(panTw)panTw.kill();
   const im=document.createElement('img');im.className='lay';im.src='img/full-'+x[0]+'.webp';im.width=1400;im.height=x[3];im.alt='Cutoff '+x[1]+' screen, top to bottom, sample data';
   const old=layer;layer=im;shot.appendChild(im);gsap.set(im,{y:0,opacity:0});
-  const go=()=>{gsap.to(im,{opacity:1,duration:.4,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.4,ease:'power2.out',onComplete:()=>old.remove()});prog(im);if(!userHold)startPan(1.4)};
+  const go=()=>{gsap.to(im,{opacity:1,duration:.4,ease:'power2.out'});if(old)gsap.to(old,{opacity:0,duration:.4,ease:'power2.out',onComplete:()=>old.remove()});prog(im);if(!userHold)startPan(.7)};
   im.decode?im.decode().then(go,go):(im.onload=go);
   [...$('#intabs').children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));$('#inbar').textContent='Cutoff · '+x[1];
   gsap.to(['#inh','#inp'],{opacity:0,duration:.15,onComplete:()=>{$('#inh').textContent=x[1];$('#inp').textContent=x[2];gsap.to(['#inh','#inp'],{opacity:1,duration:.35})}});$('#incnt').textContent=(i+1)+' / '+IN.length}
 function startPan(delay){if(RM||!inVis||userHold||!layer)return;if(panTw)panTw.kill();const l=layer,m=maxY(l),cur=-gsap.getProperty(l,'y'),rest=m-cur;
-  panTw=gsap.to(l,{y:-m,duration:Math.max(1.5,rest/70),delay,ease:'sine.inOut',onUpdate:()=>prog(l),onComplete:()=>{nextT=setTimeout(()=>{if(!userHold&&inVis)inn((iI+1)%IN.length)},1800)}})}
+  panTw=gsap.to(l,{y:-m,duration:Math.max(1.2,rest/140),delay,ease:'sine.inOut',onUpdate:()=>prog(l),onComplete:()=>{nextT=setTimeout(()=>{if(!userHold&&inVis)inn((iI+1)%IN.length)},1100)}})}
 let dragY=null,dragStart=0;shot.addEventListener('pointerdown',e=>{if(!layer)return;dragY=e.clientY;dragStart=-gsap.getProperty(layer,'y');userHold=true;clearTimeout(nextT);if(panTw)panTw.kill();shot.setPointerCapture(e.pointerId)});
 shot.addEventListener('pointermove',e=>{if(dragY===null||!layer)return;const m=maxY(layer);const ny=Math.max(0,Math.min(m,dragStart+(dragY-e.clientY)*1.6));gsap.to(layer,{y:-ny,duration:.3,ease:'power2.out',overwrite:true,onUpdate:()=>prog(layer)})});
 shot.addEventListener('pointerup',()=>{dragY=null});shot.addEventListener('pointercancel',()=>{dragY=null});
@@ -820,6 +846,32 @@ rsS();addEventListener('resize',rsS);
 function st(){if(!sOn)return;sx.clearRect(0,0,sv.width,sv.height);for(const s of stars){if(!RM)s.t+=s.s;sx.globalAlpha=.25+.5*Math.abs(Math.sin(s.t));sx.fillStyle='#fff6e0';sx.beginPath();sx.arc(s.x,s.y,s.r,0,7);sx.fill()}if(!RM)requestAnimationFrame(st)}
 onView($('#investors'),()=>{if(!sOn){sOn=true;st()}},()=>{sOn=false});
 let counted=false;onView($('.facts'),()=>{if(counted||!G)return;counted=true;$$('.fact b[data-to]').forEach(b=>{const to=+b.dataset.to,dec=+(b.dataset.dec||0),suf=b.dataset.suf||'',o={v:0};gsap.to(o,{v:to,duration:1.4,ease:'power2.out',onUpdate:()=>b.textContent=o.v.toFixed(dec)+suf})})});
+
+/* ===== interaction layer: spotlight, tilt, magnetic, hovers ===== */
+const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM;
+const F1=['Safe to spend','Budget per payday','Bills with carry-over','Savings goals','Emergency fund streak','Debt payoff','Lending tracker'],F2=['Paluwagan','Freelance income','Allowance by the day','Net worth','Annual report','Monthly statement','Habits & streaks','Achievements'];
+const fill=(el,arr)=>{const h=arr.map(t=>`<span class="fchip"><i></i>${t}</span>`).join('');el.innerHTML=h+h};fill($('#ln1'),F1);fill($('#ln2'),F2);
+$$('.card,.tr,.kv div,.logged li,.fact,.founder,.road div,.save li,.prob .pts>div,.chip').forEach(e=>e.classList.add('lift'));
+if(FINE){
+  $$('.sec').forEach(sec=>sec.addEventListener('pointermove',e=>{const r=sec.getBoundingClientRect();sec.style.setProperty('--cx',(e.clientX-r.left)+'px');sec.style.setProperty('--cy',(e.clientY-r.top)+'px')}));
+  const tilt=(el,max=7)=>{if(!el)return;el.classList.add('tl');el.classList.remove('lift');if(getComputedStyle(el).position==='static')el.style.position='relative';const g=document.createElement('span');g.className='glare';el.appendChild(g);
+    const qx=gsap.quickTo(el,'rotationY',{duration:.5,ease:'power3'}),qy=gsap.quickTo(el,'rotationX',{duration:.5,ease:'power3'});gsap.set(el,{transformPerspective:1300});
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;qx((x-.5)*max);qy((.5-y)*max*.8);el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+    el.addEventListener('pointerleave',()=>{qx(0);qy(0)})};
+  ['.dphone','#view','.pl-stage .win','.ins .win','#cal','#duo','#tilt','.eq'].forEach(q=>tilt($(q),q==='.eq'||q==='#duo'?4:7));
+  $$('.btn').forEach(b=>{const qx=gsap.quickTo(b,'x',{duration:.4,ease:'power3'}),qy=gsap.quickTo(b,'y',{duration:.4,ease:'power3'});b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();qx((e.clientX-r.left-r.width/2)*.28);qy((e.clientY-r.top-r.height/2)*.4)});b.addEventListener('pointerleave',()=>{qx(0);qy(0)})});
+  // hero: the whole scene follows the mouse a little
+  const hq=[['#giant',-14,-6],['#sun',22,14],['.ridge',-8,4]].map(([q,ax,ay])=>({x:gsap.quickTo(q,'x',{duration:1.1,ease:'power3'}),y:gsap.quickTo(q,'y',{duration:1.1,ease:'power3'}),ax,ay}));
+  $('#hero').addEventListener('pointermove',e=>{const nx=e.clientX/innerWidth-.5,ny=e.clientY/innerHeight-.5;hq.forEach(h=>{h.x(nx*h.ax*2);if(h.ay)h.y(ny*h.ay*2)})});
+  // How: hover a step to preview it
+  $$('#steps .step').forEach((s,k)=>s.addEventListener('pointerenter',()=>{clearInterval(hT);hT=false;how(k)}));
+  // Planner: hover a bar segment to preview that group
+  $$('#sbar .seg').forEach((sg,k)=>sg.addEventListener('pointerenter',()=>{pStop();pl(PL.findIndex(g=>g.seg===sg))}));
+}
+// day track tooltips
+[...$('#track').children].forEach((b,k)=>b.dataset.tip='Dec '+D[k].d+' · '+peso(D[k].sts)+' safe');
+// problem chart: highlight the same day in both rows
+$$('#barsA .col').forEach((c,k)=>{const o=$$('#barsB .col')[k];const on=v=>{c.classList.toggle('hl',v);o&&o.classList.toggle('hl',v)};c.addEventListener('pointerenter',()=>on(true));c.addEventListener('pointerleave',()=>on(false));if(o){o.addEventListener('pointerenter',()=>on(true));o.addEventListener('pointerleave',()=>on(false))}});
 })();
 </script>
 </body>
