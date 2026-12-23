@@ -815,11 +815,11 @@ footer{background:var(--night);color:#8d9098;padding:24px max(5vw,18px);font-siz
   <div class="ct-l">
   <h2>Let's get your books in order.</h2>
   <p>Tell me what you need: monthly reconciliations, bookkeeping support, payroll data checks, simple automations or help with your clients. I work remotely on US, UK or AU hours.</p>
-  <div class="mail"><span id="addr">markchristianjayterasa265@gmail.com</span><button class="btn w" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/markchristianjayterasa">LinkedIn</a></div>
+  <div class="mail"><span id="addr">markchristianjayterasa265@gmail.com</span><button class="btn w" id="copy" type="button" data-goatcounter-click="copy-email" data-goatcounter-title="Copied email">Copy email</button><a class="btn line" data-goatcounter-click="linkedin" data-goatcounter-title="Opened LinkedIn" href="https://www.linkedin.com/in/markchristianjayterasa">LinkedIn</a></div>
   <div id="copied" aria-live="polite"></div>
   </div>
 </div></section>
-<footer><span>Mark Christian Jay Terasa · Philippines</span><span>Remote bookkeeping, reconciliation and automation support</span></footer>
+<footer><span>Mark Christian Jay Terasa · Philippines</span><span>Remote bookkeeping, reconciliation and automation support</span><span>Visits are counted without cookies or stored IP addresses.</span></footer>
 
 <script src="js/three.min.js"></script>
 <script>
@@ -1124,5 +1124,6 @@ $('spec').innerHTML=spec.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd>
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('addr').textContent);$('copied').textContent='Email copied. Paste it into your email app.'}catch(e){const r=document.createRange();r.selectNodeContents($('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Email selected. Copy it with your keyboard.'}});
 }
 </script>
+<script data-goatcounter="https://markterasa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
